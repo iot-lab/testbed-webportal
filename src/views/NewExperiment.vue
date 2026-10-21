@@ -175,9 +175,9 @@
               <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-right">
-              <div class="card-body" style="min-width: 28rem">
+              <div class="card-body" style="width: 20rem">
                 <p class="lead">Boot an open Linux image</p>
-                <p class="text-muted small">A public image on Docker Hub, built FROM the IoT-LAB open Linux image of the node type. The nodes boot their default image when it is too large or can't be used.</p>
+                <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
                 <div class="input-group">
                   <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="group.imageInput" @keyup.enter="setImage(group)">
                   <div class="input-group-append">
@@ -228,9 +228,9 @@
               <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-right">
-              <div class="card-body" style="min-width: 28rem">
+              <div class="card-body" style="width: 20rem">
                 <p class="lead">Boot an open Linux image</p>
-                <p class="text-muted small">A public image on Docker Hub, built FROM the IoT-LAB open Linux image of the node type. The nodes boot their default image when it is too large or can't be used.</p>
+                <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
                 <div class="input-group">
                   <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="p.imageInput" @keyup.enter="setImage(p)">
                   <div class="input-group-append">
