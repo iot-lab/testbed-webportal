@@ -102,6 +102,8 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
           Monitoring
         </th>
          
+        <!---->
+         
         <th
           class="text-center"
         >
@@ -135,6 +137,8 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
         <td>
           
         </td>
+         
+        <!---->
          
         <td
           class="text-center"
@@ -187,6 +191,8 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
         <td>
           
         </td>
+         
+        <!---->
          
         <td
           class="text-center"

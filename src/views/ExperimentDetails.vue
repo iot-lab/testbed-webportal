@@ -78,6 +78,7 @@
           <th>UID</th>
           <th>Firmware</th>
           <th>Monitoring</th>
+          <th v-if="hasImages">Image</th>
           <th class="text-center">Deployment</th>
           <th width="50px" v-if="showNodesCommands" class="text-center">Actions</th>
           <th width="15px" v-if="showNodesCommands">
@@ -92,6 +93,7 @@
             <td>{{getUid(node)}}</td>
             <td v-html="$options.filters.md5Tag(getFirmware(node))"></td>
             <td>{{getMonitoring(node)}}</td>
+            <td v-if="hasImages">{{getImage(node)}}</td>
             <td class="text-center">{{getDeploymentStatus(node)}}</td>
             <td v-if="showNodesCommands">
               <div class="btn-group" role="group" aria-label="Node actions" >
@@ -124,7 +126,7 @@
             </td>
           </tr>
           <tr>
-            <td colspan="7" class="p-0">
+            <td :colspan="hasImages ? 8 : 7" class="p-0">
               <div class="d-flex align-items-center justify-content-between bg-secondary">
                 <terminal :ref="`term_${node}`" :cols="80" :rows="20" :node="node" :expId="id" :user="currentUser" :token="token" style="flex-grow: 1"></terminal>
                 <img class="camera" v-if="hasCamera(node)" v-show="(token !== undefined) && cameraVisible(node)" :src="cameraUrl(node)" align="right">
@@ -229,6 +231,12 @@ export default {
   },
 
   computed: {
+    // open Linux images of the user (associations.image of the experiment);
+    // why a node booted its default image: .senslab/<id>/log/user-image.log
+    hasImages () {
+      return Boolean(this.experiment.associations && this.experiment.associations.image &&
+        this.experiment.associations.image.length)
+    },
     deployedNodes () {
       return this.experiment.nodes.filter(node => this.getDeploymentStatus(node) === 'Success')
     },
@@ -339,6 +347,10 @@ export default {
     getUid (node) {
       let n = this.nodes.find((n) => n.network_address === node)
       return n ? n.uid : ''
+    },
+    getImage (node) {
+      if (!this.hasImages) return
+      return this.experiment.associations.image.reduce((acc, asso) => (asso.nodes.some(n => n === (node.alias || node)) ? asso.imagename : acc), '')
     },
     getFirmware (node) {
       if (!this.experiment.firmwareassociations) return

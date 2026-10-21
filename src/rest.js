@@ -177,9 +177,9 @@ export const iotlab = {
     return iotlab.api.delete(`/experiments/${id}`)
   },
 
-  async submitExperiment ({type, name, duration, reservation, nodes, firmwareassociations, firmwares, profileassociations, profiles} = {}) {
+  async submitExperiment ({type, name, duration, reservation, nodes, firmwareassociations, firmwares, profileassociations, profiles, imageassociations} = {}) {
     const formData = new FormData()
-    formData.append('experiment.json', JSON.stringify({
+    const experiment = {
       type: type,
       duration: duration,
       reservation: reservation,
@@ -187,7 +187,12 @@ export const iotlab = {
       nodes: nodes,
       firmwareassociations: firmwareassociations,
       profileassociations: profileassociations,
-    }))
+    }
+    // open Linux images of the user, as the CLI sends them (-l ...,image=)
+    if (imageassociations && imageassociations.length > 0) {
+      experiment.associations = {image: imageassociations}
+    }
+    formData.append('experiment.json', JSON.stringify(experiment))
     // attached firmware names should be unique
     let attachedFirmwares = []
     for (let asso of firmwareassociations || []) {
