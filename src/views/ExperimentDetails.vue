@@ -60,7 +60,7 @@
             <a class="dropdown-item" href="#" @click.prevent="sendCmd('reset')"><i class="fa fa-fw fa-refresh"></i> Reset</a>
             <li class="dropdown-divider"></li>
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('flash-idle')"><i class="fa fa-fw fa-eraser"></i> Flash idle firmware</a> -->
-            <a class="dropdown-item" href="#" data-toggle="modal" data-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
+            <a v-if="hasFlashableNodes" class="dropdown-item" href="#" data-toggle="modal" data-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
             <!-- <li class="dropdown-divider"></li> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-start')"><i class="fa fa-fw fa-step-forward"></i> Start debug</a> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-stop')"><i class="fa fa-fw fa-stop"></i> Stop debug</a> -->
@@ -241,6 +241,9 @@ export default {
     },
     // Linux nodes boot an image (the user one or their default one), the
     // others are flashed with a firmware
+    hasFlashableNodes () {
+      return (this.experiment.nodes || []).some(node => typeof node === 'string' && this.canFlash(node))
+    },
     firmwareColumnTitle () {
       const linux = (this.experiment.nodes || []).map(node => this.isLinuxNode(node))
       if (linux.length && linux.every(Boolean)) return 'Image'
@@ -334,9 +337,10 @@ export default {
       }
     },
     canFlash (node) {
+      // the Linux nodes boot an image, no firmware to flash
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
                node.startsWith('pycom-') || node.startsWith('lora-gw-') ||
-               node.startsWith('rpi3-'))
+               node.startsWith('rpi3-') || this.isLinuxNode(node))
     },
     canReset (node) {
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||

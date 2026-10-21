@@ -128,6 +128,16 @@ describe('ExperimentDetails.vue firmware or image of a node', () => {
     expect(wrapper.vm.firmwareColumnTitle).toBe('Firmware / Image')
   })
 
+  it('no firmware flash on the Linux nodes', () => {
+    const wrapper = mount()
+    wrapper.vm.experiment = {nodes: [ORIN, M3]}
+    expect(wrapper.vm.canFlash(ORIN)).toBe(false)
+    expect(wrapper.vm.canFlash(M3)).toBe(true)
+    expect(wrapper.vm.hasFlashableNodes).toBe(true)
+    wrapper.vm.experiment = {nodes: [ORIN]}
+    expect(wrapper.vm.hasFlashableNodes).toBe(false)
+  })
+
   it('column title', () => {
     const wrapper = mount()
     wrapper.vm.experiment = {nodes: [ORIN]}
