@@ -319,7 +319,8 @@ function newNodeGroup (nodes) {
     monitoring: undefined,
     archi: nodes[0].shortArchi,
     allowedFirmwareTypes: allowedFirmwares4Archi(nodes[0].shortArchi),
-    hasFirmware: allowedFirmwares4Archi(nodes[0].shortArchi).length > 0,
+    // the Linux nodes boot an image, no firmware to flash
+    hasFirmware: allowedFirmwares4Archi(nodes[0].shortArchi).length > 0 && !canBootUserImage(nodes[0].archi),
     image: undefined,
     imageInput: '',
     hasImage: canBootUserImage(nodes[0].archi),
@@ -333,7 +334,8 @@ function newPropGroup (prop) {
     monitoring: undefined,
     archi: extractArchi(prop.properties.archi),
     allowedFirmwareTypes: allowedFirmwares4Archi(extractArchi(prop.properties.archi)),
-    hasFirmware: allowedFirmwares4Archi(extractArchi(prop.properties.archi)).length > 0,
+    hasFirmware: allowedFirmwares4Archi(extractArchi(prop.properties.archi)).length > 0 &&
+      !canBootUserImage(prop.properties.archi),
     image: undefined,
     imageInput: '',
     hasImage: canBootUserImage(prop.properties.archi),

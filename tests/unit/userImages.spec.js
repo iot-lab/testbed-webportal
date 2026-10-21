@@ -100,21 +100,48 @@ describe('iotlab.submitExperiment image associations', () => {
   })
 })
 
-describe('ExperimentDetails.vue image of a node', () => {
+describe('ExperimentDetails.vue firmware or image of a node', () => {
   const localVue = createLocalVue()
   localVue.use(VueRouter)
   localVue.use(Notifications)
   const router = new VueRouter()
+  const M3 = 'm3-1.saclay.iot-lab.info'
 
-  it('image of the node, nothing without images', () => {
+  const mount = () => {
     iotlab.getExperiment = jest.fn().mockResolvedValue({nodes: []})
     iotlab.getExperimentDeployment = jest.fn().mockResolvedValue({})
+    iotlab.getExperimentNodes = jest.fn().mockResolvedValue([])
     const wrapper = shallowMount(ExperimentDetails, {localVue, router, propsData: {id: 1}})
-    wrapper.vm.experiment = {nodes: [ORIN], associations: {image: [{nodes: [ORIN], imagename: IMAGE}]}}
-    expect(wrapper.vm.hasImages).toBe(true)
+    wrapper.vm.nodes = [
+      {network_address: ORIN, archi: 'jetson-orin:ampere'},
+      {network_address: M3, archi: 'm3:at86rf231'},
+    ]
+    return wrapper
+  }
+
+  it('image of the Linux nodes, firmware of the others', () => {
+    const wrapper = mount()
+    wrapper.vm.experiment = {nodes: [ORIN, M3], associations: {image: [{nodes: [ORIN], imagename: IMAGE}]}}
+    expect(wrapper.vm.isLinuxNode(ORIN)).toBe(true)
+    expect(wrapper.vm.isLinuxNode(M3)).toBe(false)
     expect(wrapper.vm.getImage(ORIN)).toBe(IMAGE)
-    expect(wrapper.vm.getImage('other')).toBe('')
+    expect(wrapper.vm.firmwareColumnTitle).toBe('Firmware / Image')
+  })
+
+  it('column title', () => {
+    const wrapper = mount()
     wrapper.vm.experiment = {nodes: [ORIN]}
-    expect(wrapper.vm.hasImages).toBe(false)
+    expect(wrapper.vm.firmwareColumnTitle).toBe('Image')
+    expect(wrapper.vm.getImage(ORIN)).toBe(undefined)
+    wrapper.vm.experiment = {nodes: [M3]}
+    expect(wrapper.vm.firmwareColumnTitle).toBe('Firmware')
+  })
+
+  it('alias nodes: archi of the alias', () => {
+    const wrapper = mount()
+    const alias = {alias: '1', nbnodes: 1, properties: {archi: 'jetson-orin:ampere', site: 'devsaclay'}}
+    wrapper.vm.experiment = {type: 'alias', nodes: [alias], associations: {image: [{nodes: ['1'], imagename: IMAGE}]}}
+    expect(wrapper.vm.isLinuxNode(alias)).toBe(true)
+    expect(wrapper.vm.getImage(alias)).toBe(IMAGE)
   })
 })

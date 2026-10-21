@@ -76,9 +76,8 @@
         <tr>
           <th>Nodes</th>
           <th>UID</th>
-          <th>Firmware</th>
+          <th>{{firmwareColumnTitle}}</th>
           <th>Monitoring</th>
-          <th v-if="hasImages">Image</th>
           <th class="text-center">Deployment</th>
           <th width="50px" v-if="showNodesCommands" class="text-center">Actions</th>
           <th width="15px" v-if="showNodesCommands">
@@ -91,9 +90,12 @@
           <tr :class="{'text-danger': getDeploymentStatus(node) === 'Error'}">
             <td v-html="nodeOrAlias(node)" @click="toggleNodeSelected(node)" :class="{'cursor': showNodesCommands}"></td>
             <td>{{getUid(node)}}</td>
-            <td v-html="$options.filters.md5Tag(getFirmware(node))"></td>
+            <td v-if="isLinuxNode(node)">
+              <span v-if="getImage(node)">{{getImage(node)}}</span>
+              <span v-else class="text-muted">default image</span>
+            </td>
+            <td v-else v-html="$options.filters.md5Tag(getFirmware(node))"></td>
             <td>{{getMonitoring(node)}}</td>
-            <td v-if="hasImages">{{getImage(node)}}</td>
             <td class="text-center">{{getDeploymentStatus(node)}}</td>
             <td v-if="showNodesCommands">
               <div class="btn-group" role="group" aria-label="Node actions" >
@@ -126,7 +128,7 @@
             </td>
           </tr>
           <tr>
-            <td :colspan="hasImages ? 8 : 7" class="p-0">
+            <td colspan="7" class="p-0">
               <div class="d-flex align-items-center justify-content-between bg-secondary">
                 <terminal :ref="`term_${node}`" :cols="80" :rows="20" :node="node" :expId="id" :user="currentUser" :token="token" style="flex-grow: 1"></terminal>
                 <img class="camera" v-if="hasCamera(node)" v-show="(token !== undefined) && cameraVisible(node)" :src="cameraUrl(node)" align="right">
@@ -190,7 +192,7 @@ import MonitoringList from '@/components/MonitoringList'
 import FirmwareList from '@/components/FirmwareList'
 import { iotlab } from '@/rest'
 import { auth } from '@/auth'
-import { experimentStates, extractArchiFromAddress } from '@/assets/js/iotlab-utils'
+import { canBootUserImage, experimentStates, extractArchiFromAddress } from '@/assets/js/iotlab-utils'
 import { capitalize, pluralize, downloadAsFile } from '@/utils'
 import $ from 'jquery'
 
@@ -236,6 +238,14 @@ export default {
     hasImages () {
       return Boolean(this.experiment.associations && this.experiment.associations.image &&
         this.experiment.associations.image.length)
+    },
+    // Linux nodes boot an image (the user one or their default one), the
+    // others are flashed with a firmware
+    firmwareColumnTitle () {
+      const linux = (this.experiment.nodes || []).map(node => this.isLinuxNode(node))
+      if (linux.length && linux.every(Boolean)) return 'Image'
+      if (linux.some(Boolean)) return 'Firmware / Image'
+      return 'Firmware'
     },
     deployedNodes () {
       return this.experiment.nodes.filter(node => this.getDeploymentStatus(node) === 'Success')
@@ -347,6 +357,14 @@ export default {
     getUid (node) {
       let n = this.nodes.find((n) => n.network_address === node)
       return n ? n.uid : ''
+    },
+    nodeArchi (node) {
+      if (typeof node !== 'string') return (node.properties && node.properties.archi) || ''
+      let n = this.nodes.find(n => n.network_address === node)
+      return n ? n.archi : ''
+    },
+    isLinuxNode (node) {
+      return canBootUserImage(this.nodeArchi(node))
     },
     getImage (node) {
       if (!this.hasImages) return
