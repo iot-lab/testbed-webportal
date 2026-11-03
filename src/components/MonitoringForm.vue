@@ -129,6 +129,72 @@
       </div>
     </fieldset>
     <div class="form-group">
+      <label class="mr-3 my-label">Outputs</label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="oml">
+        <span class="custom-control-label">OML files <span class="text-muted">(deprecated)</span></span>
+      </label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="jsonl">
+        <span class="custom-control-label">JSON lines files</span>
+      </label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="streaming">
+        <span class="custom-control-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
+      </label>
+    </div>
+    <fieldset class="card bg-light pt-2 mb-3" v-if="outputs.includes('streaming')">
+      <div class="form-group">
+        <label class="mr-3 my-label">Destinations</label>
+        <multiselect v-model="streaming.destinations"
+          placeholder="select destinations"
+          :options="destinationOptions"
+          :custom-label="destinationLabel"
+          :allow-empty="true"
+          :searchable="false"
+          :show-labels="false"
+          :close-on-select="false"
+          :multiple="true"
+          :max="3"
+          :class="{'mymultiselect': true, 'invalid': streaming.destinations.length === 0}"
+          style="max-width: 400px; display: inline-block; z-index: 2">
+        </multiselect>
+        <small class="form-text text-muted">
+          iotlab: the testbed database. Your own destinations (at most 2) are set with
+          <code>iotlab-profile destinations</code>.
+        </small>
+      </div>
+      <div class="form-group">
+        <label class="mr-3 my-label">Period</label>
+        <div class="input-group" style="display: inline-flex; max-width: 300px;">
+          <input v-model.number="streaming.period" type="number" class="form-control"
+            :min="minStreamPeriod" max="3600000" step="1"
+            :class="{'is-invalid': !periodValidation}">
+          <div class="input-group-append">
+            <span class="input-group-text">ms</span>
+          </div>
+          <div class="invalid-feedback">
+            From {{minStreamPeriod}} to 3600000 ms{{ minStreamPeriod > 0 ? ' with iotlab' : ', 0: no downsampling' }}
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="mr-3 my-label">Streams</label>
+        <label class="custom-control custom-checkbox custom-control-inline">
+          <input name="checkbox-streams" type="checkbox" class="custom-control-input" v-model="streaming.streams" value="consumption">
+          <span class="custom-control-label">Consumption</span>
+        </label>
+        <label class="custom-control custom-checkbox custom-control-inline">
+          <input name="checkbox-streams" type="checkbox" class="custom-control-input" v-model="streaming.streams" value="radio">
+          <span class="custom-control-label">Radio</span>
+        </label>
+        <label class="custom-control custom-checkbox custom-control-inline">
+          <input name="checkbox-streams" type="checkbox" class="custom-control-input" v-model="streaming.streams" value="event">
+          <span class="custom-control-label">Events</span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="form-group">
       <!-- <button class="btn" type="submit">Back</button> -->
       <button class="btn btn-success" type="submit">Save profile</button>
     </div>
@@ -166,6 +232,15 @@ export default {
     return {
       showConso: false,
       showRadio: false,
+      // measures outputs: OML files by default (the gateways' default)
+      outputs: ['oml'],
+      streaming: {
+        destinations: ['iotlab'],
+        period: 100,
+        streams: ['consumption', 'radio', 'event'],
+      },
+      // destinations of the user (names), besides iotlab
+      userDestinations: [],
       profile: {
         profilename: '',
         power: 'dc',
@@ -186,9 +261,16 @@ export default {
     }
   },
 
-  mounted () {
+  async mounted () {
     if (!this.monitoringProfile.profilename) {
       this.$refs.name.focus()
+    }
+    try {
+      const destinations = await iotlab.getStreamingDestinations()
+      this.userDestinations = destinations.map(d => d.name)
+    } catch (err) {
+      // testbed manager without destinations: iotlab only
+      this.userDestinations = []
     }
   },
 
@@ -197,6 +279,13 @@ export default {
       this.profile = Object.assign({}, this.profile, profile)
       this.showConso = this.profileHasConsumption(profile)
       this.showRadio = profile.radio !== undefined
+      this.outputs = profile.outputs ? [...profile.outputs] : ['oml']
+      const streaming = profile.streaming || {}
+      this.streaming = {
+        destinations: streaming.destinations ? [...streaming.destinations] : ['iotlab'],
+        period: streaming.period !== undefined ? streaming.period : 100,
+        streams: streaming.streams ? [...streaming.streams] : ['consumption', 'radio', 'event'],
+      }
       this.$refs.name.blur()
     },
   },
@@ -204,6 +293,18 @@ export default {
   computed: {
     nameValidation () {
       return this.profile.profilename.match(/^[0-9A-Za-z_]*$/)
+    },
+    destinationOptions () {
+      // a destination of a profile deleted since stays shown
+      return [...new Set(['iotlab', ...this.userDestinations, ...this.streaming.destinations])]
+    },
+    minStreamPeriod () {
+      // the testbed database keeps millisecond timestamps
+      return this.streaming.destinations.includes('iotlab') ? 1 : 0
+    },
+    periodValidation () {
+      const period = this.streaming.period
+      return Number.isInteger(period) && period >= this.minStreamPeriod && period <= 3600000
     },
   },
 
@@ -219,6 +320,9 @@ export default {
       // })
     },
 
+    destinationLabel (name) {
+      return name === 'iotlab' ? 'iotlab (testbed database)' : name
+    },
     profileHasConsumption (profile) {
       if (!profile.consumption) return false
       return profile.consumption.current || profile.consumption.voltage || profile.consumption.power
@@ -235,6 +339,15 @@ export default {
       }
       if (!this.showConso) delete profile.consumption
       if (!this.showRadio) delete profile.radio
+      profile.outputs = [...this.outputs]
+      delete profile.streaming
+      if (profile.outputs.includes('streaming')) {
+        profile.streaming = {
+          destinations: [...this.streaming.destinations],
+          period: this.streaming.period,
+          streams: [...this.streaming.streams],
+        }
+      }
 
       if (!profile.profilename) {
         this.$notify({text: 'Name is empty', type: 'warning'})
@@ -244,6 +357,24 @@ export default {
       if (!profile.nodearch) {
         this.$notify({text: 'Select Architecture first', type: 'warning'})
         return
+      }
+      if (profile.outputs.length === 0) {
+        this.$notify({text: 'Select an output of the measures', type: 'warning'})
+        return
+      }
+      if (profile.streaming) {
+        if (profile.streaming.destinations.length === 0) {
+          this.$notify({text: 'Select a streaming destination', type: 'warning'})
+          return
+        }
+        if (profile.streaming.streams.length === 0) {
+          this.$notify({text: 'Select a streamed measure', type: 'warning'})
+          return
+        }
+        if (!this.periodValidation) {
+          this.$notify({text: 'Invalid streaming period', type: 'warning'})
+          return
+        }
       }
       if (!this.profileHasConsumption(profile) && !this.showRadio) {
         // this.$notify({text: `${JSON.stringify(profile)}`, type: 'info', duration: 10000})

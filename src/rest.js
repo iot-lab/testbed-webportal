@@ -326,6 +326,11 @@ export const iotlab = {
     return iotlab.api.delete(`/monitoring/${name}`)
   },
 
+  async getStreamingDestinations () {
+    // destinations of the streamed measures of the user (no secrets)
+    return iotlab.api.get('/user/streaming/destinations').then(resp => resp.data)
+  },
+
   async getFirmwares () {
     return iotlab.api.get('/firmwares').then(resp => resp.data)
   },
