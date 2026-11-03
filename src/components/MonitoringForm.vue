@@ -39,7 +39,7 @@
         <span class="custom-control-label">Events <i class="fa fa-exchange text-muted"></i></span>
       </label>
     </div>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="showConso">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showConso">
       <div class="form-group">
         <label class="mr-3 my-label"><i class="fa fa-bolt"></i></label>
         <label class="custom-control custom-checkbox custom-control-inline">
@@ -86,7 +86,7 @@
         </label>
       </div>
     </fieldset>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="showRadio">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showRadio">
       <div class="form-group">
         <label class="mr-3 my-label"><i class="fa fa-wifi"></i></label>
         <label class="custom-control custom-radio custom-control-inline">
@@ -132,7 +132,7 @@
         </div>
       </div>
     </fieldset>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="showEvents">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showEvents">
       <div class="form-group">
         <label class="mr-3 my-label">GPIO lines</label>
         <input v-model="gpios" type="text" class="form-control" placeholder="gpio1 gpio2"
@@ -141,7 +141,7 @@
         <div class="invalid-feedback">
           Names of the GPIO lines of the nodes, separated by spaces [0-9A-Za-z_]
         </div>
-        <small class="form-text text-muted">
+        <small class="form-text text-muted form-help">
           Edges of these GPIO lines of the nodes, timestamped by the control node
         </small>
       </div>
@@ -161,7 +161,7 @@
         <span class="custom-control-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
       </label>
     </div>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="outputs.includes('streaming')">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="outputs.includes('streaming')">
       <div class="form-group">
         <label class="mr-3 my-label">Destinations</label>
         <multiselect v-model="streaming.destinations"
@@ -177,7 +177,7 @@
           :class="{'mymultiselect': true, 'invalid': streaming.destinations.length === 0}"
           style="max-width: 400px; display: inline-block; z-index: 2">
         </multiselect>
-        <small class="form-text text-muted">
+        <small class="form-text text-muted form-help">
           The monitored measures selected above are streamed.
           iotlab: the testbed database. Your own destinations (at most 2) are set in
           <router-link :to="{name: 'account', hash: '#destinations'}">My Account</router-link>.
@@ -422,6 +422,10 @@ export default {
 @media screen and (min-width: 576px) {
   .my-label {
     width: 100px;
+  }
+  /* help text under the input: label, its mr-3 margin and the space */
+  .form-help {
+    margin-left: calc(100px + 1rem + 4px);
   }
 }
 </style>
