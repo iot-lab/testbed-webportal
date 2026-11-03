@@ -160,8 +160,8 @@
           style="max-width: 400px; display: inline-block; z-index: 2">
         </multiselect>
         <small class="form-text text-muted">
-          iotlab: the testbed database. Your own destinations (at most 2) are set with
-          <code>iotlab-profile destinations</code>.
+          iotlab: the testbed database. Your own destinations (at most 2) are set in
+          <router-link :to="{name: 'account', hash: '#destinations'}">My Account</router-link>.
         </small>
       </div>
       <div class="form-group">

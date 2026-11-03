@@ -331,6 +331,26 @@ export const iotlab = {
     return iotlab.api.get('/user/streaming/destinations').then(resp => resp.data)
   },
 
+  async createStreamingDestination (destination) {
+    return iotlab.api.post('/user/streaming/destinations', destination)
+  },
+
+  async updateStreamingDestination (name, destination) {
+    // without secret, the stored one is kept (same authentication)
+    return iotlab.api.put(`/user/streaming/destinations/${name}`, destination)
+  },
+
+  async deleteStreamingDestination (name) {
+    return iotlab.api.delete(`/user/streaming/destinations/${name}`)
+  },
+
+  async testStreamingDestination (name) {
+    // one test point sent by the ingest proxy: {ok, error}
+    const STREAMING_URL = `https://${process.env.VUE_APP_IOTLAB_HOST}/streaming/`
+    const streaming = axios.create({baseURL: STREAMING_URL, auth: iotlab.api.defaults.auth})
+    return streaming.post(`/destinations/${name}/test`).then(resp => resp.data)
+  },
+
   async getFirmwares () {
     return iotlab.api.get('/firmwares').then(resp => resp.data)
   },

@@ -9,6 +9,7 @@
           <a class="list-group-item list-group-item-action active" id="list-profile-list" data-toggle="list" href="#list-profile" role="tab" aria-controls="profile"><i class="fa fa-fw fa-address-card" aria-hidden="true"></i> Profile</a>
           <a class="list-group-item list-group-item-action" id="list-password-list" data-toggle="list" href="#list-password" role="tab" aria-controls="password"><i class="fa fa-fw fa-unlock-alt" aria-hidden="true"></i> Password</a>
           <a class="list-group-item list-group-item-action" id="list-sshkeys-list" data-toggle="list" href="#list-sshkeys" role="tab" aria-controls="sshkeys"><i class="fa fa-fw fa-key" aria-hidden="true"></i> SSH Keys</a>
+          <a class="list-group-item list-group-item-action" id="list-destinations-list" data-toggle="list" href="#list-destinations" role="tab" aria-controls="destinations"><i class="fa fa-fw fa-line-chart" aria-hidden="true"></i> Streaming destinations</a>
           <a class="list-group-item list-group-item-action" id="list-delete-list" data-toggle="list" href="#list-delete" role="tab" aria-controls="delete"><i class="fa fa-fw fa-trash-o" aria-hidden="true"></i> Delete account</a>
           <a class="list-group-item list-group-item-action" id="list-mailing-list" data-toggle="list" href="#list-mailing" role="tab" aria-controls="mailing"><i class="fa fa-fw fa-envelope-o" aria-hidden="true"></i> Mailing list</a>
         </div>
@@ -92,6 +93,10 @@
                 <button class="btn btn-success" type="submit" style="margin-top: 10px;">Update SSH keys</button>
             </form>
           </div>
+          <div class="tab-pane fade" id="list-destinations" role="tabpanel" aria-labelledby="list-destinations-list">
+            <h5><i class="fa fa-fw fa-line-chart" aria-hidden="true"></i> Streaming destinations</h5>
+            <streaming-destinations></streaming-destinations>
+          </div>
           <div class="tab-pane fade" id="list-delete" role="tabpanel" aria-labelledby="list-delete-list">
             <p class="lead">Permanently delete your account?</p>
             <p><strong>All your data will be lost</strong></p>
@@ -112,12 +117,14 @@
 <script>
 import UserForm from '@/components/UserForm'
 import SshKeys from '@/components/SshKeysForm'
+import StreamingDestinations from '@/components/StreamingDestinationsForm'
+import $ from 'jquery'
 import { iotlab } from '@/rest'
 import { auth } from '@/auth'
 
 export default {
   name: 'UserAccount',
-  components: { UserForm, SshKeys },
+  components: { UserForm, SshKeys, StreamingDestinations },
 
   data () {
     return {
@@ -145,6 +152,13 @@ export default {
       .catch(err => {
         this.$notify({text: err.response.data.message || 'An error occured', type: 'error'})
       })
+  },
+
+  mounted () {
+    // /account#destinations opens the tab of the destinations
+    if (this.$route.hash) {
+      $(`#list-tab a[href="#list-${this.$route.hash.slice(1)}"]`).tab('show')
+    }
   },
 
   methods: {
