@@ -288,6 +288,20 @@ export default {
     },
   },
 
+  watch: {
+    showNodesCommands (running) {
+      if (running) return
+      // the sniffer panels leave the page with the commands
+      Object.keys(this.$refs).filter(ref => ref.startsWith('term_')).forEach(ref => {
+        let term = this.$refs[ref][0]
+        if (term && term.attached) {
+          term.disconnect()
+          term.detach()
+        }
+      })
+    },
+  },
+
   async created () {
     await this.getExperiment(this.id)
     this.profiles = (await iotlab.getMonitoringProfiles().catch(() => [])) || []
@@ -416,6 +430,9 @@ export default {
       try {
         await iotlab.stopExperiment(id)
         this.$notify({ text: `Experiment ${id} stopping`, type: 'success' })
+        // the terminals and sniffer panels close with the new state
+        clearTimeout(polling)
+        this.getExperiment()
       } catch (err) {
         this.$notify({ text: err.message, type: 'error' })
       }
