@@ -21,4 +21,15 @@ describe('MonitoringList.vue', () => {
     expect(wrapper.element).toMatchSnapshot()
   })
 
+  it('should show the events of a profile', async () => {
+    iotlab.getMonitoringProfiles.mockReturnValueOnce(Promise.resolve([
+      {profilename: 'gpio', nodearch: 'm3', power: 'dc', events: {gpios: ['gpio1', 'gpio2']}},
+    ]))
+    const wrapper = shallowMount(MonitoringList, {localVue, router})
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('events')
+    expect(wrapper.text()).toContain('(gpio1,gpio2)')
+  })
+
 })

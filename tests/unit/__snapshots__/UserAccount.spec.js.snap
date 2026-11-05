@@ -72,6 +72,21 @@ exports[`UserAccount.vue should match snapshot 1`] = `
         </a>
          
         <a
+          aria-controls="destinations"
+          class="list-group-item list-group-item-action"
+          data-toggle="list"
+          href="#list-destinations"
+          id="list-destinations-list"
+          role="tab"
+        >
+          <i
+            aria-hidden="true"
+            class="fa fa-fw fa-line-chart"
+          />
+           Streaming destinations
+        </a>
+         
+        <a
           aria-controls="delete"
           class="list-group-item list-group-item-action"
           data-toggle="list"
@@ -349,6 +364,23 @@ exports[`UserAccount.vue should match snapshot 1`] = `
               Update SSH keys
             </button>
           </form>
+        </div>
+         
+        <div
+          aria-labelledby="list-destinations-list"
+          class="tab-pane fade"
+          id="list-destinations"
+          role="tabpanel"
+        >
+          <h5>
+            <i
+              aria-hidden="true"
+              class="fa fa-fw fa-line-chart"
+            />
+             Streaming destinations
+          </h5>
+           
+          <streamingdestinations-stub />
         </div>
          
         <div
