@@ -3,11 +3,12 @@
 </template>
 
 <script>
-import 'xterm/dist/xterm.css'
+import 'xterm/css/xterm.css'
 import { Terminal } from 'xterm'
-import * as fit from 'xterm/dist/addons/fit/fit'
+import { FitAddon } from 'xterm-addon-fit'
 
-Terminal.applyAddon(fit)
+// props of the component which are not options of the terminal
+const NOT_OPTIONS = ['node', 'expId', 'user', 'token']
 
 export default {
   name: 'Terminal',
@@ -50,8 +51,6 @@ export default {
       options: {
         cols: 80,
         rows: 20,
-        screenKeys: true,
-        useStyle: true,
       },
       ws: undefined,
       attached: false,
@@ -89,22 +88,28 @@ export default {
   methods: {
     attach () {
       Object.keys(this.$props).forEach(key => this.$set(this.options, key, this[key]))
-      let term = new Terminal(this.options)
-      term.setOption('convertEol', true)
+      let options = {}
+      Object.keys(this.options)
+        .filter(key => !NOT_OPTIONS.includes(key) && this.options[key] !== undefined)
+        .forEach(key => { options[key] = this.options[key] })
+      options.convertEol = true
+      let term = new Terminal(options)
+      this.$fitAddon = new FitAddon()
+      term.loadAddon(this.$fitAddon)
 
-      term.open(this.$el, true)
-      term.fit()
+      term.open(this.$el)
+      this.$fitAddon.fit()
       this.attached = true
 
       if (this.buffer) term.write(this.buffer.replace(/\n/g, '\r\n') + '\r\n')
 
-      term.on('blur', () => this.$emit('blur'))
-      term.on('focus', () => this.$emit('focus'))
-      term.on('resize', size => {
+      term.textarea.addEventListener('blur', () => this.$emit('blur'))
+      term.textarea.addEventListener('focus', () => this.$emit('focus'))
+      term.onResize(size => {
         if (size.cols !== this.cols) this.$emit('update:cols', size.cols)
         if (size.rows !== this.rows) this.$emit('update:rows', size.rows)
       })
-      term.on('title', title => this.$emit('update:title', title))
+      term.onTitleChange(title => this.$emit('update:title', title))
 
       this.$terminal = term
 
@@ -134,7 +139,7 @@ export default {
 
         let buffer = ''
 
-        term.on('key', (key, event) => {
+        term.onKey(({key, domEvent: event}) => {
           if (connType === 'serial' && event.key === 'Backspace') {
             term.write('\b \b')
             buffer = buffer.slice(0, -1)
@@ -173,7 +178,7 @@ export default {
       if (this.ws) this.ws.close()
     },
     fit () {
-      this.$terminal.fit()
+      this.$fitAddon.fit()
     },
     fit_ () {
       let parent = this.$el.parentNode
@@ -182,7 +187,7 @@ export default {
       setTimeout(() => {
         this.$el.style.width = (parent.offsetWidth - this.$el.offsetLeft + parent.offsetLeft) + 'px'
         this.$el.style.height = (parent.offsetHeight - this.$el.offsetTop + parent.offsetTop) + 'px'
-        term.fit()
+        this.$fitAddon.fit()
         term.element.style.display = ''
         term.refresh(0, term.rows - 1)
       }, 0)
