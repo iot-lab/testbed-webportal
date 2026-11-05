@@ -9,6 +9,8 @@ import { FitAddon } from 'xterm-addon-fit'
 
 // props of the component which are not options of the terminal
 const NOT_OPTIONS = ['node', 'expId', 'user', 'token']
+// The service closes on a message above 64 kB: a paste is cut in smaller ones
+const SHELL_MESSAGE_SIZE = 32768
 
 export default {
   name: 'Terminal',
@@ -54,6 +56,7 @@ export default {
       },
       ws: undefined,
       attached: false,
+      mode: undefined,
     }
   },
 
@@ -92,7 +95,7 @@ export default {
       Object.keys(this.options)
         .filter(key => !NOT_OPTIONS.includes(key) && this.options[key] !== undefined)
         .forEach(key => { options[key] = this.options[key] })
-      options.convertEol = true
+      options.convertEol = this.mode !== 'shell'
       let term = new Terminal(options)
       this.$fitAddon = new FitAddon()
       term.loadAddon(this.$fitAddon)
@@ -119,19 +122,58 @@ export default {
       if (this.$terminal) this.$terminal.dispose()
       this.attached = false
     },
+    websocket (route) {
+      let [nodeId, site] = this.node.split('.')
+      let baseUrl = `wss://${process.env.VUE_APP_IOTLAB_HOST}:443/ws`
+      let ws = new WebSocket(`${baseUrl}/${site}/${this.expId}/${nodeId}/${route}`, [this.user, 'token', this.token])
+      this.ws = ws
+      return ws
+    },
+    connectShell () {
+      let ws = this.websocket('shell')
+      ws.binaryType = 'arraybuffer'
+      let term = this.$terminal
+      let encoder = new TextEncoder()
+      let sendSize = () => ws.send(JSON.stringify({resize: {cols: term.cols, rows: term.rows}}))
+
+      ws.onopen = () => {
+        sendSize()
+        term.focus()
+        term.onData(data => {
+          let bytes = encoder.encode(data)
+          for (let start = 0; start < bytes.length; start += SHELL_MESSAGE_SIZE) {
+            ws.send(bytes.subarray(start, start + SHELL_MESSAGE_SIZE))
+          }
+        })
+        term.onResize(sendSize)
+      }
+      ws.onmessage = event => {
+        if (typeof event.data !== 'string') {
+          term.write(new Uint8Array(event.data))
+          return
+        }
+        let control = JSON.parse(event.data)
+        if (control.error) this.$notify({text: `Shell: ${control.error}`, type: 'warning'})
+      }
+      ws.onclose = () => {
+        if (this.ws === ws) this.detach()
+      }
+      ws.onerror = () => {
+        this.$notify({text: 'Terminal error', type: 'error'})
+        if (this.ws === ws) this.detach()
+      }
+    },
     connect () {
       if (!this.token) {
         this.$terminal.write('Experiment token not found')
         return
       }
-      let [nodeId, site] = this.node.split('.')
-      let connType = this.node.startsWith('a8') ? 'ssh' : 'serial'
-
-      let baseUrl = `wss://${process.env.VUE_APP_IOTLAB_HOST}:443/ws`
-      let wsUrl = `${baseUrl}/${site}/${this.expId}/${nodeId}/${connType}`
-
-      let ws = new WebSocket(wsUrl, [this.user, 'token', this.token])
-      this.ws = ws
+      if (this.mode === 'shell') {
+        this.connectShell()
+        return
+      }
+      let connType = 'serial'
+      let ws = this.websocket(connType)
       let term = this.$terminal
 
       ws.onopen = (event) => {
@@ -166,16 +208,17 @@ export default {
         if (event.reason) {
           this.$notify({ text: `Closing terminal: ${event.reason}`, type: 'warning' })
         }
-        this.detach()
+        if (this.ws === ws) this.detach()
       }
 
       ws.onerror = (event) => {
         this.$notify({ text: 'Terminal error', type: 'error' })
-        this.detach()
+        if (this.ws === ws) this.detach()
       }
     },
     disconnect () {
       if (this.ws) this.ws.close()
+      this.ws = undefined
     },
     fit () {
       this.$fitAddon.fit()

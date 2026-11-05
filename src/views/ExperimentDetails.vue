@@ -118,6 +118,9 @@
                 <button v-if="hasSerial(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Terminal'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node)">
                   <i class="fa fa-fw fa-terminal"></i>
                 </button>
+                <button v-if="hasShell(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Shell'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node, 'shell')">
+                  <i class="fa fa-fw fa-code"></i>
+                </button>
                 <button v-if="hasSniffer(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Radio sniffer'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleSniffer(node)">
                   <i class="fa fa-fw fa-rss"></i>
                 </button>
@@ -364,6 +367,10 @@ export default {
       let name = this.getMonitoring(node)
       let profile = (this.experiment.profiles || {})[name] || this.profiles.find(p => p.profilename === name)
       return !!profile && !!profile.radio && profile.radio.mode === 'sniffer'
+    },
+    hasShell (node) {
+      // nodes with an open Linux, see iot-lab-websocket
+      return ['a8-', 'rpi3-', 'rpi4-', 'rpi5-', 'jetson-', 'node-'].some(prefix => node.startsWith(prefix))
     },
     hasSerial (node) {
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
@@ -672,18 +679,19 @@ export default {
       this.$refs[`sniffer_${node}`][0].toggle()
     },
 
-    toggleTerminal (node) {
+    toggleTerminal (node, mode = 'serial') {
       let term = this.$refs[`term_${node}`][0]
       if (term.attached) {
         // hide terminal
         term.disconnect()
         term.detach()
-      } else {
-        // show terminal
-        term.attach()
-        term.focus()
-        term.connect()
+        if (term.mode === mode) return
       }
+      // show terminal
+      term.mode = mode
+      term.attach()
+      term.focus()
+      term.connect()
     },
   },
 }
