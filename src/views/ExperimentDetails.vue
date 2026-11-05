@@ -118,6 +118,9 @@
                 <button v-if="hasSerial(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Terminal'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node)">
                   <i class="fa fa-fw fa-terminal"></i>
                 </button>
+                <button v-if="hasSniffer(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Radio sniffer'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleSniffer(node)">
+                  <i class="fa fa-fw fa-rss"></i>
+                </button>
                 <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-toggle="button" aria-pressed="false" v-tooltip:top="'Video'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
                   <i class="fa fa-fw fa-video-camera"></i>
                 </button>
@@ -132,6 +135,9 @@
               <div class="d-flex align-items-center justify-content-between bg-secondary">
                 <terminal :ref="`term_${node}`" :cols="80" :rows="20" :node="node" :expId="id" :user="currentUser" :token="token" style="flex-grow: 1"></terminal>
                 <img class="camera" v-if="hasCamera(node)" v-show="(token !== undefined) && cameraVisible(node)" :src="cameraUrl(node)" align="right">
+              </div>
+              <div class="bg-secondary">
+                <sniffer-panel v-if="hasSniffer(node)" :ref="`sniffer_${node}`" :node="node" :expId="id" :user="currentUser" :token="token"></sniffer-panel>
               </div>
             </td>
           </tr>
@@ -188,6 +194,7 @@
 
 <script>
 import Terminal from '@/components/Terminal'
+import SnifferPanel from '@/components/SnifferPanel'
 import MonitoringList from '@/components/MonitoringList'
 import FirmwareList from '@/components/FirmwareList'
 import { iotlab } from '@/rest'
@@ -203,6 +210,7 @@ export default {
 
   components: {
     Terminal,
+    SnifferPanel,
     MonitoringList,
     FirmwareList,
   },
@@ -229,6 +237,8 @@ export default {
       firmware: undefined,
       currentUser: auth.username,
       currentNode: undefined,
+      // monitoring profiles of the user, to find the nodes in sniffer mode
+      profiles: [],
     }
   },
 
@@ -277,6 +287,7 @@ export default {
 
   async created () {
     await this.getExperiment(this.id)
+    this.profiles = (await iotlab.getMonitoringProfiles().catch(() => [])) || []
     this.$nextTick(function () {
       $('[data-toggle="popover"]').popover({
         trigger: 'focus',
@@ -348,6 +359,11 @@ export default {
     },
     hasProfile (node) {
       return !(node.startsWith('rtl-sdr-') || node.startsWith('lora-gw-'))
+    },
+    hasSniffer (node) {
+      let name = this.getMonitoring(node)
+      let profile = (this.experiment.profiles || {})[name] || this.profiles.find(p => p.profilename === name)
+      return !!profile && !!profile.radio && profile.radio.mode === 'sniffer'
     },
     hasSerial (node) {
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
@@ -650,6 +666,10 @@ export default {
         let url = `https://${apiHost}/camera/${site}/${this.id}/${node}/${this.token}`
         return url
       }
+    },
+
+    toggleSniffer (node) {
+      this.$refs[`sniffer_${node}`][0].toggle()
     },
 
     toggleTerminal (node) {
