@@ -32,6 +32,10 @@
               <i class="fa fa-wifi" title="radio"></i> {{profile.radio.mode}}
               <span class="text-muted" title="channel">({{profile.radio.channels.join(',')}})</span>
             </template>
+            <template v-if="profile.events">
+              <i class="fa fa-bell-o" title="events"></i> events
+              <span class="text-muted" title="GPIO lines">({{profile.events.gpios.join(',')}})</span>
+            </template>
           </td>
         </tr>
         <tr v-if="store.profiles.length === 0">
