@@ -137,7 +137,7 @@
                 <img class="camera" v-if="hasCamera(node)" v-show="(token !== undefined) && cameraVisible(node)" :src="cameraUrl(node)" align="right">
               </div>
               <div class="bg-secondary">
-                <sniffer-panel v-if="hasSniffer(node)" :ref="`sniffer_${node}`" :node="node" :expId="id" :user="currentUser" :token="token"></sniffer-panel>
+                <sniffer-panel v-if="showNodesCommands && hasSniffer(node)" :ref="`sniffer_${node}`" :node="node" :expId="id" :user="currentUser" :token="token"></sniffer-panel>
               </div>
             </td>
           </tr>

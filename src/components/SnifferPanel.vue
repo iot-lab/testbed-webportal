@@ -111,9 +111,14 @@ export default {
       ws.onopen = () => { this.status = 'connected' }
       ws.onmessage = event => this.receive(event.data)
       ws.onclose = event => {
-        this.status = event.reason ? `closed: ${event.reason}` : 'closed'
+        if (event.reason) {
+          this.$notify({text: `Closing sniffer: ${event.reason}`, type: 'warning'})
+        }
+        this.close()
       }
-      ws.onerror = () => { this.status = 'connection error' }
+      ws.onerror = () => {
+        this.$notify({text: 'Sniffer connection error', type: 'error'})
+      }
       this.$timer = setInterval(this.flush, REFRESH_MS)
     },
     close () {
