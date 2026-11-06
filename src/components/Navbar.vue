@@ -3,7 +3,7 @@
     <nav class="navbar navbar-expand navbar-light bg-white border-bottom d-flex flex-column flex-md-row justify-content-center">
       <div>
         <a class="navbar-brand" href="/">
-          <img src="../assets/fit-iotlab3.png" alt="FIT IoT-LAB">
+          <img src="../assets/logo-iotlab.png" alt="FIT IoT-LAB">
         </a>
       </div>
       <div class="navbar-nav">
@@ -96,6 +96,6 @@ export default {
 }
 
 header nav .navbar-brand img {
-     height: 47px;
+     height: 27px;
 }
 </style>
