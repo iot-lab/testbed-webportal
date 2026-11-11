@@ -1,8 +1,19 @@
-## 2.0.0 (2020-07-09)
+## 1.4.0 (2026-11-11)
+
+First release since 1.3.0: it also contains the changes listed for 2.0.0
+(2020-07-09), which was never tagged.
 
 ### New features
 
-* Update Navbar with new IoT-LAB Website style
+* Linux nodes: boot an open Linux image of the user instead of flashing a
+  firmware, image chosen in the new experiment form
+* Monitoring profiles: outputs of the measures (files and streaming),
+  streaming destinations, GPIO events
+* User account: streaming destinations (add, edit, test, delete)
+* Experiment details: radio sniffer panel of the nodes, shell of the open
+  Linux nodes
+* Status view: GPIO events column of the nodes
+* Update Navbar with new IoT-LAB Website style, with its logo
 * Status view: add `Testbed activity` tab (Drawgantt)
 
 ### Enhancements
@@ -10,15 +21,25 @@
 * Status view:
   * Update sort function (`network_address`)
   * Add number of running experiments
+  * Monitoring properties of the nodes, mobility removed from all views
+* Signup: refuse disposable email addresses (blacklist and debounce.io API)
 
 ### Internal
 
+* Node properties updated through `/api` only: the legacy `/rest` API is no
+  longer called
+* Upgrade xterm (5.3.0)
 * Upgrade Bootstrap version (4.5.0)
-* Upgrade xterm (3.8.1)
+* GitHub action running the unit tests
 * Tests/unit: update snapshots
 
 ### Bug fixes
 
+* Close the terminals and the sniffer panel at the end of the experiment
+* Monitoring: profile form layout, events in the list of the profiles
+* Apache: check index.html at each visit, no stale portal after a deployment
+* Drawgantt: fix experiment nodes display
+* Signup: fix charter link
 * Fix favicon.ico display
 
 ## 1.3.0 (2019-11-12)
