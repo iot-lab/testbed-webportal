@@ -1,11 +1,14 @@
-import { THREE } from 'three'
+import * as THREE from 'three'
 
 var sTestEventType = 'mousedown'
 
 var phi, theta, distance
 
 var mouseX, mouseY
-var renderer, scene, camera, projector
+var renderer, scene, camera, raycaster, pointer, nodeTexture
+
+// diameter of the nodes, in the unit of their coordinates
+const NODE_SIZE = 2
 
 var nodeInfo, container
 
@@ -49,11 +52,12 @@ function init () {
 
   objects = []
 
-  renderer = new THREE.CanvasRenderer()
+  renderer = new THREE.WebGLRenderer({antialias: true})
   scene = new THREE.Scene()
   camera = new THREE.PerspectiveCamera(75, window3DWidth / window3DHeight, 1, 10000)
-  // Projecteur utiliser pour la selection de noeuds.
-  projector = new THREE.Projector()
+  // to find the node under the mouse
+  raycaster = new THREE.Raycaster()
+  pointer = new THREE.Vector2()
 
   container.appendChild(renderer.domElement)
 
@@ -63,7 +67,7 @@ function init () {
 
   createParticles(mapNodes)
 
-  camera.lookAt(scene.position)
+  lookAtScene()
 
   // création des 3 axes pour s'orienter
   debugAxis(40)
@@ -78,6 +82,16 @@ function init () {
 
   // Mise à jour de l'affichage
   render()
+}
+
+// The views of SiteCameras were tuned with three.js r68, whose lookAt()
+// ignored the parent of the object: the camera, a child of the scene, looked
+// from its position along the direction from its position to the position of
+// the scene. The current lookAt() works in world space, where the camera is at
+// scene.position + camera.position: the same direction aims at twice the
+// position of the scene
+function lookAtScene () {
+  camera.lookAt(scene.position.clone().multiplyScalar(2))
 }
 
 function set3dsize () {
@@ -115,22 +129,14 @@ function createParticles (nodes) {
   var ycenter = (ymax + ymin) / 2
   var zcenter = (zmax + zmin) / 2
 
-  // var nodeTexture = THREE.ImageUtils.loadTexture( 'static/node.png' );
-  // var nodeMaterial = new THREE.SpriteMaterial( { map: nodeTexture, useScreenCoordinates: false, color: 0xff0000 } );
-
+  nodeTexture = nodeTexture || discTexture()
   for (i = 0; i < nodes.length; i++) {
-    var couleur = 0xffffff
-    // var particle = new THREE.Particle(nodeMaterial)
-    var particle = new THREE.Particle(new THREE.SpriteCanvasMaterial({
-
-      color: couleur,
+    // a disc facing the camera, colored by the state of the node
+    var particle = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: nodeTexture,
+      color: 0xffffff,
+      transparent: true,
       opacity: 0.9,
-      program: function (context) {
-        context.beginPath()
-        context.arc(0, 0, 1, 0, Math.PI * 2, true)
-        context.closePath()
-        context.fill()
-      },
     }))
     particle.node = nodes[i]
     particle.name = nodes[i].network_address
@@ -141,20 +147,32 @@ function createParticles (nodes) {
     particle.state = nodes[i].state
     // particle.archi = nodes[i].archi.split(':')[0]
     // particle.mobile = nodes[i].mobile
-    particle.scale.x = particle.scale.y = 1
+    particle.scale.set(NODE_SIZE, NODE_SIZE, 1)
     objects.push(particle)
     scene.add(particle)
   }
   initColors()
 }
 
+// a white disc on a transparent canvas, the texture of the nodes
+function discTexture () {
+  var canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 64
+  var context = canvas.getContext('2d')
+  context.fillStyle = '#ffffff'
+  context.beginPath()
+  context.arc(32, 32, 31, 0, Math.PI * 2)
+  context.fill()
+  return new THREE.CanvasTexture(canvas)
+}
+
 function initColors () {
   for (var i = 0; i < objects.length; i++) {
-    objects[i].scale.x = objects[i].scale.y = 1
+    objects[i].scale.x = objects[i].scale.y = NODE_SIZE
     if (selectedNodes.findIndex(obj => obj.network_address === objects[i].name) !== -1) {
       // bleu clair
       objects[i].material.color.setHex(0x05a8fd)
-      objects[i].scale.x = objects[i].scale.y = 1.4
+      objects[i].scale.x = objects[i].scale.y = 1.4 * NODE_SIZE
     } else if (objects[i].state === 'Dead') {
       // gris
       objects[i].material.color.setHex(0x868e96)
@@ -184,7 +202,7 @@ function render (computeCamPos = true) {
     camera.position.y = scene.position.y + distance * Math.sin(phi * Math.PI / 360)
     camera.position.z = scene.position.z + distance * Math.cos(theta * Math.PI / 360) * Math.cos(phi * Math.PI / 360)
   }
-  camera.lookAt(scene.position)
+  lookAtScene()
   camera.updateMatrix()
   renderer.setClearColor(0x343a40, 1)
   // renderer.clear()
@@ -208,10 +226,9 @@ function findNodeUnderMouse (event) {
   var top = posY - rect.top - target.clientTop + target.scrollTop
   var deviceX = left / target.clientWidth * 2 - 1
   var deviceY = -top / target.clientHeight * 2 + 1
-  var vector = new THREE.Vector3(deviceX, deviceY, 0.5)
-  projector.unprojectVector(vector, camera)
-  var ray = new THREE.Raycaster(camera.position, vector.sub(camera.position).normalize())
-  var intersects = ray.intersectObjects(objects)
+  pointer.set(deviceX, deviceY)
+  raycaster.setFromCamera(pointer, camera)
+  var intersects = raycaster.intersectObjects(objects)
   // filter out wrong results
   intersects = intersects.filter(obj => !isNaN(obj.distance))
   // console.log(intersects)
@@ -259,15 +276,8 @@ function v (x, y, z) {
  *
  */
 function createAxis (p1, p2, color) {
-  var line
-  var lineGeometry = new THREE.Geometry()
-  var lineMat = new THREE.LineBasicMaterial({
-    color: color,
-    lineWidth: 2,
-  })
-  lineGeometry.vertices.push(p1, p2)
-  line = new THREE.Line(lineGeometry, lineMat)
-  scene.add(line)
+  var lineGeometry = new THREE.BufferGeometry().setFromPoints([p1, p2])
+  scene.add(new THREE.Line(lineGeometry, new THREE.LineBasicMaterial({color: color})))
 }
 
 /*
