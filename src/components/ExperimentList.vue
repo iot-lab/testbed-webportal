@@ -298,9 +298,10 @@ export default {
       if (polling) {
         this.enablePolling()
         this.stopPolling()
-        removeEventListener('blur', this.disablePolling)
-        removeEventListener('focus', this.enablePolling)
       }
+      // also after a refresh error, which stopped the polling
+      removeEventListener('blur', this.disablePolling)
+      removeEventListener('focus', this.enablePolling)
     },
 
     async stopExperiment (exp, confirmed = false) {
