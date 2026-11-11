@@ -12,7 +12,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="profile in store.profiles" v-if="filterByArchi(profile)">
+        <tr v-for="profile in filteredProfiles">
           <td>
             <a v-if="select" href="#" @click.prevent="selectItem(profile)">{{profile.profilename}}</a>
             <router-link v-else :to="{name: 'monitoring', params: {name: profile.profilename}}">
@@ -81,6 +81,12 @@ export default {
     } catch (err) {
       this.$notify({text: 'Failed to load profiles', type: 'error'})
     }
+  },
+
+  computed: {
+    filteredProfiles () {
+      return this.store.profiles.filter(this.filterByArchi)
+    },
   },
 
   methods: {

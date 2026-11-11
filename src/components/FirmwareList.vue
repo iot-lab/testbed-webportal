@@ -20,7 +20,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="firmware in store.firmwares" v-if="filter(firmware)">
+        <tr v-for="firmware in filteredFirmwares">
           <td>
             <a v-if="select" href="#" @click.prevent="selectItem(firmware)">{{firmware.name}}</a>
             <router-link v-else :to="{name: 'firmware', params: {name: firmware.name}}">
@@ -78,6 +78,12 @@ export default {
     } catch (err) {
       this.$notify({text: 'Failed to load firmwares', type: 'error'})
     }
+  },
+
+  computed: {
+    filteredFirmwares () {
+      return this.store.firmwares.filter(this.filter)
+    },
   },
 
   methods: {
