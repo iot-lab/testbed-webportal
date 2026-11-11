@@ -76,10 +76,10 @@ export default defineConfig(({ mode }) => {
         reporter: ['text-summary', 'text', 'json', 'lcov', 'html'],
         // ratchet: raised when the coverage grows, never lowered
         thresholds: {
-          lines: 41,
-          statements: 45,
-          branches: 34,
-          functions: 47,
+          lines: 57,
+          statements: 59,
+          branches: 47,
+          functions: 62,
         },
       },
     },
