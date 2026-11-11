@@ -1,11 +1,22 @@
 import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
-var sTestEventType = 'mousedown'
+var renderer, scene, camera, controls, raycaster, pointer, nodeTexture
 
-var phi, theta, distance
+// view of a site without a view in SiteCameras: from the south, 50 degrees
+// above the horizon, 100 units away from the center of the nodes
+const DEFAULT_CAMERA = new THREE.Vector3(0, -76.6, 64.3)
 
-var mouseX, mouseY
-var renderer, scene, camera, raycaster, pointer, nodeTexture
+// a click selects the node under the mouse, a drag moves the view: between
+// the press and the release of a click, the mouse moves less than this, in
+// pixels
+const CLICK_MAX_MOVE = 4
+
+// position of the press of the left button, until its release
+var pressed
+
+// center of the nodes, in the coordinates of the scene
+var nodesCenter = new THREE.Vector3()
 
 // diameter of the nodes, in the unit of their coordinates
 const NODE_SIZE = 2
@@ -39,12 +50,6 @@ function loadNodes (liste) {
  */
 
 function init () {
-  phi = -100
-  theta = 0
-  distance = 100
-
-  mouseX = mouseY = 0
-
   container = document.getElementById('map3d')
   nodeInfo = document.getElementById('nodeInfo')
   container.innerHTML = ''
@@ -52,46 +57,48 @@ function init () {
 
   objects = []
 
+  // the map of another site replaces this one: free its WebGL context, the
+  // browser keeps a few of them only
+  if (controls) controls.dispose()
+  if (renderer) {
+    renderer.dispose()
+    renderer.forceContextLoss()
+  }
   renderer = new THREE.WebGLRenderer({antialias: true})
+  renderer.setClearColor(0x343a40, 1)
   scene = new THREE.Scene()
-  camera = new THREE.PerspectiveCamera(75, window3DWidth / window3DHeight, 1, 10000)
+  camera = new THREE.PerspectiveCamera(75, 1, 1, 10000)
+  // the height of the nodes is z
+  camera.up.set(0, 0, 1)
   // to find the node under the mouse
   raycaster = new THREE.Raycaster()
   pointer = new THREE.Vector2()
 
   container.appendChild(renderer.domElement)
 
+  // the usual mouse of the 3D views: the left button rotates, the wheel
+  // zooms, the middle and right buttons move the view
+  controls = new OrbitControls(camera, renderer.domElement)
+  controls.mouseButtons = {LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN}
+  controls.addEventListener('change', render)
+  camera.position.copy(DEFAULT_CAMERA)
+  controls.target.set(0, 0, 0)
+
   window.addEventListener('resize', set3dsize, false)
-  scene.add(camera)
-  set3dsize()
 
   createParticles(mapNodes)
 
-  lookAtScene()
-
-  // création des 3 axes pour s'orienter
+  // the axes, to find one's way
   debugAxis(40)
 
-  // gestion des actions de la souris
-  container.onmousedown = OnMouseDown
-  container.onmouseup = OnMouseUp
-  container.onmousemove = displayNodeInfo
+  // a click on a node selects it, the details of the node under the mouse
+  renderer.domElement.addEventListener('pointerdown', onPointerDown)
+  renderer.domElement.addEventListener('pointerup', onPointerUp)
+  renderer.domElement.addEventListener('pointermove', onPointerMove)
 
-  container.addEventListener('DOMMouseScroll', wheel, false) // mozilla
-  container.onmousewheel = wheel // IE - Chrome
-
-  // Mise à jour de l'affichage
+  set3dsize()
+  controls.update()
   render()
-}
-
-// The views of SiteCameras were tuned with three.js r68, whose lookAt()
-// ignored the parent of the object: the camera, a child of the scene, looked
-// from its position along the direction from its position to the position of
-// the scene. The current lookAt() works in world space, where the camera is at
-// scene.position + camera.position: the same direction aims at twice the
-// position of the scene
-function lookAtScene () {
-  camera.lookAt(scene.position.clone().multiplyScalar(2))
 }
 
 function set3dsize () {
@@ -151,6 +158,9 @@ function createParticles (nodes) {
     objects.push(particle)
     scene.add(particle)
   }
+  nodesCenter.set(0, 0, 0)
+  objects.forEach(obj => nodesCenter.add(obj.position))
+  if (objects.length) nodesCenter.divideScalar(objects.length)
   initColors()
 }
 
@@ -189,27 +199,10 @@ function initColors () {
   }
 }
 
-/*
- * Fonction permettant d'actualiser la scene
- * (fonction d'affichage)
- *
- */
-function render (computeCamPos = true) {
-  // requestAnimationFrame(render)
+// draws the scene, at each change of the view or of the nodes
+function render () {
   initColors()
-  if (computeCamPos) {
-    camera.position.x = scene.position.x + distance * Math.sin(theta * Math.PI / 360) * Math.cos(phi * Math.PI / 360)
-    camera.position.y = scene.position.y + distance * Math.sin(phi * Math.PI / 360)
-    camera.position.z = scene.position.z + distance * Math.cos(theta * Math.PI / 360) * Math.cos(phi * Math.PI / 360)
-  }
-  lookAtScene()
-  camera.updateMatrix()
-  renderer.setClearColor(0x343a40, 1)
-  // renderer.clear()
   renderer.render(scene, camera)
-
-  console.log(`Cam Pos (x, y, z | theta, phi, dist) = ${camera.position.x}, ${camera.position.y}, ${camera.position.z} | ${theta}, ${phi}, ${distance}`)
-  console.log('Scene Pos (x, y, z)', scene.position)
 }
 
 /*
@@ -291,35 +284,27 @@ function debugAxis (axisLength) {
   createAxis(v(0, 0, 0), v(0, 0, axisLength), 0x0000FF)
 }
 
-/*
- * Fonction permettant une action après un clic
- * traite les deux cas clic droit et clic gauche
- */
-function OnMouseDown (e) {
-  var clickType = 'LEFT'
-  if (e.type !== sTestEventType) return true
-  if (e.which) {
-    if (e.which === 3) clickType = 'RIGHT'
-    if (e.which === 2) clickType = 'MIDDLE'
-  }
-  mouseX = e.clientX
-  mouseY = e.clientY
-  if (clickType === 'RIGHT') {
-    document.onmousemove = onDocumentMouseMoveRot
-  }
-  if (clickType === 'LEFT') {
-    var obj = findNodeUnderMouse(e)
-    if (obj !== null) toggleNode(obj)
-    else document.onmousemove = onDocumentMouseMoveTranslate
-  }
+function onPointerDown (event) {
+  pressed = event.button === 0 ? {x: event.clientX, y: event.clientY} : undefined
 }
 
-/*
- * Fonction permettant une action lors de l'arrêt d'un clic
- *
- */
-function OnMouseUp (e) {
-  document.onmousemove = displayNodeInfo
+// a release of the left button close to its press is a click: it selects or
+// unselects the node under the mouse, a drag rotated the view
+function onPointerUp (event) {
+  if (pressed && event.button === 0 &&
+      Math.abs(event.clientX - pressed.x) + Math.abs(event.clientY - pressed.y) < CLICK_MAX_MOVE) {
+    var obj = findNodeUnderMouse(event)
+    if (obj !== null) {
+      toggleNode(obj)
+      render()
+    }
+  }
+  pressed = undefined
+}
+
+// the details of the node under the mouse, not while the view moves
+function onPointerMove (event) {
+  if (event.buttons === 0) displayNodeInfo(event)
 }
 
 function badgeClass (value) {
@@ -377,91 +362,6 @@ function displayNodeInfo (e) {
 }
 
 /*
- * Fonction permettant la rotation de la camera lors d'un clic droit
- *
- */
-function onDocumentMouseMoveRot (event) {
-  var NewmouseX = event.clientX
-  var NewmouseY = event.clientY
-  var DeltaX = NewmouseX - mouseX
-  var DeltaY = NewmouseY - mouseY
-
-  mouseX = NewmouseX
-  mouseY = NewmouseY
-
-  theta -= DeltaX
-  phi += DeltaY
-  if (phi > 180) phi = 180
-  if (phi < -180) phi = -180
-
-  render()
-}
-
-/*
- * Fonction permettant la translation de la camera lors d'un clic gauche
- *
- */
-function onDocumentMouseMoveTranslate (event) {
-  console.log('translate')
-  var NewmouseX = event.clientX
-  var NewmouseY = event.clientY
-  var DeltaX = NewmouseX - mouseX
-  var DeltaY = NewmouseY - mouseY
-
-  mouseX = NewmouseX
-  mouseY = NewmouseY
-
-  scene.position.x -= DeltaX
-  scene.position.y += DeltaY
-  camera.position.x -= DeltaX
-  camera.position.y += DeltaY
-  render(false)
-}
-
-/*
- * This function was taken here : http://www.adomas.org/javascript-mouse-wheel/
- * Event handler for mouse wheel event.
- * Permet l'interaction avec le scroll de la souris
- */
-function wheel (event) {
-  console.log('wheel')
-  var delta = 0
-  if (!event) { /* For IE */
-    event = window.event
-  }
-  if (event.wheelDelta) { /* IE/Opera */
-    delta = event.wheelDelta / 120
-  } else if (event.detail) { /** Mozilla case */
-    /** In Mozilla, sign of delta is different than in IE
-     * Also, delta is multiple of 3
-     */
-    delta = -event.detail / 3
-  }
-  /** If delta is nonzero, handle it.
-   * Basically, delta is now positive if wheel was scrolled up,
-   * and negative, if wheel was scrolled down.
-   */
-  if (delta) {
-    Zoom(delta)
-  }
-  /** Prevent default actions caused by mouse wheel.
-   * That might be ugly, but we handle scrolls somehow
-   * anyway, so don't bother here..
-   */
-  event.preventDefault()
-  event.returnValue = false
-}
-
-/*
- * Fonction utilisé pour le zoom de la souris
- *
- */
-function Zoom (delta) {
-  distance += delta * 5
-  render()
-}
-
-/*
  * Set callback when node selection changes
  *
  */
@@ -479,41 +379,32 @@ function setSelectedNodes (nodes) {
 }
 
 /*
- * Set camera position with rectangular coordinates
- *
+ * The views of SiteCameras: setScenePosition(origin) then
+ * setCameraRect(camera). They were tuned with three.js r68, where the camera
+ * was a child of the scene and its lookAt() ignored the parent: it was at
+ * scene position + camera position and looked along the direction from the
+ * camera position to the scene position. The same view here, rotating around
+ * the point of that line at the depth of the nodes, the closest to their
+ * center: the middle of the screen, in the site.
  */
 function setCameraRect (x, y, z) {
-  camera.position.x = x
-  camera.position.y = y
-  camera.position.z = z
-  let dx = x - scene.position.x
-  let dy = y - scene.position.y
-  let dz = z - scene.position.z
-  distance = Math.sqrt(dx ** 2 + dy ** 2 + dz ** 2)
-  theta = Math.atan2(dx, dz) * 360 / Math.PI
-  phi = Math.asin(dy / distance) * 360 / Math.PI
+  var position = new THREE.Vector3(x, y, z)
+  var direction = scene.position.clone().sub(position).normalize()
+  camera.position.copy(position).add(scene.position)
+  var center = nodesCenter.clone().add(scene.position)
+  var depth = center.sub(camera.position).dot(direction)
+  controls.target.copy(camera.position).addScaledVector(direction, depth > 0 ? depth : 1)
+  controls.update()
   render()
 }
 
-/*
- * Set camera position with spherical coordinates
- *
- */
-function setCameraSphere (d, theta_, phi_) {
-  distance = d
-  theta = theta_
-  phi = phi_
-  render()
-}
-
-/*
- * Set scene origin position
- *
- */
+// moves the scene, the view of the nodes stays the same
 function setScenePosition (x, y, z) {
-  scene.position.x = x
-  scene.position.y = y
-  scene.position.z = z
+  var shift = new THREE.Vector3(x, y, z).sub(scene.position)
+  scene.position.add(shift)
+  camera.position.add(shift)
+  controls.target.add(shift)
+  controls.update()
   render()
 }
 
@@ -523,6 +414,5 @@ export const map3d = {
   setSelectedCallback,
   setSelectedNodes,
   setCameraRect,
-  setCameraSphere,
   setScenePosition,
 }
