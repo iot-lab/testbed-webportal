@@ -20,7 +20,7 @@
             <user-form :user="user" ref="user" :admin="true" :hidden="['password']"></user-form>
             <div class="form-group">
               <button class="btn btn-success" type="submit">Create account</button>
-              <button class="btn btn-secondary ml-1" type="reset" @click="$refs.user.clean()">Clear</button>
+              <button class="btn btn-secondary ml-1" type="reset" @click="clearUser">Clear</button>
             </div>
           </form>
 
@@ -69,7 +69,7 @@
               <user-form :user="users" ref="users" :admin="true" :hidden="['firstName','lastName','email', 'password']"></user-form>
               <div class="form-group">
                 <button class="btn btn-success" type="submit">Create accounts</button>
-                <button class="btn btn-secondary ml-1" type="reset" @click="$refs.users.clean(); baseLogin = ''; $validator.reset()">Clear</button>
+                <button class="btn btn-secondary ml-1" type="reset" @click="clearUsers">Clear</button>
               </div>
           </form>
 
@@ -85,6 +85,19 @@ import {Validator} from 'vee-validate'
 import UserForm from '@/components/UserForm'
 import {iotlab} from '@/rest'
 import {auth} from '@/auth'
+
+// the users of the forms, empty
+function newUser () {
+  return {sshkeys: ['']}
+}
+
+function newUsers () {
+  return {
+    sshkeys: [''],
+    groups: ['training'],
+    'motivations': `# created by ${auth.username} for <DESCRIBE THE EVENT>`,
+  }
+}
 
 export default {
   name: 'AdminAddUser',
@@ -110,14 +123,8 @@ export default {
 
   data () {
     return {
-      user: {
-        sshkeys: [''],
-      },
-      users: {
-        sshkeys: [''],
-        groups: ['training'],
-        'motivations': `# created by ${auth.username} for <DESCRIBE THE EVENT>`,
-      },
+      user: newUser(),
+      users: newUsers(),
       qty: 3,
       baseLogin: '',
       showQty: false,
@@ -129,6 +136,16 @@ export default {
     },
   },
   methods: {
+    clearUser () {
+      this.user = newUser()
+      this.$refs.user.clean()
+    },
+    clearUsers () {
+      this.users = newUsers()
+      this.baseLogin = ''
+      this.$refs.users.clean()
+      this.$validator.reset()
+    },
     async createSingle () {
       if (!(await this.$refs.user.validate())) {
         return

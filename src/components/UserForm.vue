@@ -255,15 +255,13 @@ export default {
   },
 
   methods: {
-    clean (newUser = {}) {
-      // clear errors
+    // the parent gives the user to edit, the form clears its errors
+    clean () {
       this.$validator.reset()
       this.dirty = {
         category: false,
         country: false,
       }
-      // reset user value
-      this.user = newUser
     },
     async getDebounceEmail (emailUser) {
       try {

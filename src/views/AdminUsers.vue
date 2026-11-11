@@ -73,7 +73,7 @@
               </router-link>
               <a href="" class="btn btn-sm border-0 btn-outline-secondary" v-tooltip:top="'Edit'"
                 data-toggle="modal" data-target=".edit-user-modal"
-                @click="currentUser = JSON.parse(JSON.stringify(user)); $refs.user.clean(user)">
+                @click="currentUser = JSON.parse(JSON.stringify(user)); $refs.user.clean()">
                 <i class="fa fa-fw fa-pencil"></i>
               </a>
               <a href="" class="btn btn-sm border-0 btn-outline-secondary" v-tooltip:top="'Email'"
