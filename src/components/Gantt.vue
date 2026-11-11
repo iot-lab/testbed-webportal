@@ -67,7 +67,7 @@
 </template>
 <script>
 import { iotlab } from '@/rest'
-import moment from 'moment-timezone'
+import dayjs from '@/dates'
 import $ from 'jquery'
 import { auth } from '@/auth'
 import { S_PER_MIN, S_PER_HOUR, S_PER_DAY, S_PER_WEEK } from '@/constants'
@@ -172,10 +172,10 @@ export default {
         let stopDate = (new Date(nodesState.stop_date)).getTime() / 1000
         let openEnded = stopDate === 0
         let svgNodeState = {
-          start: moment(nodesState.start_date).unix(),
-          start_date: moment(nodesState.start_date).tz(this.timezone),
+          start: dayjs(nodesState.start_date).unix(),
+          start_date: dayjs(nodesState.start_date).tz(this.timezone),
           stop: openEnded ? this.gantt_stop_date : stopDate,
-          stop_date: moment(nodesState.stop_date).tz(this.timezone),
+          stop_date: dayjs(nodesState.stop_date).tz(this.timezone),
           state: nodesState.state,
           open_ended: openEnded,
         }
@@ -274,9 +274,8 @@ export default {
     },
   },
   created () {
-    window.moment = moment
-
-    this.now = moment.tz(this.timezone)
+    // the instants are absolute, the time zone is the one of the display
+    this.now = dayjs()
     this.gantt_now = this.now.unix()
     this.load()
   },
@@ -319,7 +318,7 @@ export default {
       $('.tooltip').remove()
     },
     time (val) {
-      return moment(this.now).add(val, 'seconds')
+      return this.now.add(val, 'second')
     },
     refresh () {
       console.log('Refreshing...')
@@ -371,11 +370,11 @@ export default {
     },
 
     ymddate (d) {
-      return moment(d * 1000).tz(this.timezone).format('YYYY-MM-DD')
+      return dayjs.unix(d).tz(this.timezone).format('YYYY-MM-DD')
     },
 
     hmsdate (d) {
-      return moment(d * 1000).tz(this.timezone).format('HH:mm')
+      return dayjs.unix(d).tz(this.timezone).format('HH:mm')
     },
 
     fmod (a, b) {

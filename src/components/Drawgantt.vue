@@ -34,7 +34,7 @@
 <script>
 import Multiselect from 'vue-multiselect'
 import { S_PER_DAY, S_PER_WEEK, S_PER_HOUR } from '@/constants'
-import moment from 'moment-timezone'
+import dayjs, { timeZones } from '@/dates'
 import Gantt from '@/components/Gantt'
 
 const DEFAULT_RELATIVE_WINDOW = {start: -S_PER_DAY, stop: S_PER_DAY}
@@ -54,7 +54,7 @@ export default {
       active: 0,
       relative_window: Object.assign({}, DEFAULT_RELATIVE_WINDOW),
       timezone: 'UTC',
-      tzUser: moment.tz.guess(),
+      tzUser: dayjs.tz.guess(),
       zoom_window: {},
 
       S_PER_DAY: S_PER_DAY,
@@ -81,7 +81,7 @@ export default {
     },
     tzNames () {
       // filtered tz names
-      let tzNames = moment.tz.names()
+      let tzNames = timeZones()
         .filter(z => z !== 'UTC' && z !== this.tzUser)
         .sort()
       tzNames.unshift(this.tzUser)

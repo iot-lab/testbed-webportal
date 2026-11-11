@@ -1,29 +1,29 @@
 import Vue from 'vue'
-import moment from 'moment'
+import dayjs from '@/dates'
 import humanizeDuration from 'humanize-duration'
 import { pluralize } from '@/utils'
 
 export const fromTimestamp = function (value) {
   if (value) {
-    return moment.unix(value).format('YYYY-MM-DD HH:mm:ss')
+    return dayjs.unix(value).format('YYYY-MM-DD HH:mm:ss')
   }
 }
 
 export const formatDate = function (value) {
   if (value) {
-    return moment(String(value)).format('YYYY-MM-DD')
+    return dayjs(String(value)).format('YYYY-MM-DD')
   }
 }
 
 export const formatDateTime = function (value, duration = 0) {
   if (value) {
-    return moment(String(value)).add(duration, 'minutes').format('YYYY-MM-DD HH:mm')
+    return dayjs(String(value)).add(duration, 'minute').format('YYYY-MM-DD HH:mm')
   }
 }
 
 export const formatDateTimeSec = function (value) {
   if (value) {
-    return moment(String(value)).format('YYYY-MM-DD HH:mm:ss')
+    return dayjs(String(value)).format('YYYY-MM-DD HH:mm:ss')
   }
 }
 

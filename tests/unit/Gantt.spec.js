@@ -60,9 +60,8 @@ afterEach(() => {
 })
 
 describe('Gantt.vue', () => {
-  it('sets the moment global and loads the window around now', async () => {
+  it('loads the window around now', async () => {
     const {vm} = await mountGantt()
-    expect(window.moment).toBeDefined()
     const [start, stop] = iotlab.getDrawganttNodes.mock.calls[0]
     expect(start.toISOString()).toEqual('2026-11-12T04:00:00.000Z')
     expect(stop.toISOString()).toEqual('2026-11-13T04:00:00.000Z')

@@ -42,9 +42,6 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: [
         { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
-        // the CommonJS build of moment, as webpack resolved it: moment-timezone
-        // requires it, the ES sources (jsnext:main) break that require
-        { find: /^moment$/, replacement: 'moment/moment.js' },
       ],
       // components are imported without their .vue extension
       extensions: ['.mjs', '.js', '.json', '.vue'],
