@@ -1,6 +1,6 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
-import VeeValidate from 'vee-validate'
+import $ from 'jquery'
 import EmailForm from '@/components/EmailForm'
 import { iotlab } from '@/rest'
 vi.mock('@/rest')
@@ -36,12 +36,25 @@ describe('EmailForm.vue', () => {
     expect(wrapper.element).toMatchSnapshot()
   })
 
-  // it('should send email', () => {
-  //   const wrapper = shallowMount(EmailForm, {localVue, router, propsData: {
-  //     to: 'a@a.com',
-  //     subject: 'subject',
-  //     message: 'message',
-  //   }})
-  // })
+  it('sends what was typed, the props unchanged', async () => {
+    iotlab.sendMail.mockResolvedValue({})
+    $.fn.modal = vi.fn()
+    const $notify = vi.fn()
+    const $validator = {validateAll: vi.fn().mockResolvedValue(true)}
+    const propsData = {to: 'a@a.com', subject: 'subject', message: 'message'}
+    const wrapper = shallowMount(EmailForm, {localVue, router, mocks: {errors, $notify, $validator}, propsData})
+    await wrapper.find('input[name=recipients]').setValue('b@b.com, admin@iot-lab.info')
+    await wrapper.find('input[name=subject]').setValue('maintenance')
+    await wrapper.vm.send()
+    expect(iotlab.sendMail).toHaveBeenCalledWith(['b@b.com', 'admin@iot-lab.info'], 'maintenance', 'message')
+    expect(wrapper.props()).toEqual(propsData)
+    expect($notify).toHaveBeenCalledWith({text: 'Email sent', type: 'success'})
+  })
 
+  it('takes the recipients of another user', async () => {
+    const wrapper = shallowMount(EmailForm, {localVue, router, mocks: {errors}, propsData: {to: 'a@a.com'}})
+    await wrapper.find('input[name=recipients]').setValue('typed@a.com')
+    await wrapper.setProps({to: 'c@c.com'})
+    expect(wrapper.find('input[name=recipients]').element.value).toEqual('c@c.com')
+  })
 })

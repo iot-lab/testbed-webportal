@@ -2,7 +2,7 @@
   <div>
     <div class="form-group">
       <label class="form-control-label">Recipients <small class="text-muted">(comma separated)</small></label>
-      <input v-model="to" name="recipients" class="form-control" type="text"
+      <input v-model="mail.to" name="recipients" class="form-control" type="text"
         placeholder="Recipients" v-validate="'required'"
         :class="{'is-invalid': errors.has('recipients') }">
       <div class="invalid-feedback" v-show="errors.has('recipients')" v-html="errors.first('recipients')">
@@ -11,7 +11,7 @@
 
     <div class="form-group">
       <label class="form-control-label">Subject</label>
-      <input v-model="subject" name="subject" class="form-control" type="text"
+      <input v-model="mail.subject" name="subject" class="form-control" type="text"
         placeholder="Subject" v-validate="'required'"
         :class="{'is-invalid': errors.has('subject') }">
       <div class="invalid-feedback" v-show="errors.has('subject')" v-html="errors.first('subject')">
@@ -19,7 +19,7 @@
     </div>
 
     <div class="form-group">
-      <textarea v-model="message"
+      <textarea v-model="mail.message"
         name="message"
         class="form-control"
         rows="8"
@@ -65,10 +65,24 @@ https://www.iot-lab.info`,
     },
   },
 
+  data () {
+    return {
+      // the fields edited, initialized by the props
+      mail: {to: this.to, subject: this.subject, message: this.message},
+    }
+  },
+
   computed: {
     recipients () {
-      return this.to.split(',').map(email => email.trim())
+      return this.mail.to.split(',').map(email => email.trim())
     },
+  },
+
+  watch: {
+    // the parent gives the recipients of another user
+    to (value) { this.mail.to = value },
+    subject (value) { this.mail.subject = value },
+    message (value) { this.mail.message = value },
   },
 
   methods: {
@@ -78,7 +92,7 @@ https://www.iot-lab.info`,
           return false
         }
         try {
-          await iotlab.sendMail(this.recipients, this.subject, this.message)
+          await iotlab.sendMail(this.recipients, this.mail.subject, this.mail.message)
           this.$notify({text: 'Email sent', type: 'success'})
           $('.email-user-modal').modal('hide')
         } catch (err) {
