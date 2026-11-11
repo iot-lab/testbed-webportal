@@ -1,25 +1,27 @@
 import Vue from 'vue'
 import Router from 'vue-router'
-import Page404 from '@/404'
-import Login from '@/views/Login'
-import ResetPassword from '@/views/ResetPassword'
-import Signup from '@/views/Signup'
-import ActivateAccount from '@/views/ActivateAccount'
-import UserAccount from '@/views/UserAccount'
-import AdminGroups from '@/views/AdminGroups'
-import AdminUsers from '@/views/AdminUsers'
-import AdminAddUser from '@/views/AdminAddUser'
-import AdminExperiments from '@/views/AdminExperiments'
-import Resources from '@/views/Resources'
-import Monitoring from '@/views/Monitoring'
-import MonitoringList from '@/components/MonitoringList'
-import Firmware from '@/views/Firmware'
-import FirmwareList from '@/components/FirmwareList'
-import NewExperiment from '@/views/NewExperiment'
-import ExperimentDetails from '@/views/ExperimentDetails'
-import Dashboard from '@/views/Dashboard'
-import Status from '@/views/Status'
 import {auth} from './auth'
+
+// the pages are loaded when they are visited
+const Page404 = () => import('@/404')
+const Login = () => import('@/views/Login')
+const ResetPassword = () => import('@/views/ResetPassword')
+const Signup = () => import('@/views/Signup')
+const ActivateAccount = () => import('@/views/ActivateAccount')
+const UserAccount = () => import('@/views/UserAccount')
+const AdminGroups = () => import('@/views/AdminGroups')
+const AdminUsers = () => import('@/views/AdminUsers')
+const AdminAddUser = () => import('@/views/AdminAddUser')
+const AdminExperiments = () => import('@/views/AdminExperiments')
+const Resources = () => import('@/views/Resources')
+const Monitoring = () => import('@/views/Monitoring')
+const MonitoringList = () => import('@/components/MonitoringList')
+const Firmware = () => import('@/views/Firmware')
+const FirmwareList = () => import('@/components/FirmwareList')
+const NewExperiment = () => import('@/views/NewExperiment')
+const ExperimentDetails = () => import('@/views/ExperimentDetails')
+const Dashboard = () => import('@/views/Dashboard')
+const Status = () => import('@/views/Status')
 
 Vue.use(Router)
 

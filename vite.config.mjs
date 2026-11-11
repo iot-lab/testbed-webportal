@@ -39,16 +39,6 @@ export default defineConfig(({ mode }) => {
       // transformed by provideTempusDominusImports in dev too
       exclude: ['tempusdominus-bootstrap-4'],
     },
-    build: {
-      rollupOptions: {
-        output: {
-          // libraries in their own chunk, cached across the deployments
-          manualChunks (id) {
-            if (id.includes('node_modules')) return 'vendor'
-          },
-        },
-      },
-    },
     resolve: {
       alias: [
         { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
