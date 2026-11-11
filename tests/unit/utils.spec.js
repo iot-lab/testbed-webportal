@@ -25,3 +25,76 @@ describe('Utility "replaceAll".', () => {
     expect(Utils.replaceAll('toto', 'o', 'in')).toEqual('tintin')
   })
 })
+
+describe('Utility "pluralize".', () => {
+  it('adds an s after a quantity above 1', () => {
+    expect(Utils.pluralize(1, 'node')).toEqual('1 node')
+    expect(Utils.pluralize(3, 'node')).toEqual('3 nodes')
+  })
+})
+
+describe('Utility "expandIds" with duplicates.', () => {
+  it('sorts the ids and removes the duplicates', () => {
+    expect(Utils.expandIds('5+1-3+2')).toEqual([1, 2, 3, 5])
+  })
+})
+
+describe('Utility "sleep".', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('resolves after the given milliseconds', async () => {
+    vi.useFakeTimers()
+    let done = false
+    const sleeping = Utils.sleep(1000).then(() => { done = true })
+    await vi.advanceTimersByTimeAsync(999)
+    expect(done).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    await sleeping
+    expect(done).toBe(true)
+  })
+})
+
+describe('Utility "md5Hash".', () => {
+  it('computes the MD5 of strings', () => {
+    expect(Utils.md5Hash('')).toEqual('d41d8cd98f00b204e9800998ecf8427e')
+    expect(Utils.md5Hash('abc')).toEqual('900150983cd24fb0d6963f7d28e17f72')
+    expect(Utils.md5Hash('The quick brown fox jumps over the lazy dog')).toEqual('9e107d9d372bb6826bd81d3542a419d6')
+  })
+})
+
+describe('Utilities downloading files.', () => {
+  let clicked
+
+  beforeEach(() => {
+    clicked = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      clicked.push({href: this.getAttribute('href'), download: this.getAttribute('download')})
+    })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('downloads an object as JSON, then removes the link', () => {
+    Utils.downloadObjectAsJson({id: 1}, 'nodes')
+    expect(clicked).toEqual([{href: 'data:text/json;charset=utf-8,' + encodeURIComponent('{"id":1}'), download: 'nodes.json'}])
+    expect(document.querySelectorAll('a')).toHaveLength(0)
+  })
+
+  it('downloads objects as CSV, one line each', () => {
+    Utils.downloadObjectAsCsv([{id: 1, name: 'm3-1'}, {id: 2, name: 'a "b", c'}], 'nodes', {fields: ['id', 'name']})
+    expect(clicked[0].download).toEqual('nodes.csv')
+    const csv = decodeURIComponent(clicked[0].href.replace('data:text/csv;charset=utf-8,', ''))
+    expect(csv).toEqual('"id","name"\n1,"m3-1"\n2,"a ""b"", c"')
+  })
+
+  it('downloads a binary file', () => {
+    window.URL.createObjectURL = vi.fn(() => 'blob:firmware')
+    Utils.downloadAsFile('firmware.elf', 'ELF')
+    expect(clicked).toEqual([{href: 'blob:firmware', download: 'firmware.elf'}])
+    expect(window.URL.createObjectURL.mock.calls[0][0].type).toEqual('application/octet-stream')
+  })
+})
