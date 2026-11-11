@@ -274,7 +274,7 @@ export default {
     },
   },
   created () {
-    global.moment = moment
+    window.moment = moment
 
     this.now = moment.tz(this.timezone)
     this.gantt_now = this.now.unix()
