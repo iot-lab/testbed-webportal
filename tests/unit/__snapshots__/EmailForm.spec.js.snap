@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`EmailForm.vue should match snapshot 1`] = `
+exports[`EmailForm.vue > should match snapshot 1`] = `
 <div>
   <div
     class="form-group"
@@ -15,20 +15,17 @@ exports[`EmailForm.vue should match snapshot 1`] = `
         (comma separated)
       </small>
     </label>
-     
     <input
       class="form-control"
       name="recipients"
       placeholder="Recipients"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"
     />
   </div>
-   
   <div
     class="form-group"
   >
@@ -37,20 +34,17 @@ exports[`EmailForm.vue should match snapshot 1`] = `
     >
       Subject
     </label>
-     
     <input
       class="form-control"
       name="subject"
       placeholder="Subject"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"
     />
   </div>
-   
   <div
     class="form-group"
   >
@@ -60,7 +54,6 @@ exports[`EmailForm.vue should match snapshot 1`] = `
       placeholder="Message"
       rows="8"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"
@@ -73,7 +66,7 @@ exports[`EmailForm.vue should match snapshot 1`] = `
 </div>
 `;
 
-exports[`EmailForm.vue should match snapshot with props 1`] = `
+exports[`EmailForm.vue > should match snapshot with props 1`] = `
 <div>
   <div
     class="form-group"
@@ -88,20 +81,17 @@ exports[`EmailForm.vue should match snapshot with props 1`] = `
         (comma separated)
       </small>
     </label>
-     
     <input
       class="form-control"
       name="recipients"
       placeholder="Recipients"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"
     />
   </div>
-   
   <div
     class="form-group"
   >
@@ -110,20 +100,17 @@ exports[`EmailForm.vue should match snapshot with props 1`] = `
     >
       Subject
     </label>
-     
     <input
       class="form-control"
       name="subject"
       placeholder="Subject"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"
     />
   </div>
-   
   <div
     class="form-group"
   >
@@ -133,7 +120,6 @@ exports[`EmailForm.vue should match snapshot with props 1`] = `
       placeholder="Message"
       rows="8"
     />
-     
     <div
       class="invalid-feedback"
       style="display: none;"

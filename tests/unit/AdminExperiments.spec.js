@@ -2,7 +2,8 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import AdminExperiments from '@/views/AdminExperiments'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
+vi.mock('@/rest')
+iotlab.getAllExperimentsCount = vi.fn().mockResolvedValue({running: 0, terminated: 0, upcoming: 0})
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)

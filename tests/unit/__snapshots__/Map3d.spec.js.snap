@@ -1,23 +1,24 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Map3d.vue should match snapshot 1`] = `
+exports[`Map3d.vue > should match snapshot 1`] = `
 <div
+  data-v-0563c456=""
   id="map"
 >
   <!---->
-   
   <div
+    data-v-0563c456=""
     id="map3d"
     oncontextmenu="return false"
   />
-   
   <div
     class="p-2 text-white"
+    data-v-0563c456=""
     id="nodeInfo"
   />
-   
   <form
     class="m-2 form-inline"
+    data-v-0563c456=""
     id="cameraInfo"
   >
     <!---->

@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`SshKeysForm.vue should match snapshot 1`] = `
+exports[`SshKeysForm.vue > should match snapshot 1`] = `
 <div>
   <ul
     class="nav nav-tabs"
@@ -44,7 +44,6 @@ exports[`SshKeysForm.vue should match snapshot 1`] = `
         </a>
       </a>
     </li>
-     
     <li
       class="nav-item"
     >
@@ -57,7 +56,6 @@ exports[`SshKeysForm.vue should match snapshot 1`] = `
       </a>
     </li>
   </ul>
-   
   <div
     class="tab-content"
     id="sshkeysTabContent"

@@ -1,244 +1,261 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MonitoringForm.vue should match snapshot 1`] = `
+exports[`MonitoringForm.vue > should match snapshot 1`] = `
 <form
   class="mt-3"
+  data-v-999c87da=""
 >
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Name
     </label>
-     
     <input
       class="form-control"
+      data-v-999c87da=""
       placeholder="Profile name"
       style="max-width: 300px; display: inline-block;"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-999c87da=""
     >
       
       Invalid name. Only alphanumeric characters allowed [0-9A-Za-z_]
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Architecture
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         M3
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         A8
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Other
       </span>
     </label>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Monitor
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Consumption 
         <i
           class="fa fa-bolt text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Radio 
         <i
           class="fa fa-wifi text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Events 
         <i
           class="fa fa-exchange text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <!---->
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Outputs
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         OML 
         <small
           class="text-muted"
+          data-v-999c87da=""
         >
           (deprecated)
         </small>
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Streaming 
         <i
           class="fa fa-line-chart text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <button
       class="btn btn-success"
+      data-v-999c87da=""
       type="submit"
     >
       Save profile
@@ -247,245 +264,262 @@ exports[`MonitoringForm.vue should match snapshot 1`] = `
 </form>
 `;
 
-exports[`MonitoringForm.vue should match snapshot 2 1`] = `
+exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
 <form
   class="mt-3"
+  data-v-999c87da=""
 >
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Name
     </label>
-     
     <input
       class="form-control"
+      data-v-999c87da=""
       placeholder="Profile name"
       style="max-width: 300px; display: inline-block;"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-999c87da=""
     >
       
       Invalid name. Only alphanumeric characters allowed [0-9A-Za-z_]
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Architecture
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         M3
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         A8
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Other
       </span>
     </label>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Monitor
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Consumption 
         <i
           class="fa fa-bolt text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Radio 
         <i
           class="fa fa-wifi text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Events 
         <i
           class="fa fa-exchange text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <!---->
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Outputs
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         OML 
         <small
           class="text-muted"
+          data-v-999c87da=""
         >
           (deprecated)
         </small>
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Streaming 
         <i
           class="fa fa-line-chart text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <button
       class="btn btn-success"
+      data-v-999c87da=""
       type="submit"
     >
       Save profile
@@ -494,245 +528,262 @@ exports[`MonitoringForm.vue should match snapshot 2 1`] = `
 </form>
 `;
 
-exports[`MonitoringForm.vue should match snapshot 3 1`] = `
+exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
 <form
   class="mt-3"
+  data-v-999c87da=""
 >
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Name
     </label>
-     
     <input
       class="form-control"
+      data-v-999c87da=""
       placeholder="Profile name"
       style="max-width: 300px; display: inline-block;"
       type="text"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-999c87da=""
     >
       
       Invalid name. Only alphanumeric characters allowed [0-9A-Za-z_]
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Architecture
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         M3
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         A8
       </span>
     </label>
-     
     <label
       class="custom-control custom-radio custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Other
       </span>
     </label>
   </div>
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Monitor
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Consumption 
         <i
           class="fa fa-bolt text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Radio 
         <i
           class="fa fa-wifi text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Events 
         <i
           class="fa fa-exchange text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <!---->
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <label
       class="mr-3 my-label"
+      data-v-999c87da=""
     >
       Outputs
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         OML 
         <small
           class="text-muted"
+          data-v-999c87da=""
         >
           (deprecated)
         </small>
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
-     
     <label
       class="custom-control custom-checkbox custom-control-inline"
+      data-v-999c87da=""
     >
       <input
         class="custom-control-input"
+        data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
-       
       <span
         class="custom-control-label"
+        data-v-999c87da=""
       >
         Streaming 
         <i
           class="fa fa-line-chart text-muted"
+          data-v-999c87da=""
         />
       </span>
     </label>
   </div>
-   
   <!---->
-   
   <div
     class="form-group"
+    data-v-999c87da=""
   >
     <button
       class="btn btn-success"
+      data-v-999c87da=""
       type="submit"
     >
       Save profile

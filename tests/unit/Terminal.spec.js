@@ -7,26 +7,29 @@ const mockTerminal = {
   cols: 80,
   rows: 24,
   options: undefined,
-  textarea: {addEventListener: jest.fn()},
-  loadAddon: jest.fn(),
-  open: jest.fn(),
-  onResize: jest.fn(),
-  onTitleChange: jest.fn(),
-  onData: jest.fn(),
-  onKey: jest.fn(),
-  focus: jest.fn(),
-  write: jest.fn(),
-  dispose: jest.fn(),
+  textarea: {addEventListener: vi.fn()},
+  loadAddon: vi.fn(),
+  open: vi.fn(),
+  onResize: vi.fn(),
+  onTitleChange: vi.fn(),
+  onData: vi.fn(),
+  onKey: vi.fn(),
+  focus: vi.fn(),
+  write: vi.fn(),
+  dispose: vi.fn(),
 }
 
-jest.mock('xterm', () => ({
-  Terminal: jest.fn().mockImplementation(options => {
+// constructors: regular functions, an arrow function can't be called with new
+vi.mock('xterm', () => ({
+  Terminal: vi.fn().mockImplementation(function (options) {
     mockTerminal.options = options
     return mockTerminal
   }),
 }))
-jest.mock('xterm-addon-fit', () => ({
-  FitAddon: jest.fn().mockImplementation(() => ({fit: jest.fn()})),
+vi.mock('xterm-addon-fit', () => ({
+  FitAddon: vi.fn().mockImplementation(function () {
+    return {fit: vi.fn()}
+  }),
 }))
 
 const localVue = createLocalVue()
@@ -51,7 +54,7 @@ describe('Terminal.vue', () => {
   beforeEach(() => {
     global.WebSocket = FakeWebSocket
     global.TextEncoder = TextEncoder
-    jest.clearAllMocks()
+    vi.clearAllMocks()
   })
 
   function shell () {
@@ -92,7 +95,7 @@ describe('Terminal.vue', () => {
 
   it('writes binary messages and shows errors', () => {
     const wrapper = shell()
-    wrapper.vm.$notify = jest.fn()
+    wrapper.vm.$notify = vi.fn()
     wrapper.vm.ws.onmessage({data: new Uint8Array([0x41]).buffer})
     expect(Array.from(mockTerminal.write.mock.calls[0][0])).toEqual([0x41])
     wrapper.vm.ws.onmessage({data: JSON.stringify({error: 'Idle timeout'})})

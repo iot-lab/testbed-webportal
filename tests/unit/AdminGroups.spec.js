@@ -2,7 +2,7 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import AdminGroups from '@/views/AdminGroups'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
+vi.mock('@/rest')
 
 // Cannot test using VeeValidate due to a bug, should try different lib versions or wait for a fix
 // https://github.com/vuejs/vue-test-utils/issues/829
@@ -10,8 +10,8 @@ jest.mock('@/rest')
 // workaround:
 // localVue.use(VeeValidate)
 const errors = {
-  has: jest.fn(),
-  first: jest.fn(),
+  has: vi.fn(),
+  first: vi.fn(),
 }
 
 const localVue = createLocalVue()

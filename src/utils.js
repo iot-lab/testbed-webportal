@@ -1,4 +1,4 @@
-import json2csv from 'json2csv'
+import JSON2CSVParser from 'json2csv/lib/JSON2CSVParser'
 
 // Sleep function (in millisecond)
 // e.g. await sleep(1000)
@@ -62,9 +62,13 @@ export const downloadObjectAsJson = function (exportObj, exportName) {
   link.remove()
 }
 
-// Download JS object as CSV file in the browser
+// Download JS object as CSV file in the browser. Only the parser of json2csv
+// is imported: its main module defines a transform on the stream module of
+// Node.js, missing in the browser build. The line separator is given, json2csv
+// defaults to os.EOL
 export const downloadObjectAsCsv = function (exportObj, exportName, opts) {
-  var dataStr = 'data:text/csv;charset=utf-8,' + encodeURIComponent(json2csv.parse(exportObj, opts))
+  var csv = new JSON2CSVParser({eol: '\n', ...opts}).parse(exportObj)
+  var dataStr = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)
   var link = document.createElement('a')
   link.setAttribute('href', dataStr)
   link.setAttribute('download', exportName + '.csv')

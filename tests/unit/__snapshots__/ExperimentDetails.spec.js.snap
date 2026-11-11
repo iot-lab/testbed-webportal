@@ -1,173 +1,211 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ExperimentDetails.vue should match snapshot 1`] = `
+exports[`ExperimentDetails.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
+  data-v-cc09e04f=""
 >
-  <h2>
+  <h2
+    data-v-cc09e04f=""
+  >
     
     Experiment 
     <span
       class="text-muted"
+      data-v-cc09e04f=""
     >
       test1 
-      <small>
+      <small
+        data-v-cc09e04f=""
+      >
         #58099
       </small>
     </span>
   </h2>
-   
   <ul
     class="list-unstyled"
+    data-v-cc09e04f=""
   >
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       User 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         formet
       </b>
     </li>
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       Submitted 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         2017-01-16 15:02:21
       </b>
     </li>
-     
     <!---->
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       Started 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         2017-01-16 15:02:23
       </b>
     </li>
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       Stopped 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         2017-01-16 15:22:41
       </b>
     </li>
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       
       Duration 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         20 minutes
       </b>
-       
       <!---->
     </li>
-     
     <!---->
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       Nodes 
-      <b>
+      <b
+        data-v-cc09e04f=""
+      >
         2
       </b>
     </li>
-     
-    <li>
+    <li
+      data-v-cc09e04f=""
+    >
       State 
       <span
         class="badge badge-secondary"
+        data-v-cc09e04f=""
       >
         Terminated
       </span>
     </li>
   </ul>
-   
   <!---->
-   
   <table
     class="table table-striped table-sm"
+    data-v-cc09e04f=""
   >
-    <thead>
-      <tr>
-        <th>
+    <thead
+      data-v-cc09e04f=""
+    >
+      <tr
+        data-v-cc09e04f=""
+      >
+        <th
+          data-v-cc09e04f=""
+        >
           Nodes
         </th>
-         
-        <th>
+        <th
+          data-v-cc09e04f=""
+        >
           UID
         </th>
-         
-        <th>
+        <th
+          data-v-cc09e04f=""
+        >
           Firmware
         </th>
-         
-        <th>
+        <th
+          data-v-cc09e04f=""
+        >
           Monitoring
         </th>
-         
         <th
           class="text-center"
+          data-v-cc09e04f=""
         >
           Deployment
         </th>
-         
         <!---->
-         
         <!---->
       </tr>
     </thead>
-     
-    <tbody>
+    <tbody
+      data-v-cc09e04f=""
+    >
       <tr
         class=""
+        data-v-cc09e04f=""
       >
         <td
           class=""
+          data-v-cc09e04f=""
         >
           m3-9.saclay.iot-lab.info
         </td>
-         
-        <td>
-          
-        </td>
-         
-        <td>
-          tutorial_m3.elf
-        </td>
-         
-        <td>
-          
-        </td>
-         
         <td
-          class="text-center"
+          data-v-cc09e04f=""
         >
           
         </td>
-         
+        <td
+          data-v-cc09e04f=""
+        >
+          tutorial_m3.elf
+        </td>
+        <td
+          data-v-cc09e04f=""
+        >
+          
+        </td>
+        <td
+          class="text-center"
+          data-v-cc09e04f=""
+        >
+          
+        </td>
         <!---->
-         
         <!---->
       </tr>
-       
-      <tr>
+      <tr
+        data-v-cc09e04f=""
+      >
         <td
           class="p-0"
           colspan="7"
+          data-v-cc09e04f=""
         >
           <div
             class="d-flex align-items-center justify-content-between bg-secondary"
+            data-v-cc09e04f=""
           >
             <terminal-stub
               cols="80"
+              data-v-cc09e04f=""
               expid="58099"
               node="m3-9.saclay.iot-lab.info"
               rows="20"
+              style="flex-grow: 1;"
               user=""
             />
-             
             <!---->
           </div>
-           
           <div
             class="bg-secondary"
+            data-v-cc09e04f=""
           >
             <!---->
           </div>
@@ -175,57 +213,64 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
       </tr>
       <tr
         class=""
+        data-v-cc09e04f=""
       >
         <td
           class=""
+          data-v-cc09e04f=""
         >
           m3-12.saclay.iot-lab.info
         </td>
-         
-        <td>
-          
-        </td>
-         
-        <td>
-          tutorial_m3.elf
-        </td>
-         
-        <td>
-          
-        </td>
-         
         <td
-          class="text-center"
+          data-v-cc09e04f=""
         >
           
         </td>
-         
+        <td
+          data-v-cc09e04f=""
+        >
+          tutorial_m3.elf
+        </td>
+        <td
+          data-v-cc09e04f=""
+        >
+          
+        </td>
+        <td
+          class="text-center"
+          data-v-cc09e04f=""
+        >
+          
+        </td>
         <!---->
-         
         <!---->
       </tr>
-       
-      <tr>
+      <tr
+        data-v-cc09e04f=""
+      >
         <td
           class="p-0"
           colspan="7"
+          data-v-cc09e04f=""
         >
           <div
             class="d-flex align-items-center justify-content-between bg-secondary"
+            data-v-cc09e04f=""
           >
             <terminal-stub
               cols="80"
+              data-v-cc09e04f=""
               expid="58099"
               node="m3-12.saclay.iot-lab.info"
               rows="20"
+              style="flex-grow: 1;"
               user=""
             />
-             
             <!---->
           </div>
-           
           <div
             class="bg-secondary"
+            data-v-cc09e04f=""
           >
             <!---->
           </div>
@@ -233,83 +278,92 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
       </tr>
     </tbody>
   </table>
-   
   <div
     aria-hidden="true"
     aria-labelledby="firmwareModal"
     class="modal fade firmware-modal"
+    data-v-cc09e04f=""
     role="dialog"
     tabindex="-1"
   >
     <div
       class="modal-dialog modal-lg"
+      data-v-cc09e04f=""
     >
       <div
         class="modal-content"
+        data-v-cc09e04f=""
       >
         <div
           class="modal-header bg-light"
+          data-v-cc09e04f=""
         >
           <h5
             class="modal-title"
+            data-v-cc09e04f=""
           >
             Select firmware
           </h5>
-           
           <button
             aria-label="Close"
             class="close"
             data-dismiss="modal"
+            data-v-cc09e04f=""
             type="button"
           >
             <span
               aria-hidden="true"
+              data-v-cc09e04f=""
             >
               ×
             </span>
           </button>
         </div>
-         
         <div
           class="modal-body py-4"
+          data-v-cc09e04f=""
         >
           <div
             class="custom-file"
+            data-v-cc09e04f=""
           >
             <input
               class="custom-file-input"
+              data-v-cc09e04f=""
               id="file"
               type="file"
             />
-             
             <label
               class="custom-file-label"
+              data-v-cc09e04f=""
             >
               
             </label>
           </div>
-           
-          <hr />
-           
-          <firmwarelist-stub
+          <hr
+            data-v-cc09e04f=""
+          />
+          <firmware-list-stub
             archi=""
+            data-v-cc09e04f=""
             select="true"
           />
         </div>
-         
         <div
           class="modal-footer dborder-0 dbg-light"
+          data-v-cc09e04f=""
         >
           <button
             class="btn btn-secondary"
             data-dismiss="modal"
+            data-v-cc09e04f=""
             type="button"
           >
             Close
           </button>
-           
           <button
             class="btn btn-primary"
+            data-v-cc09e04f=""
             type="button"
           >
             Flash
@@ -318,58 +372,65 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     aria-hidden="true"
     aria-labelledby="monitoringModal"
     class="modal fade monitoring-modal"
+    data-v-cc09e04f=""
     role="dialog"
     tabindex="-1"
   >
     <div
       class="modal-dialog"
+      data-v-cc09e04f=""
     >
       <div
         class="modal-content"
+        data-v-cc09e04f=""
       >
         <div
           class="modal-header bg-light"
+          data-v-cc09e04f=""
         >
           <h5
             class="modal-title"
+            data-v-cc09e04f=""
           >
             Select monitoring
           </h5>
-           
           <button
             aria-label="Close"
             class="close"
             data-dismiss="modal"
+            data-v-cc09e04f=""
             type="button"
           >
             <span
               aria-hidden="true"
+              data-v-cc09e04f=""
             >
               ×
             </span>
           </button>
         </div>
-         
         <div
           class="modal-body py-4"
+          data-v-cc09e04f=""
         >
-          <monitoringlist-stub
+          <monitoring-list-stub
             archi=""
+            data-v-cc09e04f=""
             select="true"
           />
         </div>
-         
         <div
           class="modal-footer dborder-0 dbg-light"
+          data-v-cc09e04f=""
         >
           <button
             class="btn btn-secondary"
             data-dismiss="modal"
+            data-v-cc09e04f=""
             type="button"
           >
             Close

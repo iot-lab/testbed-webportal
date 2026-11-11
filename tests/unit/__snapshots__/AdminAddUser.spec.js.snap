@@ -1,13 +1,12 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`AdminAddUser.vue should match snapshot 1`] = `
+exports[`AdminAddUser.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
 >
   <h2>
     Add user
   </h2>
-   
   <div
     class="row"
   >
@@ -34,7 +33,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
            Single account
         
         </a>
-         
         <a
           aria-controls="multiple"
           class="list-group-item list-group-item-action"
@@ -52,7 +50,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
         </a>
       </div>
     </div>
-     
     <div
       class="col-md-9"
     >
@@ -67,13 +64,12 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
           role="tabpanel"
         >
           <form>
-            <userform-stub
+            <user-form-stub
               admin="true"
               hidden="password"
               mode="create"
               user="[object Object]"
             />
-             
             <div
               class="form-group"
             >
@@ -83,7 +79,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
               >
                 Create account
               </button>
-               
               <button
                 class="btn btn-secondary ml-1"
                 type="reset"
@@ -93,7 +88,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
             </div>
           </form>
         </div>
-         
         <div
           aria-labelledby="list-multiple-list"
           class="tab-pane fade show"
@@ -115,7 +109,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                   >
                     Login
                   </label>
-                   
                   <div
                     class="input-group"
                   >
@@ -126,14 +119,12 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                       placeholder="login"
                       type="text"
                     />
-                     
                     <span
                       class="input-group-addon"
                     >
                       1 to 3
                     </span>
                   </div>
-                   
                   <div
                     class="invalid-feedback"
                     style="display: none;"
@@ -144,7 +135,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                   </div>
                 </div>
               </div>
-               
               <div
                 class="col-6 col-lg-4"
               >
@@ -156,7 +146,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                   >
                     How many accounts?
                   </label>
-                   
                   <div
                     class="input-group"
                   >
@@ -172,12 +161,10 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                         />
                       </button>
                     </span>
-                     
                     <input
                       class="form-control"
                       type="text"
                     />
-                     
                     <span
                       class="input-group-btn"
                     >
@@ -194,14 +181,12 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
                 </div>
               </div>
             </div>
-             
-            <userform-stub
+            <user-form-stub
               admin="true"
               hidden="firstName,lastName,email,password"
               mode="create"
               user="[object Object]"
             />
-             
             <div
               class="form-group"
             >
@@ -211,7 +196,6 @@ exports[`AdminAddUser.vue should match snapshot 1`] = `
               >
                 Create accounts
               </button>
-               
               <button
                 class="btn btn-secondary ml-1"
                 type="reset"

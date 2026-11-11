@@ -1,148 +1,157 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Status.vue should match snapshot 1`] = `
+exports[`Status.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
+  data-v-051028a3=""
 >
-  <h4>
+  <h4
+    data-v-051028a3=""
+  >
     <i
       aria-hidden="true"
       class="fa fa-fw fa-hourglass-half"
+      data-v-051028a3=""
     />
      Running experiments (0)
   </h4>
-   
-  <runningexperiments-stub
+  <running-experiments-stub
+    data-v-051028a3=""
     explist=""
   />
-   
   <div
     class="float-right mt-1 mb-4"
+    data-v-051028a3=""
   >
     <div
-      class="dropdown d-inline-block "
+      class="dropdown d-inline-block"
+      data-v-051028a3=""
     >
       <button
         aria-expanded="false"
         aria-haspopup="true"
         class="btn btn-light mr-1"
         data-toggle="dropdown"
+        data-v-051028a3=""
       >
         <i
           class="fa fa-fw fa-download"
+          data-v-051028a3=""
         />
          Download
       </button>
-       
       <div
         aria-labelledby="dropdownMenuButton"
         class="dropdown-menu dropdown-menu-right"
+        data-v-051028a3=""
       >
         <a
           class="dropdown-item"
+          data-v-051028a3=""
           href="#"
         >
           IoT-LAB nodes properties 
           <span
             class="badge badge-pill badge-info"
+            data-v-051028a3=""
           >
             JSON
           </span>
         </a>
-         
         <a
           class="dropdown-item"
+          data-v-051028a3=""
           href="#"
         >
           IoT-LAB nodes  properties 
           <span
             class="badge badge-pill badge-info"
+            data-v-051028a3=""
           >
             CSV
           </span>
         </a>
       </div>
     </div>
-     
     <!---->
   </div>
-   
   <p
     class="lead mb-0"
+    data-v-051028a3=""
   >
     Sites
   </p>
-   
   <p
     class="mb-2"
+    data-v-051028a3=""
   >
     <span
       class="badge badge-pill mr-1 cursor badge-primary"
+      data-v-051028a3=""
     >
       0 sites
     </span>
-     
   </p>
-   
   <p
     class="lead mb-0"
+    data-v-051028a3=""
   >
     Architectures
   </p>
-   
   <p
     class="mb-2"
+    data-v-051028a3=""
   >
     <span
       class="badge badge-pill mr-1 cursor badge-primary"
+      data-v-051028a3=""
     >
       0 archis
     </span>
-     
   </p>
-   
   <p
     class="lead mb-0"
+    data-v-051028a3=""
   >
     Nodes
   </p>
-   
   <p
     class="mb-2"
+    data-v-051028a3=""
   >
     <span
       class="badge badge-pill mr-1 cursor badge-primary"
+      data-v-051028a3=""
     >
       0 nodes
     </span>
-     
     <!---->
-     
     <!---->
-     
     <!---->
-     
     <!---->
   </p>
-   
   <div
     class="col-md-4 float-right"
+    data-v-051028a3=""
   >
     <input
       class="form-control mb-3"
+      data-v-051028a3=""
       placeholder="Search by hostname or uid"
       type="text"
     />
   </div>
-   
   <ul
     class="nav nav-tabs"
+    data-v-051028a3=""
   >
     <li
       class="nav-item"
+      data-v-051028a3=""
     >
       <router-link-stub
         class="nav-link active"
+        data-v-051028a3=""
         event="click"
         role="tab"
         tag="a"
@@ -150,16 +159,18 @@ exports[`Status.vue should match snapshot 1`] = `
       >
         <i
           class="fa fa-fw fa-share-alt"
+          data-v-051028a3=""
         />
         Nodes properties
       </router-link-stub>
     </li>
-     
     <li
       class="nav-item"
+      data-v-051028a3=""
     >
       <router-link-stub
         class="nav-link"
+        data-v-051028a3=""
         event="click"
         role="tab"
         tag="a"
@@ -167,51 +178,53 @@ exports[`Status.vue should match snapshot 1`] = `
       >
         <i
           class="fa fa-fw fa-calendar"
+          data-v-051028a3=""
         />
         Testbed Activity
       </router-link-stub>
     </li>
   </ul>
-   
   <div
     class="row"
+    data-v-051028a3=""
   >
     <div
       class="col-md-8"
+      data-v-051028a3=""
     >
       <label
         class="mt-2 mr-3 text-muted font-italic"
+        data-v-051028a3=""
       >
         Showing 0 nodes
       </label>
-       
       <a
+        data-v-051028a3=""
         href=""
       >
         <i
           aria-hidden="true"
           class="fa fa-map-o fa-fw fa-lg"
+          data-v-051028a3=""
         />
          view on site map 
         <i
           aria-hidden="true"
           class="fa fa-caret-down"
+          data-v-051028a3=""
         />
       </a>
     </div>
   </div>
-   
-  <map3d-stub
+  <map-3d-stub
+    data-v-051028a3=""
     nodes=""
     selectednodes=""
     style="display: none;"
     value=""
   />
-   
   <!---->
-   
   <!---->
-   
   <!---->
 </div>
 `;

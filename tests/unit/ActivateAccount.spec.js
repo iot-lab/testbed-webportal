@@ -2,8 +2,8 @@ import { shallowMount, createLocalVue, RouterLinkStub } from '@vue/test-utils'
 import Notifications from 'vue-notification'
 import ActivateAccount from '@/views/ActivateAccount'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
-iotlab.activateAccount = jest.fn()
+vi.mock('@/rest')
+iotlab.activateAccount = vi.fn()
 
 const localVue = createLocalVue()
 localVue.use(Notifications)

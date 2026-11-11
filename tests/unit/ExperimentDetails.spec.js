@@ -5,9 +5,9 @@ import ExperimentDetails from '@/views/ExperimentDetails'
 import { iotlab } from '@/rest'
 import * as Filters from '@/filters'
 
-jest.mock('@/rest')
-iotlab.getExperiment = jest.fn().mockResolvedValue({"submitted_duration":20,"nb_nodes":2,"stop_date":"2017-01-16T14:22:41Z","type":"physical","firmwareassociations":[{"nodes":["m3-12.saclay.iot-lab.info","m3-9.saclay.iot-lab.info"],"firmwarename":"tutorial_m3.elf"}],"scheduled_date":"1970-01-01T00:00:00Z","submission_date":"2017-01-16T14:02:21Z","nodes":["m3-9.saclay.iot-lab.info","m3-12.saclay.iot-lab.info"],"effective_duration":20,"name":"test1","id":58099,"state":"Terminated","user":"formet","start_date":"2017-01-16T14:02:23Z"})
-iotlab.getExperimentDeployment = jest.fn().mockResolvedValue({"0":["m3-9.saclay.iot-lab.info","m3-12.saclay.iot-lab.info"]})
+vi.mock('@/rest')
+iotlab.getExperiment = vi.fn().mockResolvedValue({"submitted_duration":20,"nb_nodes":2,"stop_date":"2017-01-16T14:22:41Z","type":"physical","firmwareassociations":[{"nodes":["m3-12.saclay.iot-lab.info","m3-9.saclay.iot-lab.info"],"firmwarename":"tutorial_m3.elf"}],"scheduled_date":"1970-01-01T00:00:00Z","submission_date":"2017-01-16T14:02:21Z","nodes":["m3-9.saclay.iot-lab.info","m3-12.saclay.iot-lab.info"],"effective_duration":20,"name":"test1","id":58099,"state":"Terminated","user":"formet","start_date":"2017-01-16T14:02:23Z"})
+iotlab.getExperimentDeployment = vi.fn().mockResolvedValue({"0":["m3-9.saclay.iot-lab.info","m3-12.saclay.iot-lab.info"]})
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)
@@ -35,8 +35,8 @@ describe('ExperimentDetails.vue', () => {
     const wrapper = shallowMount(ExperimentDetails, {localVue, router, propsData: {
       id: 58099,
     }})
-    const opened = {attached: true, disconnect: jest.fn(), detach: jest.fn()}
-    const closed = {attached: false, disconnect: jest.fn(), detach: jest.fn()}
+    const opened = {attached: true, disconnect: vi.fn(), detach: vi.fn()}
+    const closed = {attached: false, disconnect: vi.fn(), detach: vi.fn()}
     wrapper.vm.$refs.term_a = [opened]
     wrapper.vm.$refs.term_b = [closed]
     wrapper.vm.$options.watch.showNodesCommands.call(wrapper.vm, false)

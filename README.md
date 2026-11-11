@@ -6,16 +6,18 @@
 
 ## Requirements
 
-* [Node.js](https://nodejs.org), for development
+* [Node.js](https://nodejs.org) 20.19 or 22.12 and later, for development and the build
 * Python & Fabric, for deployment
 
 ## Development
+
+The portal is built with [Vite](https://vite.dev) on Vue 2.7.
 
 ``` bash
 # install dependencies
 npm install
 
-# run local dev server with hot reload at localhost:8080
+# run local dev server with hot reload at localhost:5173/testbed/
 npm run serve
 
 # run local dev server with another REST API host (view .env* files at the root path)
@@ -25,24 +27,15 @@ VUE_APP_IOTLAB_HOST=www.iot-lab.info npm run serve
 # (eg. 'dev[-beta]' <=> devwww.iot-lab.info/testbed[-beta])
 npm run build:<mode>
 
-# run code linter
-npm run lint             # Lint code and fix errors
-npm run lint -- --no-fix # Run code linter but do not save fixes to disk
+# serve the build of dist/ locally
+npm run preview
 
 # run unit tests
 npm run test:unit
-npm run test:unit -- --watch # run tests in interactive mode
-npm run test:unit -- --u     # update all snapshots
-
-# run end to end tests
-npm run test:e2e                # run tests against local dev server with GUI
-npm run test:e2e -- --headless  # run tests for CI
-npm run test:e2e -- --url <URL> # run tests against given url
+npx vitest                   # run tests in interactive mode
+npm run test:unit -- -u      # update all snapshots
+npm run coverage             # with coverage, fails below the thresholds of vite.config.mjs
 ```
-
-For detailed explanation on how things work, checkout the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
-
-Note: project structure created with vue-cli 3.0 `vue create testbed-webportal` with this tooling (Babel, Router, Linter (standard), Unit tests (Jest), e2e tests (cypress))
 
 ## Testing
 

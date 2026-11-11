@@ -28,7 +28,7 @@
 
 <script>
 // import iotlab wordpress top menu
-import template from '@/wp-menu/wp-menu.html'
+import template from '@/wp-menu/wp-menu.html?raw'
 import { replaceAll } from '@/utils'
 import $ from 'jquery'
 

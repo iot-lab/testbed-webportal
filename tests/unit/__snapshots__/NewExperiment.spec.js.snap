@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`NewExperiment.vue should match snapshot 1`] = `
+exports[`NewExperiment.vue > should match snapshot 1`] = `
 <div
   class="container my-3"
 >
@@ -9,7 +9,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
   >
     New experiment
   </h2>
-   
   <div
     id="accordion"
     role="tablist"
@@ -51,7 +50,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
           </h6>
         </a>
       </div>
-       
       <div
         aria-labelledby="headingZero"
         class="collapse show"
@@ -70,7 +68,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             >
               Name
             </label>
-             
             <input
               autofocus="autofocus"
               class="form-control"
@@ -78,7 +75,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               style="max-width: 300px; display: inline-block;"
               type="text"
             />
-             
             <div
               class="invalid-feedback"
             >
@@ -87,7 +83,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             
             </div>
           </div>
-           
           <div
             class="form-group"
           >
@@ -96,7 +91,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             >
               Duration
             </label>
-             
             <div
               class="input-group"
               style="display: inline-flex; max-width: 300px;"
@@ -106,7 +100,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                 min="1"
                 type="number"
               />
-               
               <div
                 class="input-group-append"
               >
@@ -116,7 +109,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                 >
                    minutes 
                 </button>
-                 
                 <button
                   class="btn btn-outline-secondary"
                   type="button"
@@ -126,7 +118,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               </div>
             </div>
           </div>
-           
           <div
             class="form-group"
           >
@@ -135,7 +126,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             >
               Start
             </label>
-             
             <label
               class="custom-control custom-control-inline custom-radio"
             >
@@ -146,14 +136,12 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                 type="radio"
                 value="asap"
               />
-               
               <span
                 class="custom-control-label"
               >
                 As soon as possible
               </span>
             </label>
-             
             <label
               class="custom-control custom-control-inline custom-radio mr-0"
             >
@@ -164,7 +152,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                 type="radio"
                 value="scheduled"
               />
-               
               <span
                 class="custom-control-label"
               >
@@ -172,7 +159,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               </span>
             </label>
           </div>
-           
           <div
             class="form-group"
             style="display: none;"
@@ -180,7 +166,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             <label
               class="lead mr-3 my-label"
             />
-             
             <input
               class="form-control datetimepicker-input"
               data-target="#datetimepicker1"
@@ -194,7 +179,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="card"
     >
@@ -226,7 +210,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
           </h6>
         </a>
       </div>
-       
       <div
         aria-labelledby="headingOne"
         class="collapse"
@@ -246,7 +229,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               Select by
             </span>
           </li>
-           
           <li
             class="nav-item"
           >
@@ -261,7 +243,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                node properties 
             </a>
           </li>
-           
           <li
             class="nav-item"
           >
@@ -276,7 +257,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                host name / map 
             </a>
           </li>
-           
           <li
             class="nav-item"
           >
@@ -292,7 +272,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
             </a>
           </li>
         </ul>
-         
         <div
           class="py-3 card-body"
         >
@@ -311,33 +290,29 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               >
                 Select an architecture, site and quantity.
               </p>
-               
               <div
                 class="d-md-flex"
                 style="max-width: 850px;"
               >
-                <filterselect-stub
+                <filter-select-stub
                   all=""
                   items="[object Object]"
                   title="Architecture"
                   value="all"
                 />
-                 
-                <filterselect-stub
+                <filter-select-stub
                   all=""
                   items=""
                   title="Site"
                   value="all"
                 />
-                 
-                <filterselect-stub
+                <filter-select-stub
                   all=""
                   items="0"
                   style="max-width: 90px;"
                   title="Qty"
                   value="0"
                 />
-                 
                 <button
                   class="btn btn-sm btn-success"
                 >
@@ -349,7 +324,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                 </button>
               </div>
             </div>
-             
             <div
               aria-labelledby="list-byname-list"
               class="tab-pane fade show"
@@ -361,63 +335,69 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               >
                 Pick nodes from the list. Add some filters or a search pattern.
               </p>
-               
               <div>
                 <span>
                   Filters
                 </span>
                  
                 
-                <filterselect-stub
+                <filter-select-stub
                   all="All sites"
                   items=""
                   title=""
                   value="all"
                 />
-                 
-                <filterselect-stub
+                <filter-select-stub
                   all="All architectures"
                   items="[object Object]"
                   title=""
                   value="all"
                 />
               </div>
-               
               <div
                 class="d-md-flex flex-row mt-3"
                 style="align-items: center;"
               >
                 <multiselect-stub
+                  allowempty="true"
+                  blockkeys=""
                   class="multiselect-nodes mr-1"
+                  customlabel="[Function]"
                   deselectgrouplabel="Press enter to deselect group"
                   deselectlabel="Press enter to remove"
-                  hide-selected="true"
+                  hideselected="true"
+                  internalsearch="true"
                   label="network_address"
                   limit="99999"
-                  limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+                  limittext="[Function]"
                   maxheight="300"
                   multiple="true"
                   name=""
                   opendirection=""
+                  optionheight="40"
                   options=""
+                  optionslimit="1000"
                   placeholder="No matching nodes found. Try to clear filters."
-                  preserve-search="true"
+                  preservesearch="true"
+                  searchable="true"
                   selectedlabel="Selected"
                   selectgrouplabel="Press enter to select group"
                   selectlabel="Press enter to select"
                   showlabels="true"
                   shownoresults="true"
+                  showpointer="true"
                   tabindex="0"
-                  track-by="network_address"
+                  tagplaceholder="Press enter to create a tag"
+                  tagposition="top"
+                  trackby="network_address"
+                  value=""
                 />
-                 
                 <button
                   class="btn btn-success"
                 >
                   Add to experiment
                 </button>
               </div>
-               
               <p
                 class="mt-2 mb-2 font-size-sm"
               >
@@ -435,19 +415,17 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                   />
                 </a>
               </p>
-               
               <div
                 id="collapseMap"
                 style="display: none;"
               >
-                <map3d-stub
+                <map-3d-stub
                   nodes=""
                   selectednodes=""
                   value=""
                 />
               </div>
             </div>
-             
             <div
               aria-labelledby="list-byid-list"
               class="tab-pane fade show"
@@ -459,24 +437,21 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
               >
                 Select a site, architecture and desired ids.
               </p>
-               
               <div
                 class="form-inline"
               >
-                <filterselect-stub
+                <filter-select-stub
                   all=""
                   items=""
                   title="Site"
                   value="all"
                 />
-                 
-                <filterselect-stub
+                <filter-select-stub
                   all=""
                   items="[object Object]"
                   title="Architecture"
                   value="all"
                 />
-                 
                 <input
                   class="form-control form-control-sm mr-2"
                   data-content="select node by ids tab"
@@ -487,7 +462,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
                   placeholder="IDs (e.g. 1-5+7)"
                   type="text"
                 />
-                 
                 <button
                   class="btn btn-sm btn-success"
                 >
@@ -502,19 +476,15 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
           </div>
         </div>
       </div>
-       
       <!---->
-       
       <!---->
     </div>
   </div>
-   
   <h5
     class="my-3"
   >
     Summary
   </h5>
-   
   <p
     class="lead"
   >
@@ -538,7 +508,6 @@ exports[`NewExperiment.vue should match snapshot 1`] = `
     </span>
      minutes.
   </p>
-   
   <button
     class="btn btn-lg btn-primary"
   >

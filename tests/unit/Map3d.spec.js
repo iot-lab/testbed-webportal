@@ -2,7 +2,7 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import Map3d from '@/components/Map3d'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
+vi.mock('@/rest')
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)

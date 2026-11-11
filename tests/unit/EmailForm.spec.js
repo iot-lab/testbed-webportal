@@ -3,7 +3,7 @@ import VueRouter from 'vue-router'
 import VeeValidate from 'vee-validate'
 import EmailForm from '@/components/EmailForm'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
+vi.mock('@/rest')
 
 const router = new VueRouter()
 const localVue = createLocalVue()
@@ -14,8 +14,8 @@ localVue.use(VueRouter)
 // workaround:
 // localVue.use(VeeValidate)
 const errors = {
-  has: jest.fn(),
-  first: jest.fn(),
+  has: vi.fn(),
+  first: vi.fn(),
 }
 
 describe('EmailForm.vue', () => {

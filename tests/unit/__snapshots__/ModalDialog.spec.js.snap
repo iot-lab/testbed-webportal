@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ModalDialog.vue should match snapshot 1`] = `
+exports[`ModalDialog.vue > should match snapshot 1`] = `
 <div
   aria-hidden="true"
   class="modal fade"
@@ -19,7 +19,6 @@ exports[`ModalDialog.vue should match snapshot 1`] = `
         <h5
           class="modal-title"
         />
-         
         <button
           aria-label="Close"
           class="close"
@@ -33,11 +32,9 @@ exports[`ModalDialog.vue should match snapshot 1`] = `
           </span>
         </button>
       </div>
-       
       <div
         class="modal-body"
       />
-       
       <div
         class="modal-footer border-0"
       >
@@ -48,7 +45,6 @@ exports[`ModalDialog.vue should match snapshot 1`] = `
         >
           Close
         </button>
-         
         <button
           class="btn btn-success"
           type="button"

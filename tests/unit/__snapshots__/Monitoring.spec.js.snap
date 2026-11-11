@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Monitoring.vue should match snapshot 1`] = `
+exports[`Monitoring.vue > should match snapshot 1`] = `
 <div
   class="container"
 >
@@ -11,15 +11,13 @@ exports[`Monitoring.vue should match snapshot 1`] = `
       class="col-md-10 col-lg-8"
     >
       <!---->
-       
       <h5>
         <i
           class="fa fa-pencil"
         />
          New monitoring profile
       </h5>
-       
-      <monitoringform-stub
+      <monitoring-form-stub
         monitoringprofile="[object Object]"
       />
     </div>

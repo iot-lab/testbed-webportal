@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Resources.vue should match snapshot 1`] = `
+exports[`Resources.vue > should match snapshot 1`] = `
 <div
   class="container my-3"
 >
@@ -14,7 +14,6 @@ exports[`Resources.vue should match snapshot 1`] = `
      My resources
   
   </h2>
-   
   <div
     class="row"
   >
@@ -40,7 +39,6 @@ exports[`Resources.vue should match snapshot 1`] = `
            Monitoring profiles
         
         </router-link-stub>
-         
         <router-link-stub
           activeclass="active"
           class="list-group-item list-group-item-action"
@@ -57,7 +55,6 @@ exports[`Resources.vue should match snapshot 1`] = `
         </router-link-stub>
       </div>
     </div>
-     
     <div
       class="col-md-9"
     >

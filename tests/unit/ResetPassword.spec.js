@@ -3,8 +3,8 @@ import VueRouter from 'vue-router'
 import Notifications from 'vue-notification'
 import ResetPassword from '@/views/ResetPassword'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
-iotlab.resetPassword = jest.fn()
+vi.mock('@/rest')
+iotlab.resetPassword = vi.fn()
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)

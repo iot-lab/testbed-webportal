@@ -1,20 +1,21 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`FilterSelect.vue should match snapshot style 1 1`] = `
+exports[`FilterSelect.vue > should match snapshot style 1 1`] = `
 <select
   class="form-control form-control-sm text-capitalize mr-2 d-inline-block"
+  data-v-99f3e91c=""
 >
   <option
+    data-v-99f3e91c=""
     disabled="disabled"
     value="all"
   >
     title
   </option>
-   
   <!---->
-   
   <option
     class="text-capitalize"
+    data-v-99f3e91c=""
     value="item1"
   >
     
@@ -23,6 +24,7 @@ exports[`FilterSelect.vue should match snapshot style 1 1`] = `
   </option>
   <option
     class="text-capitalize"
+    data-v-99f3e91c=""
     value="item2"
   >
     
@@ -32,21 +34,22 @@ exports[`FilterSelect.vue should match snapshot style 1 1`] = `
 </select>
 `;
 
-exports[`FilterSelect.vue should match snapshot style 2 1`] = `
+exports[`FilterSelect.vue > should match snapshot style 2 1`] = `
 <select
   class="form-control form-control-sm text-capitalize mr-2 d-inline-block"
+  data-v-99f3e91c=""
   selected="selected"
 >
   <!---->
-   
   <option
+    data-v-99f3e91c=""
     value="all"
   >
     all
   </option>
-   
   <option
     class="text-capitalize"
+    data-v-99f3e91c=""
     value="value1"
   >
     
@@ -55,6 +58,7 @@ exports[`FilterSelect.vue should match snapshot style 2 1`] = `
   </option>
   <option
     class="text-capitalize"
+    data-v-99f3e91c=""
     value="value2"
   >
     

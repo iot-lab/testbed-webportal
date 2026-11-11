@@ -1,19 +1,22 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ExperimentList.vue should match snapshot 1`] = `
-<div>
+exports[`ExperimentList.vue > should match snapshot 1`] = `
+<div
+  data-v-3c4191fb=""
+>
   <!---->
-   
   <!---->
-   
   <div
+    data-v-3c4191fb=""
     style="display: none;"
   >
     <i
       class="fa fa-spinner fa-spin fa-fw mr-1"
+      data-v-3c4191fb=""
     />
-     
-    <i>
+    <i
+      data-v-3c4191fb=""
+    >
       loading experiments
     </i>
   </div>

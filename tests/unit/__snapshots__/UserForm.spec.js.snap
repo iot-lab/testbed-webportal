@@ -1,31 +1,37 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`UserForm.vue should match snapshot 1`] = `
-<div>
+exports[`UserForm.vue > should match snapshot 1`] = `
+<div
+  data-v-21e357c8=""
+>
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           First name
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="firstname"
           placeholder="First name"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -34,28 +40,30 @@ exports[`UserForm.vue should match snapshot 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Last name
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="lastname"
           placeholder="Last name"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -65,62 +73,67 @@ exports[`UserForm.vue should match snapshot 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Email
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="email"
           placeholder="Academic or professional email"
           type="email"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         />
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     />
   </div>
-   
   <div
     class="row mb-5"
+    data-v-21e357c8=""
   >
     <div
       class="col form-group password"
+      data-v-21e357c8=""
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         Password
       </label>
-       
       <input
         class="form-control"
+        data-v-21e357c8=""
         name="password"
         placeholder="Password"
         type="password"
       />
-       
       <div
         class="invalid-feedback"
+        data-v-21e357c8=""
         style="display: none;"
       >
         
@@ -128,26 +141,27 @@ exports[`UserForm.vue should match snapshot 1`] = `
       
       </div>
     </div>
-     
     <div
       class="col form-group"
+      data-v-21e357c8=""
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         Confirm password
       </label>
-       
       <input
         class="form-control"
+        data-v-21e357c8=""
         data-vv-as="password"
         name="password_confirmation"
         placeholder="Password"
         type="password"
       />
-       
       <div
         class="invalid-feedback"
+        data-v-21e357c8=""
         style="display: none;"
       >
         
@@ -156,43 +170,56 @@ exports[`UserForm.vue should match snapshot 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           User category
         </label>
-         
         <multiselect-stub
+          blockkeys=""
           class="mymultiselect"
-          custom-label="function () { [native code] }"
+          clearonselect="true"
+          closeonselect="true"
+          customlabel="[Function]"
+          data-v-21e357c8=""
           deselectgrouplabel="Press enter to deselect group"
           deselectlabel="Press enter to remove"
+          internalsearch="true"
           limit="99999"
-          limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+          limittext="[Function]"
           maxheight="300"
           name=""
           opendirection=""
+          optionheight="40"
           options="Student,Academic,Startup,Business"
+          optionslimit="1000"
           placeholder="Category"
           selectedlabel="Selected"
           selectgrouplabel="Press enter to select group"
           selectlabel="Press enter to select"
           shownoresults="true"
+          showpointer="true"
           tabindex="0"
+          tagplaceholder="Press enter to create a tag"
+          tagposition="top"
+          value="Academic"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -201,28 +228,30 @@ exports[`UserForm.vue should match snapshot 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Organization
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="organization"
           placeholder="Organization"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -232,31 +261,34 @@ exports[`UserForm.vue should match snapshot 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           City
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="city"
           placeholder="City"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -265,40 +297,55 @@ exports[`UserForm.vue should match snapshot 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Country
         </label>
-         
         <multiselect-stub
+          allowempty="true"
+          blockkeys=""
           class="mymultiselect"
+          clearonselect="true"
+          closeonselect="true"
+          customlabel="[Function]"
+          data-v-21e357c8=""
           deselectgrouplabel="Press enter to deselect group"
           deselectlabel="Press enter to remove"
+          internalsearch="true"
           limit="99999"
-          limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+          limittext="[Function]"
           maxheight="300"
           name=""
           opendirection=""
+          optionheight="40"
           options="Afghanistan,Åland Islands,Albania,Algeria,American Samoa,Andorra,Angola,Anguilla,Antarctica,Antigua and Barbuda,Argentina,Armenia,Aruba,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bermuda,Bhutan,Bolivia, Plurinational State of,Bonaire, Sint Eustatius and Saba,Bosnia and Herzegovina,Botswana,Bouvet Island,Brazil,British Indian Ocean Territory,Brunei Darussalam,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Cayman Islands,Central African Republic,Chad,Chile,China,Christmas Island,Cocos (Keeling) Islands,Colombia,Comoros,Congo,Congo, the Democratic Republic of the,Cook Islands,Costa Rica,Côte d'Ivoire,Croatia,Cuba,Curaçao,Cyprus,Czech Republic,Denmark,Djibouti,Dominica,Dominican Republic,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Ethiopia,Falkland Islands (Malvinas),Faroe Islands,Fiji,Finland,France,French Guiana,French Polynesia,French Southern Territories,Gabon,Gambia,Georgia,Germany,Ghana,Gibraltar,Greece,Greenland,Grenada,Guadeloupe,Guam,Guatemala,Guernsey,Guinea,Guinea-Bissau,Guyana,Haiti,Heard Island and McDonald Islands,Holy See (Vatican City State),Honduras,Hong Kong,Hungary,Iceland,India,Indonesia,Iran, Islamic Republic of,Iraq,Ireland,Isle of Man,Israel,Italy,Jamaica,Japan,Jersey,Jordan,Kazakhstan,Kenya,Kiribati,Korea, Democratic People's Republic of,Korea, Republic of,Kuwait,Kyrgyzstan,Lao People's Democratic Republic,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Macao,Macedonia, the former Yugoslav Republic of,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Marshall Islands,Martinique,Mauritania,Mauritius,Mayotte,Mexico,Micronesia, Federated States of,Moldova, Republic of,Monaco,Mongolia,Montenegro,Montserrat,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Caledonia,New Zealand,Nicaragua,Niger,Nigeria,Niue,Norfolk Island,Northern Mariana Islands,Norway,Oman,Pakistan,Palau,Palestinian Territory, Occupied,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Pitcairn,Poland,Portugal,Puerto Rico,Qatar,Réunion,Romania,Russian Federation,Rwanda,Saint Barthélemy,Saint Helena, Ascension and Tristan da Cunha,Saint Kitts and Nevis,Saint Lucia,Saint Martin (French part),Saint Pierre and Miquelon,Saint Vincent and the Grenadines,Samoa,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Sint Maarten (Dutch part),Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Georgia and the South Sandwich Islands,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Svalbard and Jan Mayen,Swaziland,Sweden,Switzerland,Syrian Arab Republic,Taiwan, Province of China,Tajikistan,Tanzania, United Republic of,Thailand,Timor-Leste,Togo,Tokelau,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Turks and Caicos Islands,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,United States Minor Outlying Islands,Uruguay,Uzbekistan,Vanuatu,Venezuela, Bolivarian Republic of,Viet Nam,Virgin Islands, British,Virgin Islands, U.S.,Wallis and Futuna,Western Sahara,Yemen,Zambia,Zimbabwe"
+          optionslimit="1000"
           placeholder="Country"
+          searchable="true"
           selectedlabel="Selected"
           selectgrouplabel="Press enter to select group"
           selectlabel="Press enter to select"
           showlabels="true"
           shownoresults="true"
+          showpointer="true"
           tabindex="0"
+          tagplaceholder="Press enter to create a tag"
+          tagposition="top"
+          value="France"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -308,25 +355,26 @@ exports[`UserForm.vue should match snapshot 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <label
       class="form-control-label"
+      data-v-21e357c8=""
     >
       Motivations
     </label>
-     
     <textarea
       class="form-control"
+      data-v-21e357c8=""
       name="motivations"
       placeholder="Tell us about you"
       rows="5"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-21e357c8=""
       style="display: none;"
     >
       
@@ -334,78 +382,90 @@ exports[`UserForm.vue should match snapshot 1`] = `
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
     id="motivations-help"
     style="display: none;"
   >
     <div
       class="alert alert-info form-control"
+      data-v-21e357c8=""
     >
       <i
         class="fa fa-pencil"
+        data-v-21e357c8=""
       />
-       
-      <b>
+      <b
+        data-v-21e357c8=""
+      >
         Tell us about your motivations
       </b>
-       
       <ul
+        data-v-21e357c8=""
         style="margin: 0px;"
       >
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Research domain (Radio communication, networking protocol, distributed applications, …)
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           What kind of experiments do you want to run with IoT-LAB?
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Goal (Verify something existing in large scale, new development, …)
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Experience with sensor networks (n00b, experiments with X platform, former IoT-LAB user, Guru, God)
         </li>
       </ul>
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <a
       aria-controls="collapseSSH"
       aria-expanded="false"
       data-toggle="collapse"
+      data-v-21e357c8=""
       href=".collapse-ssh"
       role="button"
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         <i
           class="fa fa-caret-right"
+          data-v-21e357c8=""
         />
          add SSH key 
         <span
           class="text-muted"
+          data-v-21e357c8=""
         >
           (optional, can be done later)
         </span>
       </label>
     </a>
-     
-    <sshkeys-stub
+    <ssh-keys-stub
       class="collapse collapse-ssh"
+      data-v-21e357c8=""
       keys="toto"
       rows="4"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-21e357c8=""
       style="display: none;"
     >
       
@@ -413,93 +473,138 @@ exports[`UserForm.vue should match snapshot 1`] = `
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <label
       class="form-control-label"
+      data-v-21e357c8=""
     >
       User groups
     </label>
-     
     <multiselect-stub
-      allow-empty="true"
+      allowempty="true"
+      blockkeys=""
       class="mymultiselect"
+      clearonselect="true"
+      customlabel="[Function]"
+      data-v-21e357c8=""
       deselectgrouplabel="Press enter to deselect group"
       deselectlabel="Press enter to remove"
-      hide-selected="true"
+      hideselected="true"
+      internalsearch="true"
       limit="99999"
-      limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+      limittext="[Function]"
       maxheight="300"
       multiple="true"
       name=""
       opendirection=""
+      optionheight="40"
       options=""
+      optionslimit="1000"
       placeholder="Groups"
       selectedlabel="Selected"
       selectgrouplabel="Press enter to select group"
       selectlabel="Press enter to select"
       shownoresults="true"
+      showpointer="true"
       tabindex="0"
-    />
+      tagplaceholder="Press enter to create a tag"
+      tagposition="top"
+      value="admin"
+    >
+      <span
+        class="badge-tag badge badge-primary"
+        data-v-21e357c8=""
+      >
+        <span
+          data-v-21e357c8=""
+        >
+          
+        </span>
+        <span
+          class="tag-remove cursor ml-1"
+          data-v-21e357c8=""
+        >
+          ×
+        </span>
+      </span>
+      <span
+        class=""
+        data-v-21e357c8=""
+      >
+        <em
+          data-v-21e357c8=""
+        >
+          
+        </em>
+      </span>
+    </multiselect-stub>
   </div>
 </div>
 `;
 
-exports[`UserForm.vue should match snapshot 2 1`] = `
-<div>
+exports[`UserForm.vue > should match snapshot 2 1`] = `
+<div
+  data-v-21e357c8=""
+>
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <!---->
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <!---->
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <!---->
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     />
   </div>
-   
   <div
     class="row mb-5"
+    data-v-21e357c8=""
   >
     <div
       class="col form-group password"
+      data-v-21e357c8=""
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         Password
       </label>
-       
       <input
         class="form-control"
+        data-v-21e357c8=""
         name="password"
         placeholder="Password"
         type="password"
       />
-       
       <div
         class="invalid-feedback"
+        data-v-21e357c8=""
         style="display: none;"
       >
         
@@ -507,26 +612,27 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
       
       </div>
     </div>
-     
     <div
       class="col form-group"
+      data-v-21e357c8=""
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         Confirm password
       </label>
-       
       <input
         class="form-control"
+        data-v-21e357c8=""
         data-vv-as="password"
         name="password_confirmation"
         placeholder="Password"
         type="password"
       />
-       
       <div
         class="invalid-feedback"
+        data-v-21e357c8=""
         style="display: none;"
       >
         
@@ -535,43 +641,56 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           User category
         </label>
-         
         <multiselect-stub
+          blockkeys=""
           class="mymultiselect"
-          custom-label="function () { [native code] }"
+          clearonselect="true"
+          closeonselect="true"
+          customlabel="[Function]"
+          data-v-21e357c8=""
           deselectgrouplabel="Press enter to deselect group"
           deselectlabel="Press enter to remove"
+          internalsearch="true"
           limit="99999"
-          limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+          limittext="[Function]"
           maxheight="300"
           name=""
           opendirection=""
+          optionheight="40"
           options="Student,Academic,Startup,Business"
+          optionslimit="1000"
           placeholder="Category"
           selectedlabel="Selected"
           selectgrouplabel="Press enter to select group"
           selectlabel="Press enter to select"
           shownoresults="true"
+          showpointer="true"
           tabindex="0"
+          tagplaceholder="Press enter to create a tag"
+          tagposition="top"
+          value="Academic"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -580,28 +699,30 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Organization
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="organization"
           placeholder="Organization"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -611,31 +732,34 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="row"
+    data-v-21e357c8=""
   >
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           City
         </label>
-         
         <input
           class="form-control"
+          data-v-21e357c8=""
           name="city"
           placeholder="City"
           type="text"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -644,40 +768,55 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
         </div>
       </div>
     </div>
-     
     <div
       class="col-md"
+      data-v-21e357c8=""
     >
       <div
         class="form-group"
+        data-v-21e357c8=""
       >
         <label
           class="form-control-label"
+          data-v-21e357c8=""
         >
           Country
         </label>
-         
         <multiselect-stub
+          allowempty="true"
+          blockkeys=""
           class="mymultiselect"
+          clearonselect="true"
+          closeonselect="true"
+          customlabel="[Function]"
+          data-v-21e357c8=""
           deselectgrouplabel="Press enter to deselect group"
           deselectlabel="Press enter to remove"
+          internalsearch="true"
           limit="99999"
-          limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+          limittext="[Function]"
           maxheight="300"
           name=""
           opendirection=""
+          optionheight="40"
           options="Afghanistan,Åland Islands,Albania,Algeria,American Samoa,Andorra,Angola,Anguilla,Antarctica,Antigua and Barbuda,Argentina,Armenia,Aruba,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bermuda,Bhutan,Bolivia, Plurinational State of,Bonaire, Sint Eustatius and Saba,Bosnia and Herzegovina,Botswana,Bouvet Island,Brazil,British Indian Ocean Territory,Brunei Darussalam,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Cayman Islands,Central African Republic,Chad,Chile,China,Christmas Island,Cocos (Keeling) Islands,Colombia,Comoros,Congo,Congo, the Democratic Republic of the,Cook Islands,Costa Rica,Côte d'Ivoire,Croatia,Cuba,Curaçao,Cyprus,Czech Republic,Denmark,Djibouti,Dominica,Dominican Republic,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Ethiopia,Falkland Islands (Malvinas),Faroe Islands,Fiji,Finland,France,French Guiana,French Polynesia,French Southern Territories,Gabon,Gambia,Georgia,Germany,Ghana,Gibraltar,Greece,Greenland,Grenada,Guadeloupe,Guam,Guatemala,Guernsey,Guinea,Guinea-Bissau,Guyana,Haiti,Heard Island and McDonald Islands,Holy See (Vatican City State),Honduras,Hong Kong,Hungary,Iceland,India,Indonesia,Iran, Islamic Republic of,Iraq,Ireland,Isle of Man,Israel,Italy,Jamaica,Japan,Jersey,Jordan,Kazakhstan,Kenya,Kiribati,Korea, Democratic People's Republic of,Korea, Republic of,Kuwait,Kyrgyzstan,Lao People's Democratic Republic,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Macao,Macedonia, the former Yugoslav Republic of,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Marshall Islands,Martinique,Mauritania,Mauritius,Mayotte,Mexico,Micronesia, Federated States of,Moldova, Republic of,Monaco,Mongolia,Montenegro,Montserrat,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Caledonia,New Zealand,Nicaragua,Niger,Nigeria,Niue,Norfolk Island,Northern Mariana Islands,Norway,Oman,Pakistan,Palau,Palestinian Territory, Occupied,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Pitcairn,Poland,Portugal,Puerto Rico,Qatar,Réunion,Romania,Russian Federation,Rwanda,Saint Barthélemy,Saint Helena, Ascension and Tristan da Cunha,Saint Kitts and Nevis,Saint Lucia,Saint Martin (French part),Saint Pierre and Miquelon,Saint Vincent and the Grenadines,Samoa,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Sint Maarten (Dutch part),Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Georgia and the South Sandwich Islands,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Svalbard and Jan Mayen,Swaziland,Sweden,Switzerland,Syrian Arab Republic,Taiwan, Province of China,Tajikistan,Tanzania, United Republic of,Thailand,Timor-Leste,Togo,Tokelau,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Turks and Caicos Islands,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,United States Minor Outlying Islands,Uruguay,Uzbekistan,Vanuatu,Venezuela, Bolivarian Republic of,Viet Nam,Virgin Islands, British,Virgin Islands, U.S.,Wallis and Futuna,Western Sahara,Yemen,Zambia,Zimbabwe"
+          optionslimit="1000"
           placeholder="Country"
+          searchable="true"
           selectedlabel="Selected"
           selectgrouplabel="Press enter to select group"
           selectlabel="Press enter to select"
           showlabels="true"
           shownoresults="true"
+          showpointer="true"
           tabindex="0"
+          tagplaceholder="Press enter to create a tag"
+          tagposition="top"
+          value="France"
         />
-         
         <div
           class="invalid-feedback"
+          data-v-21e357c8=""
           style="display: none;"
         >
           
@@ -687,25 +826,26 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
       </div>
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <label
       class="form-control-label"
+      data-v-21e357c8=""
     >
       Motivations
     </label>
-     
     <textarea
       class="form-control"
+      data-v-21e357c8=""
       name="motivations"
       placeholder="Tell us about you"
       rows="5"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-21e357c8=""
       style="display: none;"
     >
       
@@ -713,74 +853,85 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
     id="motivations-help"
     style="display: none;"
   >
     <div
       class="alert alert-info form-control"
+      data-v-21e357c8=""
     >
       <i
         class="fa fa-pencil"
+        data-v-21e357c8=""
       />
-       
-      <b>
+      <b
+        data-v-21e357c8=""
+      >
         Tell us about your motivations
       </b>
-       
       <ul
+        data-v-21e357c8=""
         style="margin: 0px;"
       >
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Research domain (Radio communication, networking protocol, distributed applications, …)
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           What kind of experiments do you want to run with IoT-LAB?
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Goal (Verify something existing in large scale, new development, …)
         </li>
-         
-        <li>
+        <li
+          data-v-21e357c8=""
+        >
           Experience with sensor networks (n00b, experiments with X platform, former IoT-LAB user, Guru, God)
         </li>
       </ul>
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <a
       aria-controls="collapseSSH"
       aria-expanded="false"
       data-toggle="collapse"
+      data-v-21e357c8=""
       href=".collapse-ssh"
       role="button"
     >
       <label
         class="form-control-label"
+        data-v-21e357c8=""
       >
         <i
           class="fa fa-caret-right"
+          data-v-21e357c8=""
         />
          SSH keys
       
       </label>
     </a>
-     
-    <sshkeys-stub
+    <ssh-keys-stub
       class="collapse collapse-ssh"
+      data-v-21e357c8=""
       keys="toto"
       rows="4"
     />
-     
     <div
       class="invalid-feedback"
+      data-v-21e357c8=""
       style="display: none;"
     >
       
@@ -788,36 +939,74 @@ exports[`UserForm.vue should match snapshot 2 1`] = `
     
     </div>
   </div>
-   
   <div
     class="form-group"
+    data-v-21e357c8=""
   >
     <label
       class="form-control-label"
+      data-v-21e357c8=""
     >
       User groups
     </label>
-     
     <multiselect-stub
-      allow-empty="true"
+      allowempty="true"
+      blockkeys=""
       class="mymultiselect"
+      clearonselect="true"
+      customlabel="[Function]"
+      data-v-21e357c8=""
       deselectgrouplabel="Press enter to deselect group"
       deselectlabel="Press enter to remove"
-      hide-selected="true"
+      hideselected="true"
+      internalsearch="true"
       limit="99999"
-      limittext="function(t){return\\"and \\".concat(t,\\" more\\")}"
+      limittext="[Function]"
       maxheight="300"
       multiple="true"
       name=""
       opendirection=""
+      optionheight="40"
       options=""
+      optionslimit="1000"
       placeholder="Groups"
       selectedlabel="Selected"
       selectgrouplabel="Press enter to select group"
       selectlabel="Press enter to select"
       shownoresults="true"
+      showpointer="true"
       tabindex="0"
-    />
+      tagplaceholder="Press enter to create a tag"
+      tagposition="top"
+      value="admin"
+    >
+      <span
+        class="badge-tag badge badge-primary"
+        data-v-21e357c8=""
+      >
+        <span
+          data-v-21e357c8=""
+        >
+          
+        </span>
+        <span
+          class="tag-remove cursor ml-1"
+          data-v-21e357c8=""
+        >
+          ×
+        </span>
+      </span>
+      <span
+        class=""
+        data-v-21e357c8=""
+      >
+        <em
+          data-v-21e357c8=""
+        >
+          
+        </em>
+      </span>
+    </multiselect-stub>
   </div>
 </div>
 `;

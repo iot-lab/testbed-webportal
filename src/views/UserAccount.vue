@@ -22,7 +22,7 @@
             <form @submit.prevent="updateProfile">
               <div class="form-group">
                 <span class="lead text-muted mr-1">{{auth.username}}</span>
-                <span class="badge ml-1" v-for="group in [...user.groups].sort()"
+                <span class="badge ml-1" v-for="group in [...(user.groups || [])].sort()"
                         :class="group === 'admin' ? 'badge-warning' : 'badge-primary'">
                         {{group}}
                 </span>

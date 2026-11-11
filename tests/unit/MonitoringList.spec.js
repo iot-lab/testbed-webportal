@@ -4,8 +4,8 @@ import Notifications from 'vue-notification'
 import MonitoringList from '@/components/MonitoringList'
 import { iotlab } from '@/rest'
 
-jest.mock('@/rest')
-iotlab.getMonitoringProfiles = jest.fn().mockResolvedValue([{"profilename":"a8prof","consumption":{"average":4,"period":8244,"current":true,"power":false,"voltage":false},"power":"dc","nodearch":"a8"},{"profilename":"conso","consumption":{"average":4,"period":8244,"current":true,"power":true,"voltage":true},"power":"dc","nodearch":"m3"},{"profilename":"radio","power":"dc","nodearch":"custom","radio":{"mode":"rssi","period":1000,"channels":[11,13],"num_per_channel":16}}])
+vi.mock('@/rest')
+iotlab.getMonitoringProfiles = vi.fn().mockResolvedValue([{"profilename":"a8prof","consumption":{"average":4,"period":8244,"current":true,"power":false,"voltage":false},"power":"dc","nodearch":"a8"},{"profilename":"conso","consumption":{"average":4,"period":8244,"current":true,"power":true,"voltage":true},"power":"dc","nodearch":"m3"},{"profilename":"radio","power":"dc","nodearch":"custom","radio":{"mode":"rssi","period":1000,"channels":[11,13],"num_per_channel":16}}])
 
 const router = new VueRouter()
 const localVue = createLocalVue()

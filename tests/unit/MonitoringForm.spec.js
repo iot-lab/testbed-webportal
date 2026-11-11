@@ -3,9 +3,9 @@ import VueRouter from 'vue-router'
 import Notifications from 'vue-notification'
 import MonitoringForm from '@/components/MonitoringForm'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
-iotlab.updateMonitoringProfile = jest.fn()
-iotlab.createMonitoringProfile = jest.fn()
+vi.mock('@/rest')
+iotlab.updateMonitoringProfile = vi.fn()
+iotlab.createMonitoringProfile = vi.fn()
 
 const localVue = createLocalVue()
 const router = new VueRouter()
@@ -39,22 +39,21 @@ describe('MonitoringForm.vue', () => {
     expect(wrapper.element).toMatchSnapshot()
   })
 
-  it('should update profile and redirect', () => {
+  it('should update profile and redirect', async () => {
     const wrapper = shallowMount(MonitoringForm, {localVue, router, propsData: {
       monitoringProfile: profiles[1]
     }})
+    wrapper.vm.$router.push = vi.fn()
     // change monitoring profile for watch() to take effect
-    wrapper.setProps({
+    await wrapper.setProps({
       monitoringProfile: profiles[2]
     })
 
-    wrapper.find('form').trigger('submit')
+    await wrapper.find('form').trigger('submit')
     expect(iotlab.updateMonitoringProfile).toHaveBeenCalled()
-    
-    wrapper.vm.$router.push = jest.fn()
-    wrapper.vm.$nextTick(() => {
-      expect(wrapper.vm.$router.push).toHaveBeenCalledWith({name: 'listMonitoring'})
-    })
+    // the redirection follows the awaited update
+    await new Promise(resolve => setTimeout(resolve))
+    expect(wrapper.vm.$router.push).toHaveBeenCalledWith({name: 'listMonitoring'})
   })
 
 })

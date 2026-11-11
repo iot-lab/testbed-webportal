@@ -2,7 +2,7 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import Login from '@/views/Login'
 import { auth } from '@/auth'
-jest.mock('@/auth')
+vi.mock('@/auth')
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)
@@ -31,7 +31,7 @@ describe('Login.vue', () => {
     wrapper.find('form').trigger('submit')
     expect(auth.doLogin).toHaveBeenCalledWith(login, pwd)
     
-    wrapper.vm.$router.push = jest.fn()
+    wrapper.vm.$router.push = vi.fn()
     wrapper.vm.$nextTick(() => {
       expect(wrapper.vm.$router.push).toHaveBeenCalledWith('dashboard')
     })
@@ -45,8 +45,8 @@ describe('Login.vue', () => {
       throw new Error()
     })
 
-    wrapper.setData({failed: false})
-    wrapper.find('form').trigger('submit')
+    await wrapper.setData({failed: false})
+    await wrapper.find('form').trigger('submit')
     expect(auth.doLogin).toHaveBeenCalledWith('', '')
     expect(wrapper.vm.failed).toBe(true)
     expect(wrapper.element).toBeDefined()

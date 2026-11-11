@@ -2,15 +2,17 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import UserAccount from '@/views/UserAccount'
 import { iotlab } from '@/rest'
-jest.mock('@/rest')
+vi.mock('@/rest')
+iotlab.getSSHkeys = vi.fn().mockResolvedValue([])
+iotlab.getUserInfo = vi.fn().mockResolvedValue({"firstName":"Benoit","lastName":"Formet","email":"benoit.formet@inria.fr","organization":"Inria Saclay","city":"Paris","country":"France","login":"formet","status":"active","category":"Academic","groups":["admin"]})
 
 const localVue = createLocalVue()
 localVue.use(VueRouter)
 const router = new VueRouter()
 
 const errors = {
-  has: jest.fn(),
-  first: jest.fn(),
+  has: vi.fn(),
+  first: vi.fn(),
 }
 
 describe('UserAccount.vue', () => {

@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`UserAccount.vue should match snapshot 1`] = `
+exports[`UserAccount.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
 >
@@ -14,7 +14,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
      My Account
     
   </h2>
-   
   <div
     class="row"
   >
@@ -40,7 +39,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           />
            Profile
         </a>
-         
         <a
           aria-controls="password"
           class="list-group-item list-group-item-action"
@@ -55,7 +53,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           />
            Password
         </a>
-         
         <a
           aria-controls="sshkeys"
           class="list-group-item list-group-item-action"
@@ -70,7 +67,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           />
            SSH Keys
         </a>
-         
         <a
           aria-controls="destinations"
           class="list-group-item list-group-item-action"
@@ -85,7 +81,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           />
            Streaming destinations
         </a>
-         
         <a
           aria-controls="delete"
           class="list-group-item list-group-item-action"
@@ -100,7 +95,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           />
            Delete account
         </a>
-         
         <a
           aria-controls="mailing"
           class="list-group-item list-group-item-action"
@@ -117,7 +111,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
         </a>
       </div>
     </div>
-     
     <div
       class="col-md-9"
     >
@@ -138,7 +131,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             />
              Edit your profile
           </h5>
-           
           <form>
             <div
               class="form-group"
@@ -148,22 +140,12 @@ exports[`UserAccount.vue should match snapshot 1`] = `
               >
                 
               </span>
-               
-              <span
-                class="badge ml-1 badge-primary"
-              >
-                
-                        
-                
-              </span>
             </div>
-             
-            <userform-stub
+            <user-form-stub
               hidden="sshkeys,groups,password"
               mode="create"
               user="[object Object]"
             />
-             
             <div
               class="form-group"
             >
@@ -173,7 +155,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
               >
                 Update profile
               </button>
-               
               <button
                 class="btn btn-secondary"
                 type="button"
@@ -183,7 +164,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             </div>
           </form>
         </div>
-         
         <div
           aria-labelledby="list-password-list"
           class="tab-pane fade"
@@ -197,7 +177,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             />
              Change your password
           </h5>
-           
           <div
             class="row"
           >
@@ -212,7 +191,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                 >
                   Current password
                 </label>
-                 
                 <input
                   class="form-control"
                   data-vv-as="current password"
@@ -220,7 +198,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   placeholder="Type your current password"
                   type="password"
                 />
-                 
                 <div
                   class="invalid-feedback"
                   style="display: none;"
@@ -230,7 +207,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                 
                 </div>
               </div>
-               
               <div
                 class="form-group"
               >
@@ -239,7 +215,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                 >
                   New password
                 </label>
-                 
                 <input
                   class="form-control"
                   data-vv-as="new password"
@@ -247,7 +222,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   placeholder="Choose a new password"
                   type="password"
                 />
-                 
                 <div
                   class="invalid-feedback"
                   style="display: none;"
@@ -257,7 +231,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   
                 </div>
               </div>
-               
               <div
                 class="form-group"
               >
@@ -266,7 +239,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                 >
                   Confirm new password
                 </label>
-                 
                 <input
                   class="form-control"
                   data-vv-as="new password"
@@ -274,7 +246,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   placeholder="Type again your new password"
                   type="password"
                 />
-                 
                 <div
                   class="invalid-feedback"
                   style="display: none;"
@@ -284,7 +255,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   
                 </div>
               </div>
-               
               <button
                 class="btn btn-success"
                 type="submit"
@@ -292,7 +262,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                 Change Password
               </button>
             </form>
-             
             <div
               class="col-md-6"
             >
@@ -306,26 +275,21 @@ exports[`UserAccount.vue should match snapshot 1`] = `
                   <h6>
                     Password Policy
                   </h6>
-                   
                   <ul
                     class="pl-3 mb-0"
                   >
                     <li>
                       one upper case letter [A-Z]
                     </li>
-                     
                     <li>
                       three lower case letters [a-z]
                     </li>
-                     
                     <li>
                       one digit [0-9]
                     </li>
-                     
                     <li>
                       one special character [!@#$%^&*_=+-/]
                     </li>
-                     
                     <li>
                       minimum length of eight characters
                     </li>
@@ -335,7 +299,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             </div>
           </div>
         </div>
-         
         <div
           aria-labelledby="list-sshkeys-list"
           class="tab-pane fade"
@@ -349,13 +312,11 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             />
              SSH keys
           </h5>
-           
           <form>
-            <sshkeys-stub
+            <ssh-keys-stub
               keys=""
               rows="6"
             />
-             
             <button
               class="btn btn-success"
               style="margin-top: 10px;"
@@ -365,7 +326,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             </button>
           </form>
         </div>
-         
         <div
           aria-labelledby="list-destinations-list"
           class="tab-pane fade"
@@ -379,10 +339,8 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             />
              Streaming destinations
           </h5>
-           
-          <streamingdestinations-stub />
+          <streaming-destinations-stub />
         </div>
-         
         <div
           aria-labelledby="list-delete-list"
           class="tab-pane fade"
@@ -394,13 +352,11 @@ exports[`UserAccount.vue should match snapshot 1`] = `
           >
             Permanently delete your account?
           </p>
-           
           <p>
             <strong>
               All your data will be lost
             </strong>
           </p>
-           
           <button
             class="btn btn-danger"
             type="button"
@@ -412,7 +368,6 @@ exports[`UserAccount.vue should match snapshot 1`] = `
              Delete Account
           </button>
         </div>
-         
         <div
           aria-labelledby="list-mailing-list"
           class="tab-pane fade"
@@ -428,11 +383,9 @@ exports[`UserAccount.vue should match snapshot 1`] = `
             />
              Mailing list subscription
           </h5>
-           
           <p>
             You can manage your subscription to the mailing list for FIT IoT-LAB users, or browse the archive, from this page:
             <br />
-             
             <a
               href="https://sympa.inria.fr/sympa/info/iot-lab-users"
             >

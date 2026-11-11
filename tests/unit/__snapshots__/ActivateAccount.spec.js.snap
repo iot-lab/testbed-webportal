@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ActivateAccount.vue should match snapshot 1`] = `
+exports[`ActivateAccount.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
 >
@@ -13,9 +13,7 @@ exports[`ActivateAccount.vue should match snapshot 1`] = `
       <h2>
         Activate account
       </h2>
-       
       <!---->
-       
       <!---->
     </div>
   </div>

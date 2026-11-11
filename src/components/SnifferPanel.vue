@@ -102,7 +102,7 @@ export default {
         return
       }
       let [nodeId, site] = this.node.split('.')
-      let url = `wss://${process.env.VUE_APP_IOTLAB_HOST}:443/ws/${site}/${this.expId}/${nodeId}/sniffer`
+      let url = `wss://${import.meta.env.VUE_APP_IOTLAB_HOST}:443/ws/${site}/${this.expId}/${nodeId}/sniffer`
       this.$pending = []
       let ws = new WebSocket(url, [this.user, 'token', this.token])
       ws.binaryType = 'arraybuffer'

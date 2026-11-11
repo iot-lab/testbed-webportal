@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Signup.vue should match snapshot 1`] = `
+exports[`Signup.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
 >
@@ -13,9 +13,7 @@ exports[`Signup.vue should match snapshot 1`] = `
       <h2>
         Sign up to FIT IoT-LAB
       </h2>
-       
       <!---->
-       
       <form
         class="mb-5"
       >
@@ -26,21 +24,18 @@ exports[`Signup.vue should match snapshot 1`] = `
           * All fields are mandatory
         
         </div>
-         
-        <userform-stub
+        <user-form-stub
           hidden="groups"
           mode="create"
           user="[object Object]"
         />
-         
         <div
           class="form-group"
         >
-          <vuerecaptcha-stub
+          <vue-recaptcha-stub
             class=""
             sitekey="6Ld8cR4UAAAAAC-zBLP9m2bC35xyyYwTbvkBcx4q"
           />
-           
           <div
             class="invalid-feedback mb-3"
             style="display: none;"
@@ -50,7 +45,6 @@ exports[`Signup.vue should match snapshot 1`] = `
           
           </div>
         </div>
-         
         <div
           class="form-check"
         >
@@ -62,7 +56,6 @@ exports[`Signup.vue should match snapshot 1`] = `
               name="charter"
               type="checkbox"
             />
-             
             <span
               class="custom-control-label"
             >
@@ -79,7 +72,6 @@ exports[`Signup.vue should match snapshot 1`] = `
             
             </span>
           </label>
-           
           <div
             class="invalid-feedback mb-3"
             style="display: none;"
@@ -89,7 +81,6 @@ exports[`Signup.vue should match snapshot 1`] = `
           
           </div>
         </div>
-         
         <div
           class="form-group mt-3"
         >
@@ -99,7 +90,6 @@ exports[`Signup.vue should match snapshot 1`] = `
           >
             Sign up
           </button>
-           
           <router-link-stub
             class="btn btn-lg btn-secondary"
             event="click"

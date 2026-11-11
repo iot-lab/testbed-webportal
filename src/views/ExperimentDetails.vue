@@ -686,7 +686,7 @@ export default {
     cameraUrl (hostname) {
       if (this.token !== undefined && this.hasCamera(hostname) && this.cameraVisible(hostname)) {
         let [node, site] = hostname.split('.')
-        let apiHost = process.env.VUE_APP_IOTLAB_HOST
+        let apiHost = import.meta.env.VUE_APP_IOTLAB_HOST
         let url = `https://${apiHost}/camera/${site}/${this.id}/${node}/${this.token}`
         return url
       }

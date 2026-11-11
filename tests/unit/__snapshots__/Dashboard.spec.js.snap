@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Dashboard.vue should match snapshot 1`] = `
+exports[`Dashboard.vue > should match snapshot 1`] = `
 <div
   class="container mt-3"
 >
@@ -9,7 +9,6 @@ exports[`Dashboard.vue should match snapshot 1`] = `
   >
     My experiments
   </h4>
-   
   <p>
     <span
       class="badge badge-pill badge-success"
@@ -33,8 +32,7 @@ exports[`Dashboard.vue should match snapshot 1`] = `
      Completed
   
   </p>
-   
-  <experimentlist-stub
+  <experiment-list-stub
     show="500"
     state="all_scheduled"
     step="40"
@@ -42,7 +40,6 @@ exports[`Dashboard.vue should match snapshot 1`] = `
     total="0"
     user="@self"
   />
-   
   <p>
     <router-link-stub
       class="btn btn-primary"
@@ -53,13 +50,10 @@ exports[`Dashboard.vue should match snapshot 1`] = `
       New experiment
     </router-link-stub>
   </p>
-   
   <!---->
-   
   <i
     class="fa fa-spinner fa-spin fa-fw mr-1"
   />
-   
   <i>
     loading experiments
   </i>

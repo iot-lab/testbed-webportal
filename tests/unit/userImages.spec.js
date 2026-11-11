@@ -70,7 +70,7 @@ describe('NewExperiment.vue image associations', () => {
 
   it('setImage checks the reference', () => {
     const wrapper = mount()
-    wrapper.vm.$notify = jest.fn()
+    wrapper.vm.$notify = vi.fn()
     const group = {imageInput: 'Not an image', image: undefined}
     wrapper.vm.setImage(group)
     expect(group.image).toBe(undefined)
@@ -84,7 +84,7 @@ describe('NewExperiment.vue image associations', () => {
 describe('iotlab.submitExperiment image associations', () => {
   const submitted = async (args) => {
     let formData
-    iotlab.api = {post: jest.fn((url, data) => { formData = data; return Promise.resolve({data: {id: 1}}) })}
+    iotlab.api = {post: vi.fn((url, data) => { formData = data; return Promise.resolve({data: {id: 1}}) })}
     await iotlab.submitExperiment(args)
     return JSON.parse(formData.get('experiment.json'))
   }
@@ -108,9 +108,9 @@ describe('ExperimentDetails.vue firmware or image of a node', () => {
   const M3 = 'm3-1.saclay.iot-lab.info'
 
   const mount = () => {
-    iotlab.getExperiment = jest.fn().mockResolvedValue({nodes: []})
-    iotlab.getExperimentDeployment = jest.fn().mockResolvedValue({})
-    iotlab.getExperimentNodes = jest.fn().mockResolvedValue([])
+    iotlab.getExperiment = vi.fn().mockResolvedValue({nodes: []})
+    iotlab.getExperimentDeployment = vi.fn().mockResolvedValue({})
+    iotlab.getExperimentNodes = vi.fn().mockResolvedValue([])
     const wrapper = shallowMount(ExperimentDetails, {localVue, router, propsData: {id: 1}})
     wrapper.vm.nodes = [
       {network_address: ORIN, archi: 'jetson-orin:ampere'},

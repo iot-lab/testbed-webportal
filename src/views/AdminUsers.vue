@@ -56,7 +56,7 @@
             </a>
           </td>
           <td>
-            <span class="badge mr-1" v-for="group in [...user.groups].sort()"
+            <span class="badge mr-1" v-for="group in [...(user.groups || [])].sort()"
               :class="group === 'admin' ? 'badge-warning' : 'badge-primary'">
               {{group}}
             </span>

@@ -1,74 +1,79 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Login.vue should have failed state after bad login 1`] = `
+exports[`Login.vue > should have failed state after bad login 1`] = `
 <div
   class="container mt-4 text-center"
+  data-v-08aaad4e=""
 >
   <div
     class="mb-2 mx-auto"
+    data-v-08aaad4e=""
     id="logo"
   >
     <img
-      src="../assets/disc-iotlab.svg"
+      data-v-08aaad4e=""
+      src="/src/assets/disc-iotlab.svg"
     />
   </div>
-   
   <!---->
-   
   <div
     class="login-box mx-auto error"
+    data-v-08aaad4e=""
   >
     <h2
+      data-v-08aaad4e=""
       style="font-size: 1.75rem;"
     >
       Welcome to FIT IoT-LAB
     </h2>
-     
     <form
       class="mx-auto"
+      data-v-08aaad4e=""
     >
       <input
         autofocus="autofocus"
         class="form-control is-invalid"
+        data-v-08aaad4e=""
         placeholder="Username"
         required="required"
         type="text"
       />
-       
       <input
         class="form-control is-invalid"
+        data-v-08aaad4e=""
         placeholder="Password"
         required="required"
         type="password"
       />
-       
       <div
         class="invalid-feedback mb-2"
+        data-v-08aaad4e=""
       >
         Invalid username or password
       </div>
-       
       <button
         class="btn btn-primary btn-block"
+        data-v-08aaad4e=""
         type="submit"
       >
         Log in
       </button>
-       
       <router-link-stub
         class="btn btn-outline-success btn-block"
+        data-v-08aaad4e=""
         event="click"
         tag="a"
         to="[object Object]"
       >
         Register for an account
       </router-link-stub>
-       
       <p
         class="text-center"
+        data-v-08aaad4e=""
       >
         <router-link-stub
           class="btn btn-block"
+          data-v-08aaad4e=""
           event="click"
           tag="a"
           to="[object Object]"
@@ -81,75 +86,80 @@ exports[`Login.vue should have failed state after bad login 1`] = `
 </div>
 `;
 
-exports[`Login.vue should render blank login form 1`] = `
+exports[`Login.vue > should render blank login form 1`] = `
 <div
   class="container mt-4 text-center"
+  data-v-08aaad4e=""
 >
   <div
     class="mb-2 mx-auto"
+    data-v-08aaad4e=""
     id="logo"
   >
     <img
-      src="../assets/disc-iotlab.svg"
+      data-v-08aaad4e=""
+      src="/src/assets/disc-iotlab.svg"
     />
   </div>
-   
   <!---->
-   
   <div
     class="login-box mx-auto"
+    data-v-08aaad4e=""
   >
     <h2
+      data-v-08aaad4e=""
       style="font-size: 1.75rem;"
     >
       Welcome to FIT IoT-LAB
     </h2>
-     
     <form
       class="mx-auto"
+      data-v-08aaad4e=""
     >
       <input
         autofocus="autofocus"
         class="form-control"
+        data-v-08aaad4e=""
         placeholder="Username"
         required="required"
         type="text"
       />
-       
       <input
         class="form-control"
+        data-v-08aaad4e=""
         placeholder="Password"
         required="required"
         type="password"
       />
-       
       <div
         class="invalid-feedback mb-2"
+        data-v-08aaad4e=""
       >
         Invalid username or password
       </div>
-       
       <button
         class="btn btn-primary btn-block"
+        data-v-08aaad4e=""
         type="submit"
       >
         Log in
       </button>
-       
       <router-link-stub
         class="btn btn-outline-success btn-block"
+        data-v-08aaad4e=""
         event="click"
         tag="a"
         to="[object Object]"
       >
         Register for an account
       </router-link-stub>
-       
       <p
         class="text-center"
+        data-v-08aaad4e=""
       >
         <router-link-stub
           class="btn btn-block"
+          data-v-08aaad4e=""
           event="click"
           tag="a"
           to="[object Object]"

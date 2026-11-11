@@ -1,17 +1,16 @@
 # IoT-LAB testbed frontend testing
 
-| Tooling versions |  before |     after     |
-|------------------|:-------:|:-------------:|
-| vue              |  2.5.2  |     2.5.16    |
-| vue-cli          |  2.8.1  |   3.0.0-rc3   |
-| node             |  6.10.2 |   8.11.3 LTS  |
-| npm              | 3.10.10 |     5.6.0     |
-| vue-test-utils   |    -    | 1.0.0-beta.15 |
+| Tooling versions |      2018     |   now   |
+|------------------|:-------------:|:-------:|
+| vue              |     2.5.16    |  2.7.16 |
+| build            | vue-cli 3.0.0 |  Vite 7 |
+| node             |  8.11.3 LTS   |  22 LTS |
+| vue-test-utils   | 1.0.0-beta.15 |  1.3.6  |
 
-| Test Frameworks         |                        before                       |                  after                  |
-|-------------------------|:---------------------------------------------------:|:---------------------------------------:|
-| Unit tests              | Karma + Mocha + Sinon + Chai (on browser PhantomJS) | Vue-test-utils + Jest (on top of JSDOM) |
-| Integration tests (e2e) |            Nightwatch (Selenium + Chrome)           |          Cypress (runs Chrome)          |
+| Test Frameworks         |                  2018                   |                   now                   |
+|-------------------------|:---------------------------------------:|:---------------------------------------:|
+| Unit tests              | Vue-test-utils + Jest (on top of JSDOM) | Vue-test-utils + Vitest (on top of JSDOM) |
+| Integration tests (e2e) |          Cypress (runs Chrome)          |  Cypress specs, not run since the move to Vite |
 
 ## Fewer dependencies
 
@@ -29,23 +28,29 @@
 
 It's the official testing tool for Vue.js projects
 
-## Jest (unit testing)
+## Vitest (unit testing)
 
-Jest is a new full featured unit test framework from Facebook
+Vitest runs the unit tests with the configuration of Vite (vite.config.mjs)
 
 * Fast (run tests in parallel)
 * Interactive mode (run changes tests only)
 * Snapshot testing
-* Coverage
+* Coverage (V8), with thresholds: the coverage can't go down
 * Mock
 
 `npm run test:unit` -> run unit tests
 
-`npm run test:unit -- --watch` -> run unit tests in interactive mode (great when writing tests)
+`npx vitest` -> run unit tests in interactive mode (great when writing tests)
 
 `npm run test:unit -- -u` -> update all snapshots
 
+`npm run coverage` -> run unit tests with coverage (report in coverage/)
+
 ## Cypress (integration testing)
+
+The Cypress specs of tests/e2e ran through the Vue CLI plugin, removed with the
+move to Vite: to be run again with Cypress itself, against a mocked API. The
+commands below are the ones of the Vue CLI plugin.
 
 Free open source test runner with an optional dashboard service (free for public projects)
 

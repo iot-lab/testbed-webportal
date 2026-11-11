@@ -1,52 +1,69 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`MonitoringList.vue should match snapshot 1`] = `
-<div>
+exports[`MonitoringList.vue > should match snapshot 1`] = `
+<div
+  data-v-74aab38b=""
+>
   <div
     class="text-right"
+    data-v-74aab38b=""
   >
     <router-link-stub
       class="btn btn-sm btn-outline-success"
+      data-v-74aab38b=""
       event="click"
       tag="a"
       to="[object Object]"
     >
       <i
         class="fa fa-plus"
+        data-v-74aab38b=""
       />
        New profile
     </router-link-stub>
   </div>
-   
   <table
     class="table table-striped table-sm mt-2"
+    data-v-74aab38b=""
   >
-    <thead>
-      <tr>
+    <thead
+      data-v-74aab38b=""
+    >
+      <tr
+        data-v-74aab38b=""
+      >
         <th
           class="cursor"
+          data-v-74aab38b=""
           title="sort by name"
         >
           Profile
         </th>
-         
         <th
           class="cursor"
+          data-v-74aab38b=""
           title="sort by archi"
         >
           Archi
         </th>
-         
-        <th>
+        <th
+          data-v-74aab38b=""
+        >
           Monitor
         </th>
       </tr>
     </thead>
-     
-    <tbody>
-      <tr>
-        <td>
+    <tbody
+      data-v-74aab38b=""
+    >
+      <tr
+        data-v-74aab38b=""
+      >
+        <td
+          data-v-74aab38b=""
+        >
           <router-link-stub
+            data-v-74aab38b=""
             event="click"
             tag="a"
             to="[object Object]"
@@ -56,40 +73,45 @@ exports[`MonitoringList.vue should match snapshot 1`] = `
           
           </router-link-stub>
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           a8
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           <i
             class="fa fa-bolt"
+            data-v-74aab38b=""
             title="consumption"
           />
-           
-          <span>
+          <span
+            data-v-74aab38b=""
+          >
              current 
           </span>
-           
           <!---->
-           
           <!---->
-           
           <span
             class="text-muted"
+            data-v-74aab38b=""
             title="period, average"
           >
             (8244µs, 4)
           </span>
-           
           <!---->
-           
           <!---->
         </td>
       </tr>
-      <tr>
-        <td>
+      <tr
+        data-v-74aab38b=""
+      >
+        <td
+          data-v-74aab38b=""
+        >
           <router-link-stub
+            data-v-74aab38b=""
             event="click"
             tag="a"
             to="[object Object]"
@@ -99,44 +121,53 @@ exports[`MonitoringList.vue should match snapshot 1`] = `
           
           </router-link-stub>
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           m3
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           <i
             class="fa fa-bolt"
+            data-v-74aab38b=""
             title="consumption"
           />
-           
-          <span>
+          <span
+            data-v-74aab38b=""
+          >
              current 
           </span>
-           
-          <span>
+          <span
+            data-v-74aab38b=""
+          >
              voltage 
           </span>
-           
-          <span>
+          <span
+            data-v-74aab38b=""
+          >
              power 
           </span>
-           
           <span
             class="text-muted"
+            data-v-74aab38b=""
             title="period, average"
           >
             (8244µs, 4)
           </span>
-           
           <!---->
-           
           <!---->
         </td>
       </tr>
-      <tr>
-        <td>
+      <tr
+        data-v-74aab38b=""
+      >
+        <td
+          data-v-74aab38b=""
+        >
           <router-link-stub
+            data-v-74aab38b=""
             event="click"
             tag="a"
             to="[object Object]"
@@ -146,31 +177,32 @@ exports[`MonitoringList.vue should match snapshot 1`] = `
           
           </router-link-stub>
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           other
         </td>
-         
-        <td>
+        <td
+          data-v-74aab38b=""
+        >
           <!---->
-           
           <i
             class="fa fa-wifi"
+            data-v-74aab38b=""
             title="radio"
           />
            rssi
             
           <span
             class="text-muted"
+            data-v-74aab38b=""
             title="channel"
           >
             (11,13)
           </span>
-           
           <!---->
         </td>
       </tr>
-       
       <!---->
     </tbody>
   </table>

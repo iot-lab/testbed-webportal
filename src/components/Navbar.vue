@@ -80,8 +80,6 @@ export default {
 
 <style>
 :target {
-  // Padding top bottom by navbar height, used with .sticky-top navbar
-  padding-top: 5rem;
   margin-top: -5rem;
 }
 

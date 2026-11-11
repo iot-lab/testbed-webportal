@@ -9,7 +9,7 @@ export const email = {
   },
 }
 
-const API_URL = `https://${process.env.VUE_APP_IOTLAB_HOST}/api/`
+const API_URL = `https://${import.meta.env.VUE_APP_IOTLAB_HOST}/api/`
 
 export const iotlab = {
 
@@ -340,7 +340,7 @@ export const iotlab = {
 
   async testStreamingDestination (name) {
     // one test point sent by the ingest proxy: {ok, error}
-    const STREAMING_URL = `https://${process.env.VUE_APP_IOTLAB_HOST}/streaming/`
+    const STREAMING_URL = `https://${import.meta.env.VUE_APP_IOTLAB_HOST}/streaming/`
     const streaming = axios.create({baseURL: STREAMING_URL, auth: iotlab.api.defaults.auth})
     return streaming.post(`/destinations/${name}/test`).then(resp => resp.data)
   },

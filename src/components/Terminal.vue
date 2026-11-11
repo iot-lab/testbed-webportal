@@ -124,7 +124,7 @@ export default {
     },
     websocket (route) {
       let [nodeId, site] = this.node.split('.')
-      let baseUrl = `wss://${process.env.VUE_APP_IOTLAB_HOST}:443/ws`
+      let baseUrl = `wss://${import.meta.env.VUE_APP_IOTLAB_HOST}:443/ws`
       let ws = new WebSocket(`${baseUrl}/${site}/${this.expId}/${nodeId}/${route}`, [this.user, 'token', this.token])
       this.ws = ws
       return ws
