@@ -1,7 +1,6 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import NewExperiment from '@/views/NewExperiment'
-import { iotlab } from '@/rest'
 // import '@/directives'
 
 // import $ from 'jquery'

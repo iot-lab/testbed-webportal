@@ -259,7 +259,7 @@ function v (x, y, z) {
  *
  */
 function createAxis (p1, p2, color) {
-  var line = new THREE.Geometry()
+  var line
   var lineGeometry = new THREE.Geometry()
   var lineMat = new THREE.LineBasicMaterial({
     color: color,

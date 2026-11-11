@@ -2,7 +2,6 @@ import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import RunningExperiments from '@/components/RunningExperiments'
 import * as Filters from '@/filters'
-import { iotlab } from '@/rest'
 vi.mock('@/rest')
 
 const router = new VueRouter()

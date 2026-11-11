@@ -3,7 +3,7 @@
     <navbar></navbar>
 
     <notifications position="top right" :duration="3000" animation-type="velocity" style="margin: 10px;">
-      <template slot="body" slot-scope="props" style="margin: 10px">
+      <template slot="body" slot-scope="props">
         <!-- <div :class="['alert', `alert-${props.item.type==='error'?'danger':props.item.type}`]" @click="props.close"> -->
         <div class="alert text-light border-0" :class="[`bg-${props.item.type==='error'?'danger':props.item.type}`]" @click="props.close">
           <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="font-weight: normal; font-size: 1.3rem; text-shadow: none">
@@ -16,7 +16,7 @@
     </notifications>
 
     <notifications group="alt" position="top center" :duration="-1" animation-type="css" style="margin-top: 6px;">
-      <template slot="body" slot-scope="props" style="margin-top: 10px">
+      <template slot="body" slot-scope="props">
         <div class="alert alert-secondary text-center">
           <h6 class="alert-heading" v-if="props.item.title" v-html="props.item.title"></h6>
           <div v-html="props.item.text" style="line-height: 1.3"></div>

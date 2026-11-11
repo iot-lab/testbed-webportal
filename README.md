@@ -6,7 +6,7 @@
 
 ## Requirements
 
-* [Node.js](https://nodejs.org) 20.19 or 22.12 and later, for development and the build
+* [Node.js](https://nodejs.org) 22.13 or 24 and later, for development and the build (.nvmrc)
 * Python & Fabric, for deployment
 
 ## Development
@@ -35,6 +35,10 @@ npm run test:unit
 npx vitest                   # run tests in interactive mode
 npm run test:unit -- -u      # update all snapshots
 npm run coverage             # with coverage, fails below the thresholds of vite.config.mjs
+
+# check the code
+npm run lint                 # ESLint, as in CI
+npm run lint:vue3            # the changes needed by Vue 3, fails until the migration
 ```
 
 ## Testing

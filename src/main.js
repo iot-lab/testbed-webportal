@@ -21,7 +21,6 @@ Vue.config.productionTip = false
 
 window.iotlab = iotlab
 
-/* eslint-disable no-new */
 new Vue({
   router,
   render: h => h(App),

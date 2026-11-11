@@ -1,6 +1,5 @@
-import { shallowMount, createLocalVue } from '@vue/test-utils'
+import { shallowMount } from '@vue/test-utils'
 import FilterSelect from '@/components/FilterSelect'
-import { iotlab } from '@/rest'
 vi.mock('@/rest')
 
 describe('FilterSelect.vue', () => {

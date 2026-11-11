@@ -213,7 +213,6 @@ export default {
     },
 
     stringCompare (a, b) {
-      // eslint-disable-next-line no-useless-escape
       let networkAddress = /^([a-z0-9-_]+\.){2}iot-lab.info$/
       if (networkAddress.test(a) && networkAddress.test(b)) {
         // m3-1.grenoble.iot-lab.info
