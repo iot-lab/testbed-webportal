@@ -20,13 +20,13 @@ const mockTerminal = {
 }
 
 // constructors: regular functions, an arrow function can't be called with new
-vi.mock('xterm', () => ({
+vi.mock('@xterm/xterm', () => ({
   Terminal: vi.fn().mockImplementation(function (options) {
     mockTerminal.options = options
     return mockTerminal
   }),
 }))
-vi.mock('xterm-addon-fit', () => ({
+vi.mock('@xterm/addon-fit', () => ({
   FitAddon: vi.fn().mockImplementation(function () {
     return {fit: vi.fn()}
   }),

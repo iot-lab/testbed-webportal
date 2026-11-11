@@ -51,3 +51,20 @@ test('cancels the experiment after a confirmation', async ({ page }) => {
   await expect.poll(() => stopped).toBe(true)
   await expect(page.getByText('Experiment 123 stopping')).toBeVisible()
 })
+
+test('opens the serial port of a node in a terminal', async ({ page }) => {
+  const received = []
+  await page.routeWebSocket('**/ws/saclay/123/m3-1/serial', ws => {
+    ws.onMessage(message => received.push(message))
+    ws.send('main(): This is RIOT!\r\n> ')
+  })
+  await openDetails(page)
+  await page.getByRole('row', {name: /^m3-1\.saclay/}).locator('button:has(i.fa-terminal)').click()
+  const terminal = page.locator('.xterm-rows')
+  await expect(terminal).toContainText('main(): This is RIOT!')
+  await page.locator('.xterm').first().click()
+  await page.keyboard.type('help')
+  await page.keyboard.press('Enter')
+  await expect.poll(() => received).toEqual(['help\n'])
+  await expect(terminal).toContainText('> help')
+})
