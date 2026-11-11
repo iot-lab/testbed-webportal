@@ -34,8 +34,12 @@
         <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showRadio">
         <span class="custom-control-label">Radio <i class="fa fa-wifi text-muted"></i></span>
       </label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showEvents">
+        <span class="custom-control-label">Events <i class="fa fa-exchange text-muted"></i></span>
+      </label>
     </div>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="showConso">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showConso">
       <div class="form-group">
         <label class="mr-3 my-label"><i class="fa fa-bolt"></i></label>
         <label class="custom-control custom-checkbox custom-control-inline">
@@ -82,7 +86,7 @@
         </label>
       </div>
     </fieldset>
-    <fieldset class="card bg-light pt-2 mb-3" v-if="showRadio">
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showRadio">
       <div class="form-group">
         <label class="mr-3 my-label"><i class="fa fa-wifi"></i></label>
         <label class="custom-control custom-radio custom-control-inline">
@@ -128,6 +132,72 @@
         </div>
       </div>
     </fieldset>
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showEvents">
+      <div class="form-group">
+        <label class="mr-3 my-label">GPIO lines</label>
+        <input v-model="gpios" type="text" class="form-control" placeholder="gpio1 gpio2"
+          style="max-width: 300px; display: inline-block"
+          :class="{'is-invalid': !gpiosValidation}">
+        <div class="invalid-feedback">
+          Names of the GPIO lines of the nodes, separated by spaces [0-9A-Za-z_]
+        </div>
+        <small class="form-text text-muted form-help">
+          Edges of these GPIO lines of the nodes, timestamped by the control node
+        </small>
+      </div>
+    </fieldset>
+    <div class="form-group">
+      <label class="mr-3 my-label">Outputs</label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="oml">
+        <span class="custom-control-label">OML <small class="text-muted">(deprecated)</small></span>
+      </label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="jsonl">
+        <span class="custom-control-label">JSON lines</span>
+      </label>
+      <label class="custom-control custom-checkbox custom-control-inline">
+        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="streaming">
+        <span class="custom-control-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
+      </label>
+    </div>
+    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="outputs.includes('streaming')">
+      <div class="form-group">
+        <label class="mr-3 my-label">Destinations</label>
+        <multiselect v-model="streaming.destinations"
+          placeholder="select destinations"
+          :options="destinationOptions"
+          :custom-label="destinationLabel"
+          :allow-empty="true"
+          :searchable="false"
+          :show-labels="false"
+          :close-on-select="false"
+          :multiple="true"
+          :max="3"
+          :class="{'mymultiselect': true, 'invalid': streaming.destinations.length === 0}"
+          style="max-width: 400px; display: inline-block; z-index: 2">
+        </multiselect>
+        <small class="form-text text-muted form-help">
+          The monitored measures selected above are streamed.
+          iotlab: the testbed database. Your own destinations (at most 2) are set in
+          <router-link :to="{name: 'account', hash: '#destinations'}">My Account</router-link>.
+        </small>
+      </div>
+      <div class="form-group">
+        <label class="mr-3 my-label">Period</label>
+        <div class="input-group" style="display: inline-flex; max-width: 300px;">
+          <input v-model.number="streaming.period" type="number" class="form-control"
+            :min="minStreamPeriod" max="3600000" step="1"
+            :class="{'is-invalid': !periodValidation}">
+          <div class="input-group-append">
+            <span class="input-group-text">ms</span>
+          </div>
+          <div class="invalid-feedback">
+            From {{minStreamPeriod}} to 3600000 ms{{ minStreamPeriod > 0 ? ' with iotlab' : ', 0: no downsampling' }}
+          </div>
+        </div>
+      </div>
+    </fieldset>
     <div class="form-group">
       <!-- <button class="btn" type="submit">Back</button> -->
       <button class="btn btn-success" type="submit">Save profile</button>
@@ -166,6 +236,17 @@ export default {
     return {
       showConso: false,
       showRadio: false,
+      showEvents: false,
+      // names of the GPIO lines of the events, separated by spaces
+      gpios: '',
+      // measures outputs: OML files by default (the gateways' default)
+      outputs: ['oml'],
+      streaming: {
+        destinations: ['iotlab'],
+        period: 100,
+      },
+      // destinations of the user (names), besides iotlab
+      userDestinations: [],
       profile: {
         profilename: '',
         power: 'dc',
@@ -186,9 +267,16 @@ export default {
     }
   },
 
-  mounted () {
+  async mounted () {
     if (!this.monitoringProfile.profilename) {
       this.$refs.name.focus()
+    }
+    try {
+      const destinations = await iotlab.getStreamingDestinations()
+      this.userDestinations = destinations.map(d => d.name)
+    } catch (err) {
+      // testbed manager without destinations: iotlab only
+      this.userDestinations = []
     }
   },
 
@@ -197,6 +285,14 @@ export default {
       this.profile = Object.assign({}, this.profile, profile)
       this.showConso = this.profileHasConsumption(profile)
       this.showRadio = profile.radio !== undefined
+      this.showEvents = profile.events !== undefined && profile.events !== null
+      this.gpios = this.showEvents ? profile.events.gpios.join(' ') : ''
+      this.outputs = profile.outputs ? [...profile.outputs] : ['oml']
+      const streaming = profile.streaming || {}
+      this.streaming = {
+        destinations: streaming.destinations ? [...streaming.destinations] : ['iotlab'],
+        period: streaming.period !== undefined ? streaming.period : 100,
+      }
       this.$refs.name.blur()
     },
   },
@@ -204,6 +300,24 @@ export default {
   computed: {
     nameValidation () {
       return this.profile.profilename.match(/^[0-9A-Za-z_]*$/)
+    },
+    gpioNames () {
+      return this.gpios.split(/[\s,]+/).filter(name => name)
+    },
+    gpiosValidation () {
+      return this.gpioNames.every(name => /^[0-9A-Za-z_]+$/.test(name))
+    },
+    destinationOptions () {
+      // a destination of a profile deleted since stays shown
+      return [...new Set(['iotlab', ...this.userDestinations, ...this.streaming.destinations])]
+    },
+    minStreamPeriod () {
+      // the testbed database keeps millisecond timestamps
+      return this.streaming.destinations.includes('iotlab') ? 1 : 0
+    },
+    periodValidation () {
+      const period = this.streaming.period
+      return Number.isInteger(period) && period >= this.minStreamPeriod && period <= 3600000
     },
   },
 
@@ -219,6 +333,9 @@ export default {
       // })
     },
 
+    destinationLabel (name) {
+      return name === 'iotlab' ? 'iotlab (testbed database)' : name
+    },
     profileHasConsumption (profile) {
       if (!profile.consumption) return false
       return profile.consumption.current || profile.consumption.voltage || profile.consumption.power
@@ -235,6 +352,16 @@ export default {
       }
       if (!this.showConso) delete profile.consumption
       if (!this.showRadio) delete profile.radio
+      delete profile.events
+      if (this.showEvents) profile.events = {gpios: [...new Set(this.gpioNames)]}
+      profile.outputs = [...this.outputs]
+      delete profile.streaming
+      if (profile.outputs.includes('streaming')) {
+        profile.streaming = {
+          destinations: [...this.streaming.destinations],
+          period: this.streaming.period,
+        }
+      }
 
       if (!profile.profilename) {
         this.$notify({text: 'Name is empty', type: 'warning'})
@@ -245,7 +372,25 @@ export default {
         this.$notify({text: 'Select Architecture first', type: 'warning'})
         return
       }
-      if (!this.profileHasConsumption(profile) && !this.showRadio) {
+      if (profile.outputs.length === 0) {
+        this.$notify({text: 'Select an output of the measures', type: 'warning'})
+        return
+      }
+      if (profile.streaming) {
+        if (profile.streaming.destinations.length === 0) {
+          this.$notify({text: 'Select a streaming destination', type: 'warning'})
+          return
+        }
+        if (!this.periodValidation) {
+          this.$notify({text: 'Invalid streaming period', type: 'warning'})
+          return
+        }
+      }
+      if (profile.events && (profile.events.gpios.length === 0 || !this.gpiosValidation)) {
+        this.$notify({text: 'Set the names of the GPIO lines of the events', type: 'warning'})
+        return
+      }
+      if (!this.profileHasConsumption(profile) && !this.showRadio && !this.showEvents) {
         // this.$notify({text: `${JSON.stringify(profile)}`, type: 'info', duration: 10000})
         this.$notify({text: 'Select something to monitor', type: 'warning'})
         console.log(profile)
@@ -273,5 +418,14 @@ export default {
 </script>
 
 <style scoped>
-
+/* labels of this form are longer than the 80px of the experiment form */
+@media screen and (min-width: 576px) {
+  .my-label {
+    width: 100px;
+  }
+  /* help text under the input: label, its mr-3 margin and the space */
+  .form-help {
+    margin-left: calc(100px + 1rem + 4px);
+  }
+}
 </style>

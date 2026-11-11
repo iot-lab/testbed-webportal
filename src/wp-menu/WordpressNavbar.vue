@@ -6,7 +6,7 @@
       </button>
 
       <a href="/">
-        <img src="../assets/fit-iotlab3.png">
+        <img src="../assets/logo-iotlab.png">
       </a>
 
       <nav class="navbar-collapse collapse navbar-ex1-collapse" role="navigation">

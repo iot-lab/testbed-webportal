@@ -177,9 +177,9 @@ export const iotlab = {
     return iotlab.api.delete(`/experiments/${id}`)
   },
 
-  async submitExperiment ({type, name, duration, reservation, nodes, firmwareassociations, firmwares, profileassociations, profiles} = {}) {
+  async submitExperiment ({type, name, duration, reservation, nodes, firmwareassociations, firmwares, profileassociations, profiles, imageassociations} = {}) {
     const formData = new FormData()
-    formData.append('experiment.json', JSON.stringify({
+    const experiment = {
       type: type,
       duration: duration,
       reservation: reservation,
@@ -187,7 +187,12 @@ export const iotlab = {
       nodes: nodes,
       firmwareassociations: firmwareassociations,
       profileassociations: profileassociations,
-    }))
+    }
+    // open Linux images of the user, as the CLI sends them (-l ...,image=)
+    if (imageassociations && imageassociations.length > 0) {
+      experiment.associations = {image: imageassociations}
+    }
+    formData.append('experiment.json', JSON.stringify(experiment))
     // attached firmware names should be unique
     let attachedFirmwares = []
     for (let asso of firmwareassociations || []) {
@@ -276,12 +281,6 @@ export const iotlab = {
     return iotlab.api.put('/nodes')
   },
 
-  async updateNodesPropertiesOldApi () {
-    const OLD_API = `https://${process.env.VUE_APP_IOTLAB_HOST}/rest/`
-    const oldApi = axios.create({baseURL: OLD_API, auth: JSON.parse(localStorage.getItem('apiAuth') || '{}')})
-    return oldApi.post('/admin/nodes')
-  },
-
   async getNodesIds () {
     return iotlab.api.get('/nodes/ids').then(resp => resp.data.items)
   },
@@ -319,6 +318,31 @@ export const iotlab = {
 
   async deleteMonitoringProfile (name) {
     return iotlab.api.delete(`/monitoring/${name}`)
+  },
+
+  async getStreamingDestinations () {
+    // destinations of the streamed measures of the user (no secrets)
+    return iotlab.api.get('/user/streaming/destinations').then(resp => resp.data)
+  },
+
+  async createStreamingDestination (destination) {
+    return iotlab.api.post('/user/streaming/destinations', destination)
+  },
+
+  async updateStreamingDestination (name, destination) {
+    // without secret, the stored one is kept (same authentication)
+    return iotlab.api.put(`/user/streaming/destinations/${name}`, destination)
+  },
+
+  async deleteStreamingDestination (name) {
+    return iotlab.api.delete(`/user/streaming/destinations/${name}`)
+  },
+
+  async testStreamingDestination (name) {
+    // one test point sent by the ingest proxy: {ok, error}
+    const STREAMING_URL = `https://${process.env.VUE_APP_IOTLAB_HOST}/streaming/`
+    const streaming = axios.create({baseURL: STREAMING_URL, auth: iotlab.api.defaults.auth})
+    return streaming.post(`/destinations/${name}/test`).then(resp => resp.data)
   },
 
   async getFirmwares () {

@@ -67,6 +67,7 @@
         <th class="cursor text-center" title="sort by power control" @click="sortBy(node => node.power_control, reverse = true)">Power control</th>
         <th class="cursor text-center" title="sort by power consumption" @click="sortBy(node => node.power_consumption, reverse = true)">Power consumption</th>
         <th class="cursor text-center" title="sort by radio sniffing" @click="sortBy(node => node.radio_sniffing, reverse = true)">Radio sniffing</th>
+        <th class="cursor text-center" title="sort by GPIO events" @click="sortBy(node => node.gpio || 0, reverse = true)">GPIO events</th>
         <th class="cursor" title="sort by uid" @click="sortBy(node => node.uid)">UID</th>
         <th class="cursor" title="sort by X" @click="sortBy(node => node.x, reverse = true)">X</th>
         <th class="cursor" title="sort by Y" @click="sortBy(node => node.y, reverse = true)">Y</th>
@@ -90,6 +91,8 @@
         <td class="text-center" v-if="node.power_consumption"><i class="fa fa-battery-three-quarters"></i></td>
         <td v-else></td>
         <td class="text-center" v-if="node.radio_sniffing"><i class="fa fa-wifi"></i></td>
+        <td v-else></td>
+        <td class="text-center" v-if="node.gpio" :title="`${node.gpio} GPIO lines`"><i class="fa fa-bell-o"></i></td>
         <td v-else></td>
         <td>{{node.uid}}</td>
         <td>{{node.x}}</td>
@@ -257,7 +260,6 @@ export default {
       if (!confirm('Update all nodes properties. Are you sure?')) return
       try {
         await iotlab.updateNodesProperties()
-        await iotlab.updateNodesPropertiesOldApi()
         this.$notify({text: 'Nodes properties updated', type: 'success'})
       } catch (err) {
         this.$notify({text: 'An error occured', type: 'error'})

@@ -165,6 +165,12 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
              
             <!---->
           </div>
+           
+          <div
+            class="bg-secondary"
+          >
+            <!---->
+          </div>
         </td>
       </tr>
       <tr
@@ -215,6 +221,12 @@ exports[`ExperimentDetails.vue should match snapshot 1`] = `
               user=""
             />
              
+            <!---->
+          </div>
+           
+          <div
+            class="bg-secondary"
+          >
             <!---->
           </div>
         </td>

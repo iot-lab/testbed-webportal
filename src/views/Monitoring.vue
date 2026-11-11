@@ -1,7 +1,7 @@
 <template>
 <div class="container">
   <div class="row">
-    <div class="col-md-7">
+    <div class="col-md-10 col-lg-8">
       <button v-if="name" class="btn btn-sm btn-outline-danger float-right" type="button" @click="deleteProfile">Delete</button>
       <h5 v-if="name"><i class="fa fa-pencil"></i> Edit monitoring profile</h5>
       <h5 v-else><i class="fa fa-pencil"></i> New monitoring profile</h5>

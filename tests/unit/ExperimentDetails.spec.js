@@ -31,4 +31,18 @@ describe('ExperimentDetails.vue', () => {
     expect(wrapper.element).toMatchSnapshot()
   })
 
+  it('closes the terminals at the end of the experiment', () => {
+    const wrapper = shallowMount(ExperimentDetails, {localVue, router, propsData: {
+      id: 58099,
+    }})
+    const opened = {attached: true, disconnect: jest.fn(), detach: jest.fn()}
+    const closed = {attached: false, disconnect: jest.fn(), detach: jest.fn()}
+    wrapper.vm.$refs.term_a = [opened]
+    wrapper.vm.$refs.term_b = [closed]
+    wrapper.vm.$options.watch.showNodesCommands.call(wrapper.vm, false)
+    expect(opened.disconnect).toHaveBeenCalled()
+    expect(opened.detach).toHaveBeenCalled()
+    expect(closed.detach).not.toHaveBeenCalled()
+  })
+
 })

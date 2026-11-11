@@ -136,9 +136,101 @@ exports[`MonitoringForm.vue should match snapshot 1`] = `
         />
       </span>
     </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-monitor"
+        type="checkbox"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Events 
+        <i
+          class="fa fa-exchange text-muted"
+        />
+      </span>
+    </label>
   </div>
    
   <!---->
+   
+  <!---->
+   
+  <!---->
+   
+  <div
+    class="form-group"
+  >
+    <label
+      class="mr-3 my-label"
+    >
+      Outputs
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="oml"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        OML 
+        <small
+          class="text-muted"
+        >
+          (deprecated)
+        </small>
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="jsonl"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        JSON lines
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="streaming"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Streaming 
+        <i
+          class="fa fa-line-chart text-muted"
+        />
+      </span>
+    </label>
+  </div>
    
   <!---->
    
@@ -291,9 +383,101 @@ exports[`MonitoringForm.vue should match snapshot 2 1`] = `
         />
       </span>
     </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-monitor"
+        type="checkbox"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Events 
+        <i
+          class="fa fa-exchange text-muted"
+        />
+      </span>
+    </label>
   </div>
    
   <!---->
+   
+  <!---->
+   
+  <!---->
+   
+  <div
+    class="form-group"
+  >
+    <label
+      class="mr-3 my-label"
+    >
+      Outputs
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="oml"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        OML 
+        <small
+          class="text-muted"
+        >
+          (deprecated)
+        </small>
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="jsonl"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        JSON lines
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="streaming"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Streaming 
+        <i
+          class="fa fa-line-chart text-muted"
+        />
+      </span>
+    </label>
+  </div>
    
   <!---->
    
@@ -446,9 +630,101 @@ exports[`MonitoringForm.vue should match snapshot 3 1`] = `
         />
       </span>
     </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-monitor"
+        type="checkbox"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Events 
+        <i
+          class="fa fa-exchange text-muted"
+        />
+      </span>
+    </label>
   </div>
    
   <!---->
+   
+  <!---->
+   
+  <!---->
+   
+  <div
+    class="form-group"
+  >
+    <label
+      class="mr-3 my-label"
+    >
+      Outputs
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="oml"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        OML 
+        <small
+          class="text-muted"
+        >
+          (deprecated)
+        </small>
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="jsonl"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        JSON lines
+      </span>
+    </label>
+     
+    <label
+      class="custom-control custom-checkbox custom-control-inline"
+    >
+      <input
+        class="custom-control-input"
+        name="checkbox-outputs"
+        type="checkbox"
+        value="streaming"
+      />
+       
+      <span
+        class="custom-control-label"
+      >
+        Streaming 
+        <i
+          class="fa fa-line-chart text-muted"
+        />
+      </span>
+    </label>
+  </div>
    
   <!---->
    

@@ -60,7 +60,7 @@
             <a class="dropdown-item" href="#" @click.prevent="sendCmd('reset')"><i class="fa fa-fw fa-refresh"></i> Reset</a>
             <li class="dropdown-divider"></li>
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('flash-idle')"><i class="fa fa-fw fa-eraser"></i> Flash idle firmware</a> -->
-            <a class="dropdown-item" href="#" data-toggle="modal" data-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
+            <a v-if="hasFlashableNodes" class="dropdown-item" href="#" data-toggle="modal" data-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
             <!-- <li class="dropdown-divider"></li> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-start')"><i class="fa fa-fw fa-step-forward"></i> Start debug</a> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-stop')"><i class="fa fa-fw fa-stop"></i> Stop debug</a> -->
@@ -76,7 +76,7 @@
         <tr>
           <th>Nodes</th>
           <th>UID</th>
-          <th>Firmware</th>
+          <th>{{firmwareColumnTitle}}</th>
           <th>Monitoring</th>
           <th class="text-center">Deployment</th>
           <th width="50px" v-if="showNodesCommands" class="text-center">Actions</th>
@@ -90,7 +90,11 @@
           <tr :class="{'text-danger': getDeploymentStatus(node) === 'Error'}">
             <td v-html="nodeOrAlias(node)" @click="toggleNodeSelected(node)" :class="{'cursor': showNodesCommands}"></td>
             <td>{{getUid(node)}}</td>
-            <td v-html="$options.filters.md5Tag(getFirmware(node))"></td>
+            <td v-if="isLinuxNode(node)">
+              <span v-if="getImage(node)">{{getImage(node)}}</span>
+              <span v-else class="text-muted">default image</span>
+            </td>
+            <td v-else v-html="$options.filters.md5Tag(getFirmware(node))"></td>
             <td>{{getMonitoring(node)}}</td>
             <td class="text-center">{{getDeploymentStatus(node)}}</td>
             <td v-if="showNodesCommands">
@@ -114,6 +118,12 @@
                 <button v-if="hasSerial(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Terminal'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node)">
                   <i class="fa fa-fw fa-terminal"></i>
                 </button>
+                <button v-if="hasShell(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Shell'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node, 'shell')">
+                  <i class="fa fa-fw fa-code"></i>
+                </button>
+                <button v-if="hasSniffer(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Radio sniffer'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleSniffer(node)">
+                  <i class="fa fa-fw fa-rss"></i>
+                </button>
                 <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-toggle="button" aria-pressed="false" v-tooltip:top="'Video'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
                   <i class="fa fa-fw fa-video-camera"></i>
                 </button>
@@ -128,6 +138,9 @@
               <div class="d-flex align-items-center justify-content-between bg-secondary">
                 <terminal :ref="`term_${node}`" :cols="80" :rows="20" :node="node" :expId="id" :user="currentUser" :token="token" style="flex-grow: 1"></terminal>
                 <img class="camera" v-if="hasCamera(node)" v-show="(token !== undefined) && cameraVisible(node)" :src="cameraUrl(node)" align="right">
+              </div>
+              <div class="bg-secondary">
+                <sniffer-panel v-if="showNodesCommands && hasSniffer(node)" :ref="`sniffer_${node}`" :node="node" :expId="id" :user="currentUser" :token="token"></sniffer-panel>
               </div>
             </td>
           </tr>
@@ -184,11 +197,12 @@
 
 <script>
 import Terminal from '@/components/Terminal'
+import SnifferPanel from '@/components/SnifferPanel'
 import MonitoringList from '@/components/MonitoringList'
 import FirmwareList from '@/components/FirmwareList'
 import { iotlab } from '@/rest'
 import { auth } from '@/auth'
-import { experimentStates, extractArchiFromAddress } from '@/assets/js/iotlab-utils'
+import { canBootUserImage, experimentStates, extractArchiFromAddress } from '@/assets/js/iotlab-utils'
 import { capitalize, pluralize, downloadAsFile } from '@/utils'
 import $ from 'jquery'
 
@@ -199,6 +213,7 @@ export default {
 
   components: {
     Terminal,
+    SnifferPanel,
     MonitoringList,
     FirmwareList,
   },
@@ -225,10 +240,29 @@ export default {
       firmware: undefined,
       currentUser: auth.username,
       currentNode: undefined,
+      // monitoring profiles of the user, to find the nodes in sniffer mode
+      profiles: [],
     }
   },
 
   computed: {
+    // open Linux images of the user (associations.image of the experiment);
+    // why a node booted its default image: .senslab/<id>/log/user-image.log
+    hasImages () {
+      return Boolean(this.experiment.associations && this.experiment.associations.image &&
+        this.experiment.associations.image.length)
+    },
+    // Linux nodes boot an image (the user one or their default one), the
+    // others are flashed with a firmware
+    hasFlashableNodes () {
+      return (this.experiment.nodes || []).some(node => typeof node === 'string' && this.canFlash(node))
+    },
+    firmwareColumnTitle () {
+      const linux = (this.experiment.nodes || []).map(node => this.isLinuxNode(node))
+      if (linux.length && linux.every(Boolean)) return 'Image'
+      if (linux.some(Boolean)) return 'Firmware / Image'
+      return 'Firmware'
+    },
     deployedNodes () {
       return this.experiment.nodes.filter(node => this.getDeploymentStatus(node) === 'Success')
     },
@@ -254,8 +288,23 @@ export default {
     },
   },
 
+  watch: {
+    showNodesCommands (running) {
+      if (running) return
+      // the sniffer panels leave the page with the commands
+      Object.keys(this.$refs).filter(ref => ref.startsWith('term_')).forEach(ref => {
+        let term = this.$refs[ref][0]
+        if (term && term.attached) {
+          term.disconnect()
+          term.detach()
+        }
+      })
+    },
+  },
+
   async created () {
     await this.getExperiment(this.id)
+    this.profiles = (await iotlab.getMonitoringProfiles().catch(() => [])) || []
     this.$nextTick(function () {
       $('[data-toggle="popover"]').popover({
         trigger: 'focus',
@@ -316,9 +365,10 @@ export default {
       }
     },
     canFlash (node) {
+      // the Linux nodes boot an image, no firmware to flash
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
                node.startsWith('pycom-') || node.startsWith('lora-gw-') ||
-               node.startsWith('rpi3-'))
+               node.startsWith('rpi3-') || this.isLinuxNode(node))
     },
     canReset (node) {
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
@@ -326,6 +376,15 @@ export default {
     },
     hasProfile (node) {
       return !(node.startsWith('rtl-sdr-') || node.startsWith('lora-gw-'))
+    },
+    hasSniffer (node) {
+      let name = this.getMonitoring(node)
+      let profile = (this.experiment.profiles || {})[name] || this.profiles.find(p => p.profilename === name)
+      return !!profile && !!profile.radio && profile.radio.mode === 'sniffer'
+    },
+    hasShell (node) {
+      // nodes with an open Linux, see iot-lab-websocket
+      return ['a8-', 'rpi3-', 'rpi4-', 'rpi5-', 'jetson-', 'node-'].some(prefix => node.startsWith(prefix))
     },
     hasSerial (node) {
       return !(node.startsWith('a8-') || node.startsWith('rtl-sdr-') ||
@@ -339,6 +398,18 @@ export default {
     getUid (node) {
       let n = this.nodes.find((n) => n.network_address === node)
       return n ? n.uid : ''
+    },
+    nodeArchi (node) {
+      if (typeof node !== 'string') return (node.properties && node.properties.archi) || ''
+      let n = this.nodes.find(n => n.network_address === node)
+      return n ? n.archi : ''
+    },
+    isLinuxNode (node) {
+      return canBootUserImage(this.nodeArchi(node))
+    },
+    getImage (node) {
+      if (!this.hasImages) return
+      return this.experiment.associations.image.reduce((acc, asso) => (asso.nodes.some(n => n === (node.alias || node)) ? asso.imagename : acc), '')
     },
     getFirmware (node) {
       if (!this.experiment.firmwareassociations) return
@@ -359,6 +430,9 @@ export default {
       try {
         await iotlab.stopExperiment(id)
         this.$notify({ text: `Experiment ${id} stopping`, type: 'success' })
+        // the terminals and sniffer panels close with the new state
+        clearTimeout(polling)
+        this.getExperiment()
       } catch (err) {
         this.$notify({ text: err.message, type: 'error' })
       }
@@ -618,18 +692,23 @@ export default {
       }
     },
 
-    toggleTerminal (node) {
+    toggleSniffer (node) {
+      this.$refs[`sniffer_${node}`][0].toggle()
+    },
+
+    toggleTerminal (node, mode = 'serial') {
       let term = this.$refs[`term_${node}`][0]
       if (term.attached) {
         // hide terminal
         term.disconnect()
         term.detach()
-      } else {
-        // show terminal
-        term.attach()
-        term.focus()
-        term.connect()
+        if (term.mode === mode) return
       }
+      // show terminal
+      term.mode = mode
+      term.attach()
+      term.focus()
+      term.connect()
     },
   },
 }

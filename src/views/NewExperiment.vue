@@ -170,6 +170,23 @@
               <firmware-list :archi="[group.archi, undefined]" :select="true" @select="fw => { avoidCollision(fw); group.firmware = {name: fw} }"></firmware-list>
             </div>
           </div>
+          <span v-if="group.hasImage">
+            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
+              <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
+            </span>
+            <div class="dropdown-menu dropdown-menu-right">
+              <div class="card-body" style="width: 20rem">
+                <p class="lead">Boot an open Linux image</p>
+                <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="group.imageInput" @keyup.enter="setImage(group)">
+                  <div class="input-group-append">
+                    <button class="btn btn-primary" @click="setImage(group)">Set</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
           <span>
             <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
               <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
@@ -206,6 +223,23 @@
               <firmware-list :archi="[p.archi, undefined]" :select="true" @select="fw => { avoidCollision(fw); p.firmware = {name: fw} }"></firmware-list>
             </div>
           </div>
+          <span v-if="p.hasImage">
+            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
+              <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
+            </span>
+            <div class="dropdown-menu dropdown-menu-right">
+              <div class="card-body" style="width: 20rem">
+                <p class="lead">Boot an open Linux image</p>
+                <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="p.imageInput" @keyup.enter="setImage(p)">
+                  <div class="input-group-append">
+                    <button class="btn btn-primary" @click="setImage(p)">Set</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
           <span>
             <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
               <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
@@ -263,7 +297,7 @@ import 'tempusdominus-bootstrap-4'
 import 'tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css'
 import { iotlab } from '@/rest'
 import { expandIds, groupBy, sleep, md5Hash } from '@/utils'
-import { allowedFirmwares4Archi, extractArchi } from '@/assets/js/iotlab-utils'
+import { allowedFirmwares4Archi, canBootUserImage, checkImageName, extractArchi } from '@/assets/js/iotlab-utils'
 
 function Exception (message) {
   this.message = message
@@ -285,7 +319,11 @@ function newNodeGroup (nodes) {
     monitoring: undefined,
     archi: nodes[0].shortArchi,
     allowedFirmwareTypes: allowedFirmwares4Archi(nodes[0].shortArchi),
-    hasFirmware: allowedFirmwares4Archi(nodes[0].shortArchi).length > 0,
+    // the Linux nodes boot an image, no firmware to flash
+    hasFirmware: allowedFirmwares4Archi(nodes[0].shortArchi).length > 0 && !canBootUserImage(nodes[0].archi),
+    image: undefined,
+    imageInput: '',
+    hasImage: canBootUserImage(nodes[0].archi),
   })
 }
 
@@ -296,7 +334,11 @@ function newPropGroup (prop) {
     monitoring: undefined,
     archi: extractArchi(prop.properties.archi),
     allowedFirmwareTypes: allowedFirmwares4Archi(extractArchi(prop.properties.archi)),
-    hasFirmware: allowedFirmwares4Archi(extractArchi(prop.properties.archi)).length > 0,
+    hasFirmware: allowedFirmwares4Archi(extractArchi(prop.properties.archi)).length > 0 &&
+      !canBootUserImage(prop.properties.archi),
+    image: undefined,
+    imageInput: '',
+    hasImage: canBootUserImage(prop.properties.archi),
   })
 }
 
@@ -514,6 +556,24 @@ export default {
       if (fwasso.length === 0) return null
       return fwasso
     },
+    imageAssociations () {
+      let imgasso
+      if (this.mode === 'byprop') {
+        imgasso = this.selectedProps.filter(prop => prop.image !== undefined)
+          .map(prop => ({
+            nodes: [prop.prop.alias],
+            imagename: prop.image,
+          }))
+      } else {
+        imgasso = this.selectedNodeGroups.filter(group => group.image !== undefined)
+          .map(group => ({
+            nodes: group.nodes.map(node => node.network_address),
+            imagename: group.image,
+          }))
+      }
+      if (imgasso.length === 0) return null
+      return imgasso
+    },
     monitoringAssociations () {
       let monasso
       if (this.mode === 'byprop') {
@@ -535,6 +595,13 @@ export default {
   },
 
   methods: {
+    setImage (group) {
+      if (!checkImageName(group.imageInput)) {
+        this.$notify({text: 'Invalid image, expected [registry/]namespace/image[:tag]', type: 'warning'})
+        return
+      }
+      group.image = group.imageInput
+    },
     hideTooltip () {
       $('.tooltip[role=tooltip]').remove()
     },
@@ -731,6 +798,7 @@ export default {
           nodes: (this.mode === 'byprop') ? this.selectedProps.map(p => p.prop) : this.selectedNodes.map(node => node.network_address),
           profileassociations: this.monitoringAssociations,
           firmwareassociations: this.firmwareAssociations,
+          imageassociations: this.imageAssociations,
           firmwares: this.firmwares,
         })
         await sleep(200)
