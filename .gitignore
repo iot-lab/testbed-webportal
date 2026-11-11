@@ -4,8 +4,9 @@ node_modules
 /__pycache__
 
 /coverage
-/tests/e2e/videos/
-/tests/e2e/screenshots/
+/dist-e2e
+/test-results/
+/playwright-report/
 
 # local env files
 .env.local

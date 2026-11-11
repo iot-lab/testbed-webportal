@@ -6,7 +6,7 @@ import globals from 'globals'
 // are run by `npm run lint:vue3`, the list of the changes of phase 3
 export default [
   {
-    ignores: ['dist/**', 'coverage/**', 'tests/e2e/**', 'playwright-report/**', 'test-results/**'],
+    ignores: ['dist/**', 'dist-e2e/**', 'coverage/**', 'playwright-report/**', 'test-results/**'],
   },
   js.configs.recommended,
   ...pluginVue.configs['flat/vue2-essential'],
@@ -33,6 +33,13 @@ export default [
     files: ['tests/unit/**'],
     languageOptions: {
       globals: {...globals.vitest, ...globals.node},
+    },
+  },
+  {
+    // the callbacks given to page.evaluate() run in the browser
+    files: ['tests/e2e/**'],
+    languageOptions: {
+      globals: {...globals.node, ...globals.browser},
     },
   },
   {

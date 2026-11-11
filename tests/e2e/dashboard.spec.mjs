@@ -1,0 +1,19 @@
+import { test, expect } from '@playwright/test'
+import { openPortal } from './api.mjs'
+import { NOW, userRoutes } from './fixtures.mjs'
+
+test('shows the experiments of the user', async ({ page }) => {
+  const api = await openPortal(page, 'dashboard', {clock: NOW, user: {}, routes: userRoutes()})
+  await expect(page.getByText('riot-lora')).toBeVisible()
+  await expect(page.getByText('night-measures')).toBeVisible()
+  await expect(page.locator('.badge-success').first()).toHaveText('1')
+  await expect(page).toHaveScreenshot('dashboard.png', {fullPage: true})
+  expect(api.unmocked).toEqual([])
+})
+
+test('logs out', async ({ page }) => {
+  await openPortal(page, 'dashboard', {clock: NOW, user: {}, routes: userRoutes()})
+  await page.getByRole('button', {name: 'Logout'}).click()
+  await expect(page).toHaveURL(/\/testbed\/login/)
+  expect(await page.evaluate(() => localStorage.getItem('apiAuth'))).toBe(null)
+})

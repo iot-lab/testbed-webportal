@@ -10,7 +10,7 @@
 | Test Frameworks         |                  2018                   |                   now                   |
 |-------------------------|:---------------------------------------:|:---------------------------------------:|
 | Unit tests              | Vue-test-utils + Jest (on top of JSDOM) | Vue-test-utils + Vitest (on top of JSDOM) |
-| Integration tests (e2e) |          Cypress (runs Chrome)          |  Cypress specs, not run since the move to Vite |
+| Integration tests (e2e) |          Cypress (runs Chrome)          |  Playwright (Chromium), mocked API |
 
 ## Fewer dependencies
 
@@ -46,43 +46,28 @@ Vitest runs the unit tests with the configuration of Vite (vite.config.mjs)
 
 `npm run coverage` -> run unit tests with coverage (report in coverage/)
 
-## Cypress (integration testing)
+## Playwright (end to end testing)
 
-The Cypress specs of tests/e2e ran through the Vue CLI plugin, removed with the
-move to Vite: to be run again with Cypress itself, against a mocked API. The
-commands below are the ones of the Vue CLI plugin.
+The specs of tests/e2e run the main paths of the users in Chromium, on the
+build of the portal served by `vite preview`: login, dashboard, new experiment
+(alias and physical nodes), experiment details (nodes, commands, stop),
+resources, account, admin users and groups, status and drawgantt. The REST API
+is mocked: the portal is built with the API host `iotlab.test`, the requests
+to it are answered with the fixtures of tests/e2e/fixtures.mjs, the requests
+to other hosts are aborted. The browser clock is fixed.
 
-Free open source test runner with an optional dashboard service (free for public projects)
+The pages are compared with screenshots (tests/e2e/*-snapshots), the visual
+reference of the migration: they depend on the fonts and the browser, so they
+are recorded and compared in the Playwright image, as in CI. Its version is the
+one of `@playwright/test` in package.json.
 
-* Fast (runs inside the browser as a node process)
-* Easy to write, run and debug tests
-* Time travel test execution
-* Record screenshots or videos
+`npm run test:e2e:docker` -> run the end to end tests in the Playwright image
 
-`npm run test:e2e` -> launch dev server and run cypress GUI
+`npm run test:e2e:docker -- --update-snapshots` -> record the screenshots again
+after a change of the pages
 
-`npm run test:e2e -- --headless` -> launch dev server and run tests without GUI (for CI)
+`npm run test:e2e` -> run them with the local browsers (`npx playwright
+install chromium`), the screenshots may differ
 
-`npm run test:e2e -- --url` -> run tests against given url instead of starting dev server
-
-`npm run test:e2e -- --mode` -> specify the mode the dev server should run in (default: production)
-
-### Test runner / dashboard
-
-https://docs.cypress.io/guides/core-concepts/test-runner.html#Overview
-https://docs.cypress.io/guides/core-concepts/dashboard-service.html
-
-### Screenshots / videos
-
-https://docs.cypress.io/guides/guides/screenshots-and-videos.html
-
-Cypress will automatically capture screenshots when a failure happens but only during a headless run.
-Cypress also records videos when running headlessly from the CLI.
-
-### Ajax testing strategies
-
-https://docs.cypress.io/guides/guides/network-requests.html
-
-It's possible to issue real ajax API requests to the backend server for real end to end testing, hence you test exactly what the end user gets.
-
-Or it's possible to stub API requests or responses with fixtures. So that it runs faster and it's easier to test edge cases.
+`npx playwright show-report` -> the report of the last run, with the traces of
+the failed tests

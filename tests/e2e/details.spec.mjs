@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+import { openPortal } from './api.mjs'
+import { NOW, EXPERIMENT, userRoutes } from './fixtures.mjs'
+
+async function openDetails (page, extra = {}) {
+  return openPortal(page, 'experiments/123', {clock: NOW, user: {}, routes: {...userRoutes(), ...extra}})
+}
+
+test('shows a running experiment and its nodes', async ({ page }) => {
+  const api = await openDetails(page)
+  for (const node of EXPERIMENT.nodes) {
+    await expect(page.getByRole('cell', {name: node, exact: true})).toBeVisible()
+  }
+  // the firmware, profile and deployment of the first node
+  const first = page.getByRole('row', {name: /^m3-1\.saclay/})
+  await expect(first.getByRole('cell', {name: 'tutorial_m3.elf'})).toBeVisible()
+  await expect(first.getByRole('cell', {name: 'consumption'})).toBeVisible()
+  await expect(first.getByRole('cell', {name: 'Success'})).toBeVisible()
+  await expect(page.getByText('Running').first()).toBeVisible()
+  await expect(page).toHaveScreenshot('experiment-details.png', {fullPage: true})
+  expect(api.unmocked).toEqual([])
+})
+
+test('resets the nodes of the experiment', async ({ page }) => {
+  let command
+  await openDetails(page, {
+    'POST /experiments/123/nodes/:cmd': ({request}, {cmd}) => {
+      command = {cmd, nodes: request.postDataJSON()}
+      return {0: request.postDataJSON()}
+    },
+  })
+  await page.getByRole('checkbox').first().check()
+  await page.getByRole('button', {name: /Actions on/}).click()
+  await page.getByRole('link', {name: 'Reset'}).click()
+  await expect.poll(() => command).toEqual({cmd: 'reset', nodes: EXPERIMENT.nodes})
+})
+
+test('cancels the experiment after a confirmation', async ({ page }) => {
+  let stopped = false
+  await openDetails(page, {
+    'DELETE /experiments/123': () => {
+      stopped = true
+      return {id: 123, status: 'Delete request registered'}
+    },
+  })
+  page.once('dialog', dialog => {
+    expect(dialog.message()).toEqual('Cancel this experiment?')
+    dialog.accept()
+  })
+  await page.locator('a.btn-outline-danger').first().click()
+  await expect.poll(() => stopped).toBe(true)
+  await expect(page.getByText('Experiment 123 stopping')).toBeVisible()
+})

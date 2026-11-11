@@ -36,6 +36,10 @@ npx vitest                   # run tests in interactive mode
 npm run test:unit -- -u      # update all snapshots
 npm run coverage             # with coverage, fails below the thresholds of vite.config.mjs
 
+# run end to end tests (mocked API, screenshots) in the Playwright image
+npm run test:e2e:docker
+npm run test:e2e:docker -- --update-snapshots   # record the screenshots again
+
 # check the code
 npm run lint                 # ESLint, as in CI
 npm run lint:vue3            # the changes needed by Vue 3, fails until the migration
