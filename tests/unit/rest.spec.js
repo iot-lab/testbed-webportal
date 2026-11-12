@@ -355,3 +355,36 @@ describe('rest.js disposable emails', () => {
     expect(get).toHaveBeenCalledWith('https://disposable.debounce.io/?email=alice@example.org')
   })
 })
+
+describe('rest.js radio links', () => {
+  const SUMMARY = {
+    site: 'saclay',
+    radio: 'ieee802154',
+    measure: '20261106T220012Z',
+    date: '2026-11-06T22:00:12Z',
+    oldest: '2026-11-06T22:00:12Z',
+    channels: [11, 26],
+    powers: [-17, 3],
+    default: {channel: 26, power: 3},
+    candidates: 4,
+    measured: 4,
+    links: 24,
+  }
+
+  it('reads the radios measured on a site', async () => {
+    api = useApi({items: [SUMMARY]})
+    expect(await iotlab.getRadio('saclay')).toEqual([SUMMARY])
+    expect(api.get.mock.calls).toEqual([['/sites/saclay/radio']])
+  })
+
+  it('reads the links of a configuration and the neighbors of its nodes', async () => {
+    const links = {site: 'saclay', radio: 'ieee802154', configuration: {channel: 26, power: 3}, nodes: [], items: [], truncated: false}
+    api = useApi(links)
+    expect(await iotlab.getRadioLinks('saclay', 'ieee802154', {channel: 26, power: 3, node: 'm3-1'})).toEqual(links)
+    await iotlab.getRadioNeighbors('saclay', 'ieee802154', {channel: 26, power: 3, min_prr: 0.5})
+    expect(api.get.mock.calls).toEqual([
+      ['/sites/saclay/radio/ieee802154/links', {params: {channel: 26, power: 3, node: 'm3-1'}}],
+      ['/sites/saclay/radio/ieee802154/neighbors', {params: {channel: 26, power: 3, min_prr: 0.5}}],
+    ])
+  })
+})

@@ -263,6 +263,20 @@ export const iotlab = {
     return iotlab.api.get(`/drawgantt/experiments?start=${start.toISOString()}&stop=${stop.toISOString()}`).then(resp => resp.data.items)
   },
 
+  // RADIO API: links between the nodes, measured by the radio campaigns
+
+  async getRadio (site) {
+    return iotlab.api.get(`/sites/${site}/radio`).then(resp => resp.data.items)
+  },
+
+  async getRadioLinks (site, radio, params) {
+    return iotlab.api.get(`/sites/${site}/radio/${radio}/links`, {params: params}).then(resp => resp.data)
+  },
+
+  async getRadioNeighbors (site, radio, params) {
+    return iotlab.api.get(`/sites/${site}/radio/${radio}/neighbors`, {params: params}).then(resp => resp.data)
+  },
+
   // OTHER API
 
   async getSites () {

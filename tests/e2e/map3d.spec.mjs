@@ -1,53 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { openPortal } from './api.mjs'
 import { NOW, userRoutes } from './fixtures.mjs'
-
-// The Busy nodes (orange) of a screenshot of the map, decoded in the page:
-// their pixels, the center and the size of their bounding box
-async function busyNodes (page, canvas) {
-  const png = await canvas.screenshot()
-  return page.evaluate(async url => {
-    const image = new Image()
-    image.src = url
-    await image.decode()
-    const context = Object.assign(document.createElement('canvas'), {width: image.width, height: image.height}).getContext('2d')
-    context.drawImage(image, 0, 0)
-    const {data, width, height} = context.getImageData(0, 0, image.width, image.height)
-    const points = []
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        const i = 4 * (y * width + x)
-        if (data[i] > 180 && data[i + 1] > 70 && data[i + 1] < 170 && data[i + 2] < 90) points.push([x, y])
-      }
-    }
-    if (points.length === 0) return null
-    const xs = points.map(point => point[0])
-    const ys = points.map(point => point[1])
-    const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-    return {points, x: (left + right) / 2, y: (top + bottom) / 2, width: right - left}
-  }, 'data:image/png;base64,' + png.toString('base64'))
-}
-
-// puts the mouse over the node of a pixel: the nodes are about 2 pixels wide,
-// a few positions around it are tried. Returns the position over the node
-async function hoverNode (page, box, [x, y]) {
-  for (const dy of [0.5, 0, 1, -0.5]) {
-    for (const dx of [0.5, 0, 1, -0.5]) {
-      await page.mouse.move(box.x + x + dx, box.y + y + dy)
-      if (await page.locator('#nodeInfo').innerText()) {
-        return [x + dx, y + dy]
-      }
-    }
-  }
-  return null
-}
-
-async function drag (page, box, from, to, button) {
-  await page.mouse.move(box.x + from[0], box.y + from[1])
-  await page.mouse.down({button})
-  await page.mouse.move(box.x + to[0], box.y + to[1], {steps: 5})
-  await page.mouse.up({button})
-}
+import { busyNodes, drag, hoverNode } from './map.mjs'
 
 async function openStatusMap (page) {
   await openPortal(page, 'status', {clock: NOW, user: {}, routes: userRoutes()})

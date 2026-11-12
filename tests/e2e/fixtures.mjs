@@ -148,6 +148,8 @@ export function userRoutes (user = USER) {
     'GET /sites/details': {items: SITES_DETAILS},
     'GET /nodes': {items: NODES},
     'GET /nodes/ids': {items: NODES_IDS},
+    // no site measured by the radio campaigns
+    'GET /sites/:site/radio': {items: []},
     'GET /monitoring': PROFILES,
     'GET /firmwares': FIRMWARES,
     'GET /user/keys': {sshkeys: SSH_KEYS},

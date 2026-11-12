@@ -25,7 +25,25 @@ var nodeInfo, container
 
 var selectedCallback
 
+// called with the node under the mouse when it changes, null when the mouse
+// leaves the nodes
+var hoverCallback
+
+// node under the mouse, null when none
+var hoveredNode = null
+
 var objects
+
+// the nodes of the map by network address
+var objectsByName = new Map()
+
+// the lines of the links drawn, and the nodes kept bright while the others are
+// dimmed: null when none is dimmed
+var linesObject
+var brightNodes = null
+
+const NODE_OPACITY = 0.9
+const DIMMED_OPACITY = 0.25
 
 var window3DWidth, window3DHeight
 
@@ -56,6 +74,10 @@ function init () {
   nodeInfo.innerHTML = ''
 
   objects = []
+  objectsByName = new Map()
+  linesObject = undefined
+  brightNodes = null
+  hoveredNode = null
 
   // the map of another site replaces this one: free its WebGL context, the
   // browser keeps a few of them only
@@ -95,6 +117,7 @@ function init () {
   renderer.domElement.addEventListener('pointerdown', onPointerDown)
   renderer.domElement.addEventListener('pointerup', onPointerUp)
   renderer.domElement.addEventListener('pointermove', onPointerMove)
+  renderer.domElement.addEventListener('pointerleave', onPointerLeave)
 
   set3dsize()
   controls.update()
@@ -143,7 +166,7 @@ function createParticles (nodes) {
       map: nodeTexture,
       color: 0xffffff,
       transparent: true,
-      opacity: 0.9,
+      opacity: NODE_OPACITY,
     }))
     particle.node = nodes[i]
     particle.name = nodes[i].network_address
@@ -156,6 +179,7 @@ function createParticles (nodes) {
     // particle.mobile = nodes[i].mobile
     particle.scale.set(NODE_SIZE, NODE_SIZE, 1)
     objects.push(particle)
+    objectsByName.set(particle.name, particle)
     scene.add(particle)
   }
   nodesCenter.set(0, 0, 0)
@@ -196,6 +220,7 @@ function initColors () {
       // rouge
       objects[i].material.color.setHex(0xFF3030)
     }
+    objects[i].material.opacity = brightNodes && !brightNodes.has(objects[i].name) ? DIMMED_OPACITY : NODE_OPACITY
   }
 }
 
@@ -304,7 +329,23 @@ function onPointerUp (event) {
 
 // the details of the node under the mouse, not while the view moves
 function onPointerMove (event) {
-  if (event.buttons === 0) displayNodeInfo(event)
+  if (event.buttons === 0) {
+    var obj = findNodeUnderMouse(event)
+    displayNodeInfo(obj)
+    setHoveredNode(obj ? obj.object.node : null)
+  }
+}
+
+function onPointerLeave () {
+  displayNodeInfo(null)
+  setHoveredNode(null)
+}
+
+function setHoveredNode (node) {
+  if (node !== hoveredNode) {
+    hoveredNode = node
+    if (hoverCallback) hoverCallback(node)
+  }
 }
 
 function badgeClass (value) {
@@ -342,9 +383,8 @@ function badgeClass (value) {
  * Display some info of the node under the mouse
  *
  */
-function displayNodeInfo (e) {
+function displayNodeInfo (obj) {
   // display some info of the node under the mouse
-  var obj = findNodeUnderMouse(e)
   if (obj) {
     var node = obj.object.node
     nodeInfo.innerHTML = `
@@ -367,6 +407,49 @@ function displayNodeInfo (e) {
  */
 function setSelectedCallback (func) {
   selectedCallback = func
+}
+
+function setHoverCallback (func) {
+  hoverCallback = func
+}
+
+/*
+ * Lines between the nodes of the map, [{from, to, color}] with the network
+ * addresses of their ends and a CSS color, in place of the lines drawn before.
+ * With the network address of the node under the mouse, the nodes that are
+ * neither this one nor an end of a line are dimmed
+ */
+function setLines (lines, hovered = null) {
+  // no scene before the first init(): the page draws its lines after it
+  if (!scene) return
+  if (linesObject) {
+    scene.remove(linesObject)
+    linesObject.geometry.dispose()
+    linesObject.material.dispose()
+    linesObject = undefined
+  }
+  var positions = []
+  var colors = []
+  var color = new THREE.Color()
+  for (var line of lines) {
+    var from = objectsByName.get(line.from)
+    var to = objectsByName.get(line.to)
+    // a node of the measure that the map doesn't show (filters of the page)
+    if (!from || !to) continue
+    positions.push(from.position.x, from.position.y, from.position.z, to.position.x, to.position.y, to.position.z)
+    color.set(line.color)
+    colors.push(color.r, color.g, color.b, color.r, color.g, color.b)
+  }
+  if (positions.length) {
+    // all the lines in one object: one draw call
+    var geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+    linesObject = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({vertexColors: true}))
+    scene.add(linesObject)
+  }
+  brightNodes = hovered ? new Set([hovered, ...lines.map(line => line.from), ...lines.map(line => line.to)]) : null
+  render()
 }
 
 /*
@@ -413,6 +496,8 @@ export const map3d = {
   loadNodes,
   init,
   setSelectedCallback,
+  setHoverCallback,
+  setLines,
   setSelectedNodes,
   setCameraRect,
   setScenePosition,

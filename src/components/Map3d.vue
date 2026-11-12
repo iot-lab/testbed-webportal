@@ -13,6 +13,7 @@
     </div>
     <div id="map3d" oncontextmenu="return false"></div>
     <div id="nodeInfo" class="p-2 text-white"></div>
+    <div id="linksInfo" class="px-2 small text-white" v-if="nbSites === 1 && linksInfo">{{linksInfo}}</div>
     <form id="cameraInfo" class="m-2 d-flex align-items-center">
       <div class="input-group input-group-sm w-auto" v-if="nbSites === 1 && siteCameras.length > 1">
         <span class="input-group-text">View</span>
@@ -21,16 +22,44 @@
         </select>
       </div>
     </form>
+    <radio-links-bar class="mt-2" v-if="nbSites === 1 && config" :summaries="summaries" v-model="config"></radio-links-bar>
   </div>
 </template>
 
 <script>
 import { map3d } from '@/assets/map3d/map3d'
 import SiteCameras from '@/assets/map3d/SiteCameras.config'
+import { METRICS, defaultConfig, fewLinks, linkColor, linkParams, measured, neighborParams, nodeLines, pairLines } from '@/assets/map3d/links'
+import RadioLinksBar from '@/components/RadioLinksBar'
+import { iotlab } from '@/rest'
 import $ from 'jquery'
+
+// the links of the node under the mouse are read once the mouse rests on it,
+// not for each node it crosses: after this many milliseconds
+const HOVER_DELAY = 150
+
+// nodes of a request of the links inside a set, at most (the API refuses more)
+const SELECTION_MAX = 300
+
+const HINT = 'Links of the node under the mouse, or between the selected nodes'
+
+function nodeName (address) {
+  return address.split('.')[0]
+}
+
+function countLinks (lines) {
+  if (lines.length === 0) {
+    return 'No link'
+  }
+  return lines.length === 1 ? '1 link' : `${lines.length} links`
+}
 
 export default {
   name: 'Map3d',
+
+  components: {
+    RadioLinksBar,
+  },
 
   props: {
     nodes: {
@@ -59,14 +88,32 @@ export default {
     return {
       cameras: SiteCameras,
       camera: undefined,
+      // radios measured on the site of the map, the site they were read for,
+      // and the configuration of the links shown: null without measures
+      summaries: [],
+      radioSite: null,
+      config: null,
+      // network address of the node under the mouse
+      hovered: null,
+      linksInfo: '',
     }
   },
 
   created () {
     map3d.setSelectedCallback(this.selectionChanged)
+    map3d.setHoverCallback(this.hoverChanged)
     // the map is shared by the pages: it starts from the selection of this
     // one, not from what was selected on the page before
     map3d.setSelectedNodes(this.value)
+    // the answers of the API, by request; the number of the last drawing of
+    // the lines, an answer that arrives after another drawing is not drawn
+    this.answers = new Map()
+    this.drawings = 0
+    this.hoverTimer = undefined
+  },
+
+  beforeDestroy () {
+    clearTimeout(this.hoverTimer)
   },
 
   computed: {
@@ -81,6 +128,18 @@ export default {
     },
     siteCameras () {
       return SiteCameras[this.site] || []
+    },
+    // the site whose map is shown, null when several sites are listed
+    mapSite () {
+      return this.nbSites === 1 ? this.site : null
+    },
+    // the selected nodes of the site of the map
+    siteSelection () {
+      return this.value.filter(node => node.network_address.split('.')[1] === this.site)
+    },
+    thresholdText () {
+      const {metric, threshold} = this.config
+      return threshold === null ? '' : `, ${METRICS[metric].label} at least ${METRICS[metric].format(threshold)}`
     },
   },
 
@@ -102,14 +161,24 @@ export default {
             this.camera = this.siteCameras[0]
             this.setCamera()
           }
+          this.drawLines()
         }
       }
+    },
+    mapSite: function (site) {
+      if (site) {
+        this.loadRadio(site)
+      }
+    },
+    config: function () {
+      this.drawLines()
     },
     selectedNodes: function (nodes) {
       // map3d.setSelectedNodes(value)
     },
     value: function (value) {
       map3d.setSelectedNodes(value)
+      this.drawLines()
     },
     shows: function (shows) {
       console.debug('shows', shows)
@@ -120,6 +189,7 @@ export default {
           this.camera = this.siteCameras[0]
           this.setCamera()
         }
+        this.drawLines()
       }
     },
   },
@@ -138,6 +208,103 @@ export default {
       map3d.setScenePosition(origin.x, origin.y, origin.z)
       map3d.setCameraRect(camera.x, camera.y, camera.z)
     },
+    // the radios measured on a site: none for a site never measured, or with
+    // an API without the radio routes
+    async loadRadio (site) {
+      this.summaries = []
+      this.radioSite = null
+      this.config = null
+      this.answers = new Map()
+      this.linksInfo = ''
+      let summaries
+      try {
+        summaries = await iotlab.getRadio(site)
+      } catch (error) {
+        summaries = []
+      }
+      if (site !== this.mapSite || !summaries || summaries.length === 0) {
+        return
+      }
+      this.summaries = summaries
+      this.radioSite = site
+      this.config = defaultConfig(summaries)
+    },
+    hoverChanged (node) {
+      clearTimeout(this.hoverTimer)
+      this.hovered = node ? node.network_address : null
+      if (node) {
+        this.hoverTimer = setTimeout(this.drawLines, HOVER_DELAY)
+      } else {
+        this.drawLines()
+      }
+    },
+    // the lines of the node under the mouse, else the ones between the
+    // selected nodes, else all of them when they are few
+    async drawLines () {
+      if (!this.config || this.radioSite !== this.mapSite) {
+        return
+      }
+      const drawing = ++this.drawings
+      const config = this.config
+      let shown
+      try {
+        shown = await this.linesToDraw(config)
+      } catch (error) {
+        shown = {lines: [], hovered: null, info: 'The links could not be read'}
+      }
+      if (drawing !== this.drawings) {
+        return
+      }
+      map3d.setLines(shown.lines.map(line => ({from: line.from, to: line.to, color: linkColor(config.metric, line.value)})), shown.hovered)
+      this.linksInfo = shown.info
+    },
+    async linesToDraw (config) {
+      if (this.hovered) {
+        const hovered = this.hovered
+        const answer = await this.read('links', {channel: config.channel, power: config.power, node: nodeName(hovered)})
+        if (!measured(answer, hovered)) {
+          return {lines: [], hovered, info: `Not measured on channel ${config.channel} at ${config.power} dBm: its links are unknown`}
+        }
+        const lines = nodeLines(answer, hovered, config)
+        return {lines, hovered, info: countLinks(lines) + this.thresholdText}
+      }
+      const selection = this.siteSelection
+      if (selection.length >= 2) {
+        if (selection.length > SELECTION_MAX) {
+          return {lines: [], hovered: null, info: `Links between ${SELECTION_MAX} selected nodes at most`}
+        }
+        const names = selection.map(node => nodeName(node.network_address)).sort().join(',')
+        const answer = await this.read('links', {...linkParams(config), nodes: names})
+        if (answer.truncated) {
+          return {lines: [], hovered: null, info: 'Too many links between the selected nodes: choose a threshold'}
+        }
+        const lines = pairLines(answer, config)
+        return {lines, hovered: null, info: `${countLinks(lines)} between the ${selection.length} selected nodes${this.thresholdText}`}
+      }
+      if (!fewLinks(await this.read('neighbors', neighborParams(config)))) {
+        return {lines: [], hovered: null, info: HINT}
+      }
+      const answer = await this.read('links', linkParams(config))
+      if (answer.truncated) {
+        return {lines: [], hovered: null, info: HINT}
+      }
+      const lines = pairLines(answer, config)
+      return {lines, hovered: null, info: `${countLinks(lines)} of the site${this.thresholdText}`}
+    },
+    // an answer of the radio routes of the API, asked once; asked again after
+    // a failure
+    read (route, params) {
+      const answers = this.answers
+      const key = JSON.stringify([route, this.radioSite, this.config.radio, params])
+      if (!answers.has(key)) {
+        const request = route === 'links'
+          ? iotlab.getRadioLinks(this.radioSite, this.config.radio, params)
+          : iotlab.getRadioNeighbors(this.radioSite, this.config.radio, params)
+        answers.set(key, request)
+        request.catch(() => answers.delete(key))
+      }
+      return answers.get(key)
+    },
   },
 }
 </script>
@@ -153,6 +320,12 @@ export default {
 #nodeInfo {
   position: absolute;
   top: 0;
+  left: 0;
+  user-select: none;
+}
+#linksInfo {
+  position: absolute;
+  top: 2.25rem;
   left: 0;
   user-select: none;
 }
