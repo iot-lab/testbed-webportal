@@ -1,3 +1,58 @@
+## 1.5.0 (unreleased)
+
+The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
+3D map with WebGL, and moves to Bootstrap 5 and Font Awesome 7.
+
+### New features
+
+* Status view: new experiment with the nodes selected on the 3D map; the
+  form opens with the nodes in its address, in the list syntax of the CLI
+  (`?nodes=grenoble,m3,1-3+7`), a link that can be kept or sent
+* Login: back to the page asked, with its query
+
+### Enhancements
+
+* 3D map: three.js 0.187 (WebGL), the usual mouse controls: the left button
+  rotates, the wheel zooms, the middle and right buttons move the view, a
+  click selects a node
+* Pages loaded when they are visited: a smaller first load, three.js comes
+  with the 3D map and xterm with the experiment details
+* Bootstrap 5.3 and Font Awesome 7: the look of Bootstrap 5, as on the web
+  site (links underlined, icons redrawn); the icons of the toolbar of the
+  header 15% smaller than its text
+
+### Internal
+
+* Vue 2.7, Vite 7 and Vitest instead of Vue CLI 3, webpack 4 and Jest: the
+  build needs Node.js 22.13 or 24 and later (`.nvmrc`: 22), it targets
+  Chrome and Edge 107, Firefox 104 and Safari 16 and later
+* axios 1 (known vulnerabilities of 0.18), `@json2csv/plainjs`,
+  `@xterm/xterm` 5.5 and `@xterm/addon-fit`, dayjs instead of
+  moment-timezone (moment remains for the date picker)
+* ESLint 10, run in CI with the unit tests, their coverage and the build
+* End to end tests with Playwright on a mocked API, with screenshots of the
+  pages, run in CI
+* Unit tests of the REST client, authentication, utilities and forms
+* Bootstrap 5 through its jQuery interface: jQuery stays for its plugins
+  until Vue 3; `@popperjs/core` instead of popper.js 1; the unused
+  `wp-menu` component removed
+
+### Bug fixes
+
+* Admin: the email form no longer loses the recipients typed when the page
+  renders again
+* Admin: after Clear, the account created no longer takes the fields typed
+  before it
+* Dashboard: after a refresh error, the experiment lists of the pages left
+  no longer pause and resume the refresh of the next ones
+* New experiment: no render error when a site is chosen while the map is
+  hidden
+* New experiment: the date picker of a scheduled start opens under its
+  field and closes when the field loses the focus, instead of covering the
+  form until a date is chosen
+* Add user and 3D map camera: their input groups are styled again (their
+  Bootstrap 3 classes had no style)
+
 ## 1.4.0 (2026-11-11)
 
 First release since 1.3.0: it also contains the changes listed for 2.0.0
