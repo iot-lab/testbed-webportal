@@ -64,6 +64,9 @@ export default {
 
   created () {
     map3d.setSelectedCallback(this.selectionChanged)
+    // the map is shared by the pages: it starts from the selection of this
+    // one, not from what was selected on the page before
+    map3d.setSelectedNodes(this.value)
   },
 
   computed: {

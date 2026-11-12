@@ -35,6 +35,58 @@ export const expandIds = function (factExp) {
   return exp
 }
 
+// Compress a list of ids into dash intervals, the opposite of expandIds
+// [1, 2, 3, 5, 9] -> "1-3+5+9"
+export const compressIds = function (ids) {
+  const sorted = [...new Set(ids)].sort((a, b) => a - b)
+  const intervals = []
+  let first = sorted[0]
+  for (let i = 0; i < sorted.length; i++) {
+    // an interval ends before a gap
+    if (sorted[i + 1] !== sorted[i] + 1) {
+      intervals.push(first === sorted[i] ? `${first}` : `${first}-${sorted[i]}`)
+      first = sorted[i + 1]
+    }
+  }
+  return intervals.join('+')
+}
+
+// Node addresses in the list syntax of the CLI, one entry per site and board
+// ["m3-1.grenoble.iot-lab.info", "m3-2.grenoble.iot-lab.info", "m3-7.grenoble.iot-lab.info"]
+// -> ["grenoble,m3,1-2+7"]
+export const nodesToList = function (addresses) {
+  const ids = {}
+  for (const address of addresses) {
+    const [name, site] = address.split('.')
+    const dash = name.lastIndexOf('-')
+    const key = `${site},${name.slice(0, dash)}`
+    ids[key] = (ids[key] || []).concat(parseInt(name.slice(dash + 1)))
+  }
+  return Object.keys(ids).sort().map(key => `${key},${compressIds(ids[key])}`)
+}
+
+// site, board and ids of 1 to 4 digits: an entry cannot expand to more than
+// 10000 nodes, whatever is written in it
+const NODE_LIST = /^([a-z0-9-]+),([a-z0-9_-]+),(\d{1,4}(?:-\d{1,4})?(?:\+\d{1,4}(?:-\d{1,4})?)*)$/
+
+// The node addresses of entries in the list syntax of the CLI, and the
+// entries that are not in this syntax. The "+" between the ids can be a
+// space: a "+" typed in a web address is read as one
+// ["grenoble,m3,1-2+7"] -> {addresses: ["m3-1.grenoble.iot-lab.info", ...], invalid: []}
+export const listToNodes = function (entries) {
+  const addresses = new Set()
+  const invalid = []
+  for (const entry of entries) {
+    const match = NODE_LIST.exec(String(entry).replace(/ /g, '+'))
+    const ids = match ? expandIds(match[3]) : []
+    if (ids.length === 0) invalid.push(entry)
+    for (const id of ids) {
+      addresses.add(`${match[2]}-${id}.${match[1]}.iot-lab.info`)
+    }
+  }
+  return {addresses: [...addresses], invalid}
+}
+
 // Group an array of items by item.key
 // groupBy(['one', 'two', 'three'], 'length')
 // => {3: ["one", "two"], 5: ["three"]}

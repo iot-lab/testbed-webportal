@@ -375,7 +375,8 @@ function setSelectedCallback (func) {
  */
 function setSelectedNodes (nodes) {
   selectedNodes = nodes
-  render()
+  // nothing to draw before the first init()
+  if (renderer) render()
 }
 
 /*

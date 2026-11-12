@@ -14,6 +14,16 @@ test('logs in and lands on the dashboard', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem('username'))).toEqual(USER.login)
 })
 
+test('comes back to the page asked after the login, with its query', async ({ page }) => {
+  await openPortal(page, 'experiment?nodes=grenoble,m3,1-2', {clock: NOW, routes: userRoutes()})
+  await expect(page).toHaveURL(/\/testbed\/login\?next=/)
+  await page.getByPlaceholder('Username').fill('alice')
+  await page.getByPlaceholder('Password').fill('secret')
+  await page.getByRole('button', {name: 'Log in'}).click()
+  await expect(page).toHaveURL(/\/testbed\/experiment\?nodes=grenoble,m3,1-2$/)
+  await expect(page.getByText('2 nodes selected')).toBeVisible()
+})
+
 test('refuses wrong credentials', async ({ page }) => {
   await openPortal(page, 'login', {routes: {'GET /user': {status: 401, body: {message: 'Unauthorized'}}}})
   await page.getByPlaceholder('Username').fill('alice')

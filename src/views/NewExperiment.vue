@@ -69,7 +69,7 @@
               <a class="nav-link active" id="list-byprop-list" data-toggle="list" href="#list-byprop" role="tab" aria-controls="byprop" @click="setMode('byprop')"> node properties </a>
             </li>
             <li class="nav-item" v-tooltip:top="'Select nodes from list or map'">
-              <a class="nav-link" id="list-byname-list" data-toggle="list" href="#list-byname" role="tab" aria-controls="byname" @click="setMode('byname'); refreshNodes()"> host name / map </a>
+              <a class="nav-link" id="list-byname-list" ref="byNameTab" data-toggle="list" href="#list-byname" role="tab" aria-controls="byname" @click="setMode('byname'); refreshNodes()"> host name / map </a>
             </li>
             <li class="nav-item" v-tooltip:top="'Select nodes with given ids'">
               <a class="nav-link" id="list-byid-list" data-toggle="list" href="#list-byid" role="tab" aria-controls="byid" @click="setMode('byid'); refreshNodes()"> node id </a>
@@ -295,7 +295,7 @@ import Map3d from '@/components/Map3d'
 import 'tempusdominus-bootstrap-4'
 import 'tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css'
 import { iotlab } from '@/rest'
-import { expandIds, groupBy, sleep, md5Hash } from '@/utils'
+import { expandIds, groupBy, listToNodes, nodesToList, sleep, md5Hash } from '@/utils'
 import { allowedFirmwares4Archi, canBootUserImage, checkImageName, extractArchi } from '@/assets/js/iotlab-utils'
 
 function Exception (message) {
@@ -383,7 +383,7 @@ export default {
 
   created () {
     iotlab.getSites().then(data => { this.sites = data })
-    this.refreshNodes()
+    this.refreshNodes().then(this.addAddressNodes)
   },
 
   mounted () {
@@ -604,8 +604,9 @@ export default {
     hideTooltip () {
       $('.tooltip[role=tooltip]').remove()
     },
+    // returns a promise resolved when the nodes are loaded
     refreshNodes () {
-      iotlab.getNodes().then(data => { this.nodes = data.map(node => newNode(node)) })
+      const loaded = iotlab.getNodes().then(data => { this.nodes = data.map(node => newNode(node)) })
         .catch(err => {
           this.$notify({text: 'An error occured while fetching data', type: 'error'})
           throw err
@@ -615,6 +616,38 @@ export default {
           this.$notify({text: 'An error occured while fetching data', type: 'error'})
           throw err
         })
+      return loaded
+    },
+    // Adds the nodes given in the address of the page, as the map of the
+    // status page does: /experiment?nodes=grenoble,m3,1-3+7&nodes=saclay,a8,1
+    // The texts of the notifications are HTML: only the nodes the syntax
+    // allows are written in them, never the address as it was typed
+    addAddressNodes () {
+      const entries = [].concat(this.$route.query.nodes || [])
+      if (entries.length === 0) return
+      const {addresses, invalid} = listToNodes(entries)
+      const known = new Map(this.nodes.map(node => [node.network_address, node]))
+      const nodes = addresses.filter(address => known.has(address)).map(address => known.get(address))
+      const unknown = addresses.filter(address => !known.has(address))
+      if (nodes.length > 0) {
+        this.setMode('byname')
+        $(this.$refs.byNameTab).tab('show')
+        this.currentNodes = nodes
+        this.addNodes()
+      }
+      if (invalid.length > 0) {
+        this.$notify({text: 'Nodes of the address ignored: expected site,board,ids (grenoble,m3,1-3+7)', type: 'warning', duration: 10000})
+      }
+      if (unknown.length > 0) {
+        this.$notify({text: `Unknown nodes left out:<br>${nodesToList(unknown).join('<br>')}`, type: 'warning', duration: 10000})
+      }
+      // a node that is not free can be reserved for later: it is added
+      const busy = groupBy(nodes.filter(node => node.state !== 'Alive'), 'state')
+      const states = Object.keys(busy).sort()
+        .map(state => `${state}: ${nodesToList(busy[state].map(node => node.network_address)).join(' ')}`)
+      if (states.length > 0) {
+        this.$notify({text: `Nodes added that are not available now:<br>${states.join('<br>')}`, type: 'warning', duration: 10000})
+      }
     },
     startScheduled () {
       this.$forceUpdate()

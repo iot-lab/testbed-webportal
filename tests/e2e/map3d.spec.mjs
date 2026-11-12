@@ -98,6 +98,49 @@ test('rotates with the left button, zooms with the wheel, moves with the other b
   expect(rotated.width).toBeLessThan(down.width)
 })
 
+test('opens a new experiment with the nodes selected on the map of the status page', async ({ page }) => {
+  const {canvas, box} = await openStatusMap(page)
+  await expect(page.getByText('New experiment with these nodes')).toHaveCount(0)
+  const node = await hoverNode(page, box, (await busyNodes(page, canvas)).points[0])
+  expect(node).not.toBe(null)
+  await page.mouse.click(box.x + node[0], box.y + node[1])
+  await expect(page.getByText('1 node selected')).toBeVisible()
+
+  await page.getByRole('link', {name: 'New experiment with these nodes'}).click()
+  await expect(page).toHaveURL(/\/testbed\/experiment\?nodes=saclay,(m3|st-lrwan1),[12]$/)
+  await expect(page.getByText('1 nodes selected')).toBeVisible()
+  await expect(page.locator('.badge-info.badge-tag')).toHaveText(/(m3|st-lrwan1)-[12]\.saclay/)
+  // the node is Busy: it is added, it can be reserved for later
+  await expect(page.getByText('Nodes added that are not available now')).toContainText(/Busy: saclay,(m3|st-lrwan1),[12]/)
+})
+
+test('starts the map of a page without the nodes selected on the page before', async ({ page }) => {
+  const {canvas, box} = await openStatusMap(page)
+  const node = await hoverNode(page, box, (await busyNodes(page, canvas)).points[0])
+  expect(node).not.toBe(null)
+  await page.mouse.click(box.x + node[0], box.y + node[1])
+  await expect(page.getByText('1 node selected')).toBeVisible()
+
+  // the form opened from the menu, without the nodes: the map of the form
+  await page.locator('nav a[href$="/experiment"]').click()
+  await page.getByRole('link', {name: /Nodes/}).click()
+  await page.getByRole('tab', {name: 'host name / map'}).click()
+  await page.locator('#list-byname select').first().selectOption('saclay')
+  await page.getByText('View/select nodes on map').click()
+  const formCanvas = page.locator('#map3d canvas')
+  await expect(formCanvas).toBeVisible()
+  await formCanvas.scrollIntoViewIfNeeded()
+  const formBox = await formCanvas.boundingBox()
+  // the same view around the middle of this map, which is not as wide: a
+  // click at the place of the node selects it, it was not selected already
+  const same = await hoverNode(page, formBox, [node[0] + (formBox.width - box.width) / 2, node[1]])
+  expect(same).not.toBe(null)
+  await page.mouse.click(formBox.x + same[0], formBox.y + same[1])
+  const tags = page.locator('#list-byname .multiselect__tags .badge-tag')
+  await expect(tags).toHaveCount(1)
+  await expect(tags).toHaveText(/(m3|st-lrwan1)-[12]\.saclay/)
+})
+
 test('selects a node on the map with a click, not with a drag', async ({ page }) => {
   await openPortal(page, 'experiment', {clock: NOW, user: {}, routes: userRoutes()})
   await page.getByRole('link', {name: /Nodes/}).click()

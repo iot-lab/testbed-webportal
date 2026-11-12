@@ -56,7 +56,17 @@
       </a>
     </div>
   </div>
-  <map-3d :nodes="filteredNodes" :shows="showMap" v-show="showMap" @selectSite="(site) => currentSite = sites.find(s => s.site === site)"></map-3d>
+  <map-3d :nodes="filteredNodes" v-model="mapNodes" :shows="showMap" v-show="showMap" @selectSite="(site) => currentSite = sites.find(s => s.site === site)"></map-3d>
+  <p class="my-2" v-if="mapNodes.length" v-show="showMap">
+    {{mapNodes.length | pluralize('node')}} selected:
+    <span class="badge badge-primary mr-1" v-for="node in mapNodes" :key="node.network_address">
+      {{node.network_address | stripDomain}} <span class="cursor" title="unselect" @click="unselectNode(node)">&times;</span>
+    </span>
+    <a href="" class="mr-2" @click.prevent="mapNodes = []">clear all</a>
+    <router-link class="btn btn-sm btn-success" :to="{name: 'experiment', query: {nodes: mapNodesList}}">
+      <i class="fa fa-plus" aria-hidden="true"></i> New experiment with these nodes
+    </router-link>
+  </p>
   <table class="table table-striped table-sm" v-if="nodes.length && showData === 'properties'">
     <thead>
       <tr>
@@ -123,7 +133,7 @@ import RunningExperiments from '@/components/RunningExperiments'
 import Drawgantt from '@/components/Drawgantt'
 import { iotlab } from '@/rest'
 import { auth } from '@/auth'
-import { downloadObjectAsJson, downloadObjectAsCsv } from '@/utils'
+import { downloadObjectAsJson, downloadObjectAsCsv, nodesToList } from '@/utils'
 
 export default {
   name: 'Status',
@@ -161,6 +171,9 @@ export default {
       },
       search: '',
       showMap: false,
+      // nodes selected on the map: they stay selected when the site or the
+      // filters change, an experiment can have nodes of several sites
+      mapNodes: [],
     }
   },
 
@@ -199,9 +212,18 @@ export default {
       if (this.currentArchi !== 'all') nodes = nodes.filter(node => node.archi === this.currentArchi)
       return nodes
     },
+    // the nodes selected on the map, as the new experiment form reads them
+    // in its address
+    mapNodesList () {
+      return nodesToList(this.mapNodes.map(node => node.network_address))
+    },
   },
 
   methods: {
+    unselectNode (node) {
+      this.mapNodes = this.mapNodes.filter(selected => selected.network_address !== node.network_address)
+    },
+
     async downloadJson () {
       let nodes = await iotlab.getNodes()
       downloadObjectAsJson(nodes, 'iotlab-nodes')

@@ -61,3 +61,40 @@ test('submits an experiment on nodes chosen by their ids', async ({ page }) => {
   })
   expect(api.unmocked).toEqual([])
 })
+
+test('opens with the nodes of its address, on the tab of the nodes chosen by name', async ({ page }) => {
+  let submitted
+  const routes = {
+    ...userRoutes(),
+    'POST /experiments': ({request}) => {
+      submitted = experimentJson(request)
+      return {id: 125}
+    },
+  }
+  // a "+" typed in an address is read as a space; m3-6 is Suspected, m3-40 does not exist
+  const address = 'experiment?nodes=grenoble,m3,1-2+6&nodes=saclay,st-lrwan1,2&nodes=grenoble,m3,40'
+  const api = await openPortal(page, address, {clock: NOW, user: {}, routes})
+  await expect(page.getByText('4 nodes selected')).toBeVisible()
+  await expect(page.getByText('Unknown nodes left out')).toContainText('grenoble,m3,40')
+  await expect(page.getByText('Nodes added that are not available now')).toContainText('Suspected: grenoble,m3,6')
+  await page.getByPlaceholder('New experiment').fill('from_the_map')
+
+  await page.getByRole('link', {name: /Nodes/}).click()
+  await expect(page.getByRole('tab', {name: 'host name / map'})).toHaveClass(/active/)
+  await expect(page.getByRole('tab', {name: 'node properties'})).not.toHaveClass(/active/)
+  await expect(page.getByText('Pick nodes from the list')).toBeVisible()
+
+  await page.getByRole('button', {name: 'Submit experiment'}).click()
+  await expect(page).toHaveURL(/\/testbed\/dashboard/)
+  expect(submitted).toMatchObject({
+    type: 'physical',
+    name: 'from_the_map',
+    nodes: [
+      'm3-1.grenoble.iot-lab.info',
+      'm3-2.grenoble.iot-lab.info',
+      'm3-6.grenoble.iot-lab.info',
+      'st-lrwan1-2.saclay.iot-lab.info',
+    ],
+  })
+  expect(api.unmocked).toEqual([])
+})

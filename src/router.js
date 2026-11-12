@@ -65,11 +65,12 @@ const router = new Router({
 })
 
 router.beforeEach((to, from, next) => {
-  // redirect to login page when appropriate
+  // redirect to login page when appropriate, then back to the page asked
+  // with its query (the nodes of a new experiment)
   if (to.meta.requiresAuth && !auth.loggedIn) {
-    next({name: 'login', query: { next: to.path }})
+    next({name: 'login', query: { next: to.fullPath }})
   } else if (to.meta.requiresAdmin && !(auth.isAdmin && auth.loggedIn)) {
-    next({name: 'login', query: { next: to.path }})
+    next({name: 'login', query: { next: to.fullPath }})
   } else {
     next()
   }

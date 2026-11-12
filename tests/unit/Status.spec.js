@@ -1,6 +1,7 @@
 import { shallowMount, createLocalVue } from '@vue/test-utils'
 import VueRouter from 'vue-router'
 import Status from '@/views/Status'
+import Map3d from '@/components/Map3d'
 import { iotlab } from '@/rest'
 import * as Filters from '@/filters'
 
@@ -2000,6 +2001,67 @@ describe('Status.vue', () => {
     const wrapper = shallowMount(Status, {localVue, router})
     expect(wrapper.element).toBeDefined()
     expect(wrapper.element).toMatchSnapshot()
+  })
+
+  describe('nodes selected on the map', () => {
+    const ADDRESSES = [
+      'a8-2.devgrenoble.iot-lab.info',
+      'nrf52840dk-1.devsaclay.iot-lab.info',
+      'a8-1.devgrenoble.iot-lab.info',
+    ]
+
+    // the page with its nodes loaded and these ones selected on the map
+    async function selectOnMap (addresses) {
+      const wrapper = shallowMount(Status, {localVue, router})
+      await vi.waitFor(() => expect(wrapper.vm.nodes.length).toBeGreaterThan(0))
+      const nodes = addresses.map(address => wrapper.vm.nodes.find(node => node.network_address === address))
+      wrapper.findComponent(Map3d).vm.$emit('input', nodes)
+      await wrapper.vm.$nextTick()
+      return wrapper
+    }
+
+    const experimentLink = wrapper => wrapper.findAllComponents({name: 'RouterLink'}).wrappers
+      .map(link => link.props('to'))
+      .find(to => to.name === 'experiment')
+
+    it('shows nothing without a selection', async () => {
+      const wrapper = await selectOnMap([])
+      expect(wrapper.text()).not.toContain('selected')
+      expect(experimentLink(wrapper)).toBeUndefined()
+    })
+
+    it('links to a new experiment with the selected nodes', async () => {
+      const wrapper = await selectOnMap(ADDRESSES)
+      expect(wrapper.text()).toContain('3 nodes selected')
+      expect(wrapper.findAll('.badge-primary').wrappers.map(badge => badge.text().split(' ')[0]))
+        .toEqual(expect.arrayContaining(['a8-2.devgrenoble', 'nrf52840dk-1.devsaclay', 'a8-1.devgrenoble']))
+      expect(experimentLink(wrapper)).toEqual({
+        name: 'experiment',
+        query: {nodes: ['devgrenoble,a8,1-2', 'devsaclay,nrf52840dk,1']},
+      })
+    })
+
+    it('gives the selection back to the map', async () => {
+      const wrapper = await selectOnMap(ADDRESSES)
+      expect(wrapper.findComponent(Map3d).props('value').map(node => node.network_address)).toEqual(ADDRESSES)
+    })
+
+    it('keeps the selection when the site shown changes', async () => {
+      const wrapper = await selectOnMap(ADDRESSES)
+      await wrapper.setData({currentSite: wrapper.vm.sites.find(site => site.site === 'devsaclay')})
+      expect(wrapper.text()).toContain('3 nodes selected')
+    })
+
+    it('unselects one node, then all of them', async () => {
+      const wrapper = await selectOnMap(ADDRESSES)
+      await wrapper.find('[title="unselect"]').trigger('click')
+      expect(wrapper.text()).toContain('2 nodes selected')
+      expect(experimentLink(wrapper).query.nodes).toEqual(['devgrenoble,a8,1', 'devsaclay,nrf52840dk,1'])
+
+      await wrapper.findAll('a').wrappers.find(link => link.text() === 'clear all').trigger('click')
+      expect(wrapper.vm.mapNodes).toEqual([])
+      expect(experimentLink(wrapper)).toBeUndefined()
+    })
   })
 
 })

@@ -39,6 +39,87 @@ describe('Utility "expandIds" with duplicates.', () => {
   })
 })
 
+describe('Utility "compressIds".', () => {
+  it('writes ids as dash intervals, the opposite of expandIds', () => {
+    expect(Utils.compressIds([])).toEqual('')
+    expect(Utils.compressIds([7])).toEqual('7')
+    expect(Utils.compressIds([1, 2, 3, 5, 9])).toEqual('1-3+5+9')
+    expect(Utils.compressIds([10, 2, 1, 2, 9])).toEqual('1-2+9-10')
+    expect(Utils.expandIds(Utils.compressIds([4, 5, 6, 12, 14, 15]))).toEqual([4, 5, 6, 12, 14, 15])
+  })
+})
+
+describe('Utility "nodesToList".', () => {
+  it('writes node addresses as lists of the CLI, one per site and board', () => {
+    expect(Utils.nodesToList([])).toEqual([])
+    expect(Utils.nodesToList([
+      'm3-3.grenoble.iot-lab.info',
+      'st-lrwan1-2.saclay.iot-lab.info',
+      'm3-1.grenoble.iot-lab.info',
+      'm3-2.grenoble.iot-lab.info',
+      'a8-10.grenoble.iot-lab.info',
+      'm3-7.grenoble.iot-lab.info',
+    ])).toEqual(['grenoble,a8,10', 'grenoble,m3,1-3+7', 'saclay,st-lrwan1,2'])
+  })
+})
+
+describe('Utility "listToNodes".', () => {
+  it('gives the node addresses of lists of the CLI', () => {
+    expect(Utils.listToNodes(['grenoble,m3,1-2+7', 'saclay,st-lrwan1,2'])).toEqual({
+      addresses: [
+        'm3-1.grenoble.iot-lab.info',
+        'm3-2.grenoble.iot-lab.info',
+        'm3-7.grenoble.iot-lab.info',
+        'st-lrwan1-2.saclay.iot-lab.info',
+      ],
+      invalid: [],
+    })
+  })
+
+  it('reads a space between the ids as a +', () => {
+    expect(Utils.listToNodes(['grenoble,m3,1 3-4']).addresses).toEqual([
+      'm3-1.grenoble.iot-lab.info',
+      'm3-3.grenoble.iot-lab.info',
+      'm3-4.grenoble.iot-lab.info',
+    ])
+  })
+
+  it('gives a node once', () => {
+    expect(Utils.listToNodes(['grenoble,m3,1-2', 'grenoble,m3,2-3']).addresses).toEqual([
+      'm3-1.grenoble.iot-lab.info',
+      'm3-2.grenoble.iot-lab.info',
+      'm3-3.grenoble.iot-lab.info',
+    ])
+  })
+
+  it('is the opposite of nodesToList', () => {
+    const addresses = ['a8-10.grenoble.iot-lab.info', 'm3-1.grenoble.iot-lab.info', 'm3-2.grenoble.iot-lab.info', 'nrf52840dk-5.saclay.iot-lab.info']
+    expect(Utils.listToNodes(Utils.nodesToList(addresses))).toEqual({addresses, invalid: []})
+  })
+
+  it('sets apart the entries that are not lists of nodes', () => {
+    const entries = [
+      'grenoble,m3',
+      'grenoble,m3,',
+      'grenoble,m3,a',
+      'grenoble,m3,5-3',
+      'grenoble,m3,1-99999',
+      'grenoble,m3,1;2',
+      'Grenoble,m3,1',
+      '<b>,m3,1',
+      '',
+      null,
+    ]
+    expect(Utils.listToNodes(entries)).toEqual({addresses: [], invalid: entries})
+    expect(Utils.listToNodes(['grenoble,m3,1', 'nodes']))
+      .toEqual({addresses: ['m3-1.grenoble.iot-lab.info'], invalid: ['nodes']})
+  })
+
+  it('never gives more than 10000 nodes for an entry', () => {
+    expect(Utils.listToNodes(['grenoble,m3,0-9999']).addresses).toHaveLength(10000)
+  })
+})
+
 describe('Utility "sleep".', () => {
   afterEach(() => {
     vi.useRealTimers()
