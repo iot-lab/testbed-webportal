@@ -25,6 +25,18 @@ test('lists the groups', async ({ page }) => {
   expect(api.unmocked).toEqual([])
 })
 
+test('shows the form of a new user with its comboboxes', async ({ page }) => {
+  const api = await openPortal(page, 'users/add', {clock: NOW, user: admin, routes: userRoutes(ADMIN)})
+  const category = page.getByRole('tabpanel', {name: 'Single account'}).locator('.multiselect').filter({hasText: 'Category'})
+  await expect(category).toBeVisible()
+  // the style sheet of vue-multiselect comes with every page that has a
+  // combobox, not only with the new experiment page: its box and its arrow
+  await expect(category.locator('.multiselect__tags')).toHaveCSS('padding-left', '8px')
+  await expect(category.locator('.multiselect__select')).toHaveCSS('position', 'absolute')
+  await expect(page).toHaveScreenshot('admin-add-user.png', {fullPage: true})
+  expect(api.unmocked).toEqual([])
+})
+
 test('refuses the admin pages to the users', async ({ page }) => {
   await openPortal(page, 'users', {clock: NOW, user: {}, routes: userRoutes()})
   await expect(page).toHaveURL(/\/testbed\/login\?next=(\/|%2F)users/)
