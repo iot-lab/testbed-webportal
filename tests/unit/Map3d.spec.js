@@ -15,4 +15,13 @@ describe('Map3d.vue', () => {
     expect(wrapper.element).toMatchSnapshot()
   })
 
+  it('lists the views of a site chosen while the map is hidden', async () => {
+    const wrapper = shallowMount(Map3d, {localVue, router, propsData: {shows: false}})
+
+    await wrapper.setProps({nodes: [{site: 'saclay', network_address: 'm3-1.saclay.iot-lab.info'}]})
+    const views = wrapper.findAll('option').wrappers
+    expect(views.map(view => view.text())).toEqual(['Default', 'Basement', 'Room 1', 'Room 2'])
+    expect(views.filter(view => view.element.selected)).toEqual([])
+  })
+
 })

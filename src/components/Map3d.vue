@@ -17,7 +17,7 @@
       <div class="input-group input-group-sm" v-if="nbSites === 1 && siteCameras.length > 1">
         <span class="input-group-addon">View</span>
         <select v-model="camera" class="bg-light form-control custom-select" @change="setCamera" style="padding-right: 1.65rem">
-          <option v-for="cam in cameras[site]" :value="cam" :selected="cam.name === camera.name">{{cam.name}}</option>
+          <option v-for="cam in cameras[site]" :value="cam" :selected="camera !== undefined && cam.name === camera.name">{{cam.name}}</option>
         </select>
       </div>
     </form>
