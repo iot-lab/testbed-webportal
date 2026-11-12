@@ -1,6 +1,8 @@
 import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'font-awesome/css/font-awesome.min.css'
+// the comboboxes of the forms of several pages, each loaded when visited
+import 'vue-multiselect/dist/vue-multiselect.min.css'
 
 import Vue from 'vue'
 import VeeValidate from 'vee-validate'
