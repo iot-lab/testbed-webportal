@@ -96,6 +96,24 @@ test('keeps the firmware menu open while its tabs change, closes it on a choice'
   await expect(badge).toContainText('iotlab-m3-default')
 })
 
+test('opens the date picker under its field when scheduled, closes it when the field loses the focus', async ({ page }) => {
+  await openPortal(page, 'experiment', {clock: NOW, user: {}, routes: userRoutes()})
+  await page.getByText('Scheduled', {exact: true}).click()
+  const field = page.locator('#datetimepicker1')
+  const picker = page.locator('.bootstrap-datetimepicker-widget')
+  await expect(picker).toBeVisible()
+  await expect(field).toBeFocused()
+  const fieldBox = await field.boundingBox()
+  const pickerBox = await picker.boundingBox()
+  expect(pickerBox.y).toBeGreaterThanOrEqual(fieldBox.y + fieldBox.height)
+  // a click in the picker keeps it open, the time of the clock kept
+  await picker.getByRole('cell', {name: '20', exact: true}).click()
+  await expect(field).toHaveValue('2026-11-20 11:00')
+  await expect(picker).toBeVisible()
+  await page.getByPlaceholder('New experiment').click()
+  await expect(picker).toBeHidden()
+})
+
 test('submits an experiment scheduled at a date', async ({ page }) => {
   const {api, submitted} = await openForm(page)
   await page.getByRole('tab', {name: 'node id'}).click()

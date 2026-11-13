@@ -643,9 +643,12 @@ export default {
       }
     },
     startScheduled () {
-      this.$forceUpdate()
+      // the click comes before the change of the radio: start set here, the
+      // date picker opens once its field shows, under it, the field focused
+      // so that the picker closes when the field loses the focus
+      this.start = 'scheduled'
       this.$nextTick(() => {
-        $('#datetimepicker1').datetimepicker('show')
+        $('#datetimepicker1').trigger('focus').datetimepicker('show')
       })
     },
     setMode (mode) {
