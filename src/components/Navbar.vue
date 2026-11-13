@@ -1,6 +1,6 @@
 <template>
   <header>
-    <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center">
+    <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center px-3">
       <div>
         <a class="navbar-brand" href="/">
           <img src="../assets/logo-iotlab.png" alt="FIT IoT-LAB">

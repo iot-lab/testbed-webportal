@@ -17,7 +17,7 @@ exports[`Map3d.vue > should match snapshot 1`] = `
     id="nodeInfo"
   />
   <form
-    class="m-2 form-inline"
+    class="m-2 d-flex align-items-center"
     data-v-0563c456=""
     id="cameraInfo"
   >

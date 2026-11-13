@@ -6,9 +6,7 @@
       <template slot="body" slot-scope="props">
         <!-- <div :class="['alert', `alert-${props.item.type==='error'?'danger':props.item.type}`]" @click="props.close"> -->
         <div class="alert text-light border-0" :class="[`bg-${props.item.type==='error'?'danger':props.item.type}`]" @click="props.close">
-          <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="font-weight: normal; font-size: 1.3rem; text-shadow: none">
-            <span aria-hidden="true">&times;</span>
-          </button>
+          <button type="button" class="btn-close btn-close-white float-end" data-bs-dismiss="alert" aria-label="Close"></button>
           <h6 class="alert-heading" v-if="props.item.title" v-html="props.item.title"></h6>
           <div v-html="props.item.text" style="line-height: 1.3"></div>
         </div>

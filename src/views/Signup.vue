@@ -32,9 +32,9 @@
           </div>
         </div>
         <div class="form-check">
-          <label class="custom-control custom-control-inline custom-checkbox">
-            <input v-model="charter" name="charter" type="checkbox" class="custom-control-input" v-validate="'required'" :class="{'is-invalid': errors.has('charter') }">
-            <span class="custom-control-label">
+          <label class="form-check form-check-inline">
+            <input v-model="charter" name="charter" type="checkbox" class="form-check-input" v-validate="'required'" :class="{'is-invalid': errors.has('charter') }">
+            <span class="form-check-label">
               I read and I accept <a href="/docs/getting-started/terms-of-use/" :class="{'text-danger': errors.has('charter') }" target="_blank">IoT-LAB Terms of Service</a>.
             </span>
           </label>

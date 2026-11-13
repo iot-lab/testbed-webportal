@@ -12,11 +12,11 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
     Users
   </h4>
   <form
-    class="form-inline my-4"
+    class="d-flex flex-wrap align-items-center my-4"
     data-v-7ad5e525=""
   >
     <div
-      class="input-group me-2"
+      class="input-group w-auto me-2"
       data-v-7ad5e525=""
     >
       <input
@@ -25,25 +25,20 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         placeholder="Search for users"
         type="text"
       />
-      <div
-        class="input-group-btn"
+      <button
+        aria-label="Search"
+        class="btn btn-secondary"
         data-v-7ad5e525=""
+        type="submit"
       >
-        <button
-          aria-label="Search"
-          class="btn btn-secondary"
+        <i
+          class="fa fa-search"
           data-v-7ad5e525=""
-          type="submit"
-        >
-          <i
-            class="fa fa-search"
-            data-v-7ad5e525=""
-          />
-        </button>
-      </div>
+        />
+      </button>
     </div>
     <select
-      class="form-control custom-select me-2"
+      class="form-select w-auto me-2"
       data-v-7ad5e525=""
     >
       <option
@@ -335,18 +330,11 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
           </h5>
           <button
             aria-label="Close"
-            class="close"
+            class="btn-close"
             data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
-          >
-            <span
-              aria-hidden="true"
-              data-v-7ad5e525=""
-            >
-              ×
-            </span>
-          </button>
+          />
         </div>
         <div
           class="modal-body px-4 pt-3 pb-0"
@@ -422,18 +410,11 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
           </h5>
           <button
             aria-label="Close"
-            class="close"
+            class="btn-close"
             data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
-          >
-            <span
-              aria-hidden="true"
-              data-v-7ad5e525=""
-            >
-              ×
-            </span>
-          </button>
+          />
         </div>
         <div
           class="modal-body px-4 pt-3 pb-0"

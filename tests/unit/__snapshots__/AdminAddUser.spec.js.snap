@@ -120,7 +120,7 @@ exports[`AdminAddUser.vue > should match snapshot 1`] = `
                       type="text"
                     />
                     <span
-                      class="input-group-addon"
+                      class="input-group-text"
                     >
                       1 to 3
                     </span>
@@ -149,34 +149,26 @@ exports[`AdminAddUser.vue > should match snapshot 1`] = `
                   <div
                     class="input-group"
                   >
-                    <span
-                      class="input-group-btn"
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
                     >
-                      <button
-                        class="btn btn-outline-secondary"
-                        type="button"
-                      >
-                        <i
-                          class="fa fa-minus"
-                        />
-                      </button>
-                    </span>
+                      <i
+                        class="fa fa-minus"
+                      />
+                    </button>
                     <input
                       class="form-control"
                       type="text"
                     />
-                    <span
-                      class="input-group-btn"
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
                     >
-                      <button
-                        class="btn btn-outline-secondary"
-                        type="button"
-                      >
-                        <i
-                          class="fa fa-plus"
-                        />
-                      </button>
-                    </span>
+                      <i
+                        class="fa fa-plus"
+                      />
+                    </button>
                   </div>
                 </div>
               </div>

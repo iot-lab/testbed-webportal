@@ -1,14 +1,12 @@
 <template>
   <div class="container mt-3">
     <h4 class="d-none d-sm-block d-md-none">Users</h4>
-    <form class="form-inline my-4" @submit.prevent="search">
-      <div class="input-group me-2">
+    <form class="d-flex flex-wrap align-items-center my-4" @submit.prevent="search">
+      <div class="input-group w-auto me-2">
         <input type="text" class="form-control" placeholder="Search for users" v-model="searchPattern">
-        <div class="input-group-btn">
-          <button type="submit" class="btn btn-secondary" aria-label="Search"> <i class="fa fa-search"></i> </button>
-        </div>
+        <button type="submit" class="btn btn-secondary" aria-label="Search"> <i class="fa fa-search"></i> </button>
       </div>
-      <select class="form-control custom-select me-2" v-model="showGroup" @change="showUsers">
+      <select class="form-select w-auto me-2" v-model="showGroup" @change="showUsers">
         <option value="" disabled>Show users in group</option>
         <option v-for="group in store.groups" :value="group.name">{{group.name}}</option>
       </select>
@@ -103,9 +101,9 @@
       <template slot="title">
         <i class="fa fa-fw fa-user-plus"></i> Add groups to <span class="text-primary">{{selectedUsers.length}} users</span>
       </template>
-      <label class="custom-control custom-checkbox d-block" v-for="group in store.groups">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="currentGroups[group.name]">
-        <span class="custom-control-label text-capitalize">{{group.name}}</span>
+      <label class="form-check d-block" v-for="group in store.groups">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="currentGroups[group.name]">
+        <span class="form-check-label text-capitalize">{{group.name}}</span>
       </label>
       <template slot="action">Add groups</template>
     </modal-dialog>
@@ -114,9 +112,9 @@
       <template slot="title">
         <i class="fa fa-fw fa-user-plus"></i> Remove groups to <span class="text-primary">{{selectedUsers.length}} users</span>
       </template>
-      <label class="custom-control custom-checkbox d-block" v-for="group in store.groups">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="currentGroups[group.name]">
-        <span class="custom-control-label text-capitalize">{{group.name}}</span>
+      <label class="form-check d-block" v-for="group in store.groups">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="currentGroups[group.name]">
+        <span class="form-check-label text-capitalize">{{group.name}}</span>
       </label>
       <template slot="action">Remove groups</template>
     </modal-dialog>
@@ -125,9 +123,9 @@
       <template slot="title">
         <i class="fa fa-fw fa-pencil"></i> Edit user groups for <span class="text-primary">{{currentUser.login}}</span>
       </template>
-      <label class="custom-control custom-checkbox d-block" v-for="group in store.groups">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="currentGroups[group.name]">
-        <span class="custom-control-label text-capitalize">{{group.name}}</span>
+      <label class="form-check d-block" v-for="group in store.groups">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="currentGroups[group.name]">
+        <span class="form-check-label text-capitalize">{{group.name}}</span>
       </label>
     </modal-dialog>
 
@@ -136,9 +134,7 @@
         <div class="modal-content">
           <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title"><i class="fa fa-fw fa-pencil"></i> Edit <span class="text-primary">{{currentUser.login}}</span>'s profile</h5>
-            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body px-4 pt-3 pb-0">
             <user-form ref="user" :user="currentUser" :admin="true" mode="edit" :hidden="['password']"></user-form>
@@ -159,9 +155,7 @@
               <i class="fa fa-fw fa-envelope"></i>
               Send email to {{currentUser.firstName}} {{currentUser.lastName}} <span class="text-muted">({{ currentUser.login }})</span>
             </h5>
-            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body px-4 pt-3 pb-0">
             <email-form ref="mail" :to="currentUser.email + ', admin@iot-lab.info'"></email-form>

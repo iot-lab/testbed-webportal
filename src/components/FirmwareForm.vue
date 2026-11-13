@@ -5,10 +5,7 @@
       <div v-if="firmware.filename" class="mb-2">
         <a href="#" @click.prevent="download"><i class="fa fa-download"></i> {{firmware.filename}}</a>
       </div>
-      <div class="custom-file" v-if="!readOnly">
-        <input type="file" id="file" ref="firmwareFile" class="custom-file-input" @change="uploadFirmware">
-        <label class="custom-file-label" for="inputGroupFile01">Choose file</label>
-      </div>
+      <input v-if="!readOnly" type="file" id="file" ref="firmwareFile" class="form-control" @change="uploadFirmware">
     </div>
     <div class="mb-3">
       <label>Identifier</label>

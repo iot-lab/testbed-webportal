@@ -42,54 +42,54 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       Architecture
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         M3
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         A8
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Other
@@ -107,17 +107,17 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       Monitor
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Consumption 
@@ -128,17 +128,17 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Radio 
@@ -149,17 +149,17 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Events 
@@ -184,18 +184,18 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       Outputs
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         OML 
@@ -208,36 +208,36 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Streaming 
@@ -306,54 +306,54 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       Architecture
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         M3
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         A8
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Other
@@ -371,17 +371,17 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       Monitor
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Consumption 
@@ -392,17 +392,17 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Radio 
@@ -413,17 +413,17 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Events 
@@ -448,18 +448,18 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       Outputs
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         OML 
@@ -472,36 +472,36 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Streaming 
@@ -570,54 +570,54 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       Architecture
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="m3"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         M3
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="a8"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         A8
       </span>
     </label>
     <label
-      class="custom-control custom-radio custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="radio-archi"
         type="radio"
         value="custom"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Other
@@ -635,17 +635,17 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       Monitor
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Consumption 
@@ -656,17 +656,17 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Radio 
@@ -677,17 +677,17 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-monitor"
         type="checkbox"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Events 
@@ -712,18 +712,18 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       Outputs
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="oml"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         OML 
@@ -736,36 +736,36 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="jsonl"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         JSON lines
       </span>
     </label>
     <label
-      class="custom-control custom-checkbox custom-control-inline"
+      class="form-check form-check-inline"
       data-v-999c87da=""
     >
       <input
-        class="custom-control-input"
+        class="form-check-input"
         data-v-999c87da=""
         name="checkbox-outputs"
         type="checkbox"
         value="streaming"
       />
       <span
-        class="custom-control-label"
+        class="form-check-label"
         data-v-999c87da=""
       >
         Streaming 

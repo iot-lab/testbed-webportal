@@ -28,21 +28,19 @@
             <label class="lead me-3 my-label">Duration</label>
             <div class="input-group" style="display: inline-flex; max-width: 300px;">
               <input type="number" class="form-control" min="1" v-model="duration">
-              <div class="input-group-append">
-                <button type="button" class="btn btn-outline-secondary" :class="{'active': durationMultiplier == 1}" @click="durationMultiplier = 1"> minutes </button>
-                <button type="button" class="btn btn-outline-secondary" :class="{'active': durationMultiplier == 60}" @click="durationMultiplier = 60"> hours </button>
-              </div>
+              <button type="button" class="btn btn-outline-secondary" :class="{'active': durationMultiplier == 1}" @click="durationMultiplier = 1"> minutes </button>
+              <button type="button" class="btn btn-outline-secondary" :class="{'active': durationMultiplier == 60}" @click="durationMultiplier = 60"> hours </button>
             </div>
           </div>
           <div class="mb-3">
             <label class="lead me-3 my-label">Start</label>
-            <label class="custom-control custom-control-inline custom-radio">
-              <input id="radioStacked1" name="radio-stacked" type="radio" class="custom-control-input" v-model="start" value="asap">
-              <span class="custom-control-label">As soon as possible</span>
+            <label class="form-check form-check-inline">
+              <input id="radioStacked1" name="radio-stacked" type="radio" class="form-check-input" v-model="start" value="asap">
+              <span class="form-check-label">As soon as possible</span>
             </label>
-            <label class="custom-control custom-control-inline custom-radio me-0">
-              <input id="radioStacked2" name="radio-stacked" type="radio" class="custom-control-input" v-model="start" value="scheduled" @click="startScheduled">
-              <span class="custom-control-label">Scheduled</span>
+            <label class="form-check form-check-inline me-0">
+              <input id="radioStacked2" name="radio-stacked" type="radio" class="form-check-input" v-model="start" value="scheduled" @click="startScheduled">
+              <span class="form-check-label">Scheduled</span>
             </label>
           </div>
           <div class="mb-3" v-show="start == 'scheduled'">
@@ -131,13 +129,13 @@
             <!-- Select By ID -->
             <div class="tab-pane fade show" id="list-byid" role="tabpanel" aria-labelledby="list-byid-list">
               <p class="mb-2 lead tex t-muted">Select a site, architecture and desired ids.</p>
-              <div class="form-inline">
-                <filter-select :items="sites.map(s => s.site).sort()" title="Site" v-model="filterSite"
+              <div class="d-flex flex-wrap align-items-center">
+                <filter-select class="w-auto" :items="sites.map(s => s.site).sort()" title="Site" v-model="filterSite"
                   @input="testArchi"></filter-select>
-                <filter-select title="Architecture" v-model="filterArchi"
+                <filter-select class="w-auto" title="Architecture" v-model="filterArchi"
                   :items="sortedArchis4Site">
                 </filter-select>
-                <input id="nodeIds" v-model="nodeIds" class="form-control form-control-sm me-2" type="text" placeholder="IDs (e.g. 1-5+7)"
+                <input id="nodeIds" v-model="nodeIds" class="form-control form-control-sm w-auto me-2" type="text" placeholder="IDs (e.g. 1-5+7)"
                   data-bs-toggle="popover"
                   data-bs-placement="bottom"
                   data-bs-title="Available node ids"
@@ -162,10 +160,8 @@
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
               <p class="lead">Assign a firmware <span class="text-muted">(upload or select from list)</span></p>
-              <div class="custom-file mb-2">
-                <input type="file" id="file" :ref="'firmwareFile' + index" class="custom-file-input" @change="loadFirmwareFile('firmwareFile' + index, index)">
-                <label class="custom-file-label">{{group.firmware.name}}</label>
-              </div>
+              <input type="file" id="file" :ref="'firmwareFile' + index" class="form-control firmware-file mb-2" @change="loadFirmwareFile('firmwareFile' + index, index)">
+              <div class="form-text mb-2" v-if="group.firmware.name">{{group.firmware.name}}</div>
               <hr>
               <firmware-list :archi="[group.archi, undefined]" :select="true" @select="fw => { avoidCollision(fw); group.firmware = {name: fw} }"></firmware-list>
             </div>
@@ -180,9 +176,7 @@
                 <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
                 <div class="input-group">
                   <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="group.imageInput" @keyup.enter="setImage(group)">
-                  <div class="input-group-append">
-                    <button class="btn btn-primary" @click="setImage(group)">Set</button>
-                  </div>
+                  <button class="btn btn-primary" @click="setImage(group)">Set</button>
                 </div>
               </div>
             </div>
@@ -215,10 +209,8 @@
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
               <p class="lead">Assign a firmware <span class="text-muted">(upload or select from list)</span></p>
-              <div class="custom-file mb-2">
-                <input type="file" id="file" :ref="'firmwarePropFile' + index" class="custom-file-input" @change="loadFirmwareFile('firmwarePropFile' + index, index)">
-                <label class="custom-file-label">{{p.firmware.name}}</label>
-              </div>
+              <input type="file" id="file" :ref="'firmwarePropFile' + index" class="form-control firmware-file mb-2" @change="loadFirmwareFile('firmwarePropFile' + index, index)">
+              <div class="form-text mb-2" v-if="p.firmware.name">{{p.firmware.name}}</div>
               <hr>
               <firmware-list :archi="[p.archi, undefined]" :select="true" @select="fw => { avoidCollision(fw); p.firmware = {name: fw} }"></firmware-list>
             </div>
@@ -233,9 +225,7 @@
                 <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
                 <div class="input-group">
                   <input type="text" class="form-control" placeholder="docker.io/namespace/image:tag" v-model.trim="p.imageInput" @keyup.enter="setImage(p)">
-                  <div class="input-group-append">
-                    <button class="btn btn-primary" @click="setImage(p)">Set</button>
-                  </div>
+                  <button class="btn btn-primary" @click="setImage(p)">Set</button>
                 </div>
               </div>
             </div>
@@ -869,10 +859,7 @@ export default {
   color: var(--danger);
 }
 
-.custom-file-control {
-  overflow: hidden;
-}
-.custom-file {
+.firmware-file {
   width: 400px;
 }
 

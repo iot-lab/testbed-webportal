@@ -13,10 +13,10 @@
     </div>
     <div id="map3d" oncontextmenu="return false"></div>
     <div id="nodeInfo" class="p-2 text-white"></div>
-    <form id="cameraInfo" class="m-2 form-inline">
-      <div class="input-group input-group-sm" v-if="nbSites === 1 && siteCameras.length > 1">
-        <span class="input-group-addon">View</span>
-        <select v-model="camera" class="bg-body-tertiary form-control custom-select" @change="setCamera" style="padding-right: 1.65rem">
+    <form id="cameraInfo" class="m-2 d-flex align-items-center">
+      <div class="input-group input-group-sm w-auto" v-if="nbSites === 1 && siteCameras.length > 1">
+        <span class="input-group-text">View</span>
+        <select v-model="camera" class="bg-body-tertiary form-select" @change="setCamera">
           <option v-for="cam in cameras[site]" :value="cam" :selected="camera !== undefined && cam.name === camera.name">{{cam.name}}</option>
         </select>
       </div>

@@ -39,7 +39,7 @@
                         class="form-control" :class="{'is-invalid': errors.has('login') }"
                         v-validate="`required|min:3|max:${20-String(qty).length}|iotlabLogin|checkDuplicate`"
                         data-vv-delay="400">
-                      <span class="input-group-addon" v-text="`1 to ${qty}`"></span>
+                      <span class="input-group-text" v-text="`1 to ${qty}`"></span>
                     </div>
                     <div class="invalid-feedback" v-show="errors.has('login')"
                       :style="{'display': errors.has('login') ? 'none': 'block'}">
@@ -51,17 +51,13 @@
                   <div class="mb-3">
                     <label class="form-control-label">How many accounts?</label>
                     <div class="input-group">
-                      <span class="input-group-btn">
-                        <button type="button" class="btn btn-outline-secondary" :disabled="qty<=2" @click="qty--">
-                          <i class="fa fa-minus"></i>
-                        </button>
-                      </span>
+                      <button type="button" class="btn btn-outline-secondary" :disabled="qty<=2" @click="qty--">
+                        <i class="fa fa-minus"></i>
+                      </button>
                       <input type="text" class="form-control" v-model="qty">
-                      <span class="input-group-btn">
-                        <button type="button" class="btn btn-outline-secondary" @click="qty++">
-                          <i class="fa fa-plus"></i>
-                        </button>
-                      </span>
+                      <button type="button" class="btn btn-outline-secondary" @click="qty++">
+                        <i class="fa fa-plus"></i>
+                      </button>
                     </div>
                   </div>
                 </div>

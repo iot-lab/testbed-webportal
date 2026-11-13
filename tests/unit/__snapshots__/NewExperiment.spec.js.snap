@@ -100,22 +100,18 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
                 min="1"
                 type="number"
               />
-              <div
-                class="input-group-append"
+              <button
+                class="btn btn-outline-secondary active"
+                type="button"
               >
-                <button
-                  class="btn btn-outline-secondary active"
-                  type="button"
-                >
-                   minutes 
-                </button>
-                <button
-                  class="btn btn-outline-secondary"
-                  type="button"
-                >
-                   hours 
-                </button>
-              </div>
+                 minutes 
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+              >
+                 hours 
+              </button>
             </div>
           </div>
           <div
@@ -127,33 +123,33 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
               Start
             </label>
             <label
-              class="custom-control custom-control-inline custom-radio"
+              class="form-check form-check-inline"
             >
               <input
-                class="custom-control-input"
+                class="form-check-input"
                 id="radioStacked1"
                 name="radio-stacked"
                 type="radio"
                 value="asap"
               />
               <span
-                class="custom-control-label"
+                class="form-check-label"
               >
                 As soon as possible
               </span>
             </label>
             <label
-              class="custom-control custom-control-inline custom-radio me-0"
+              class="form-check form-check-inline me-0"
             >
               <input
-                class="custom-control-input"
+                class="form-check-input"
                 id="radioStacked2"
                 name="radio-stacked"
                 type="radio"
                 value="scheduled"
               />
               <span
-                class="custom-control-label"
+                class="form-check-label"
               >
                 Scheduled
               </span>
@@ -438,22 +434,24 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
                 Select a site, architecture and desired ids.
               </p>
               <div
-                class="form-inline"
+                class="d-flex flex-wrap align-items-center"
               >
                 <filter-select-stub
                   all=""
+                  class="w-auto"
                   items=""
                   title="Site"
                   value="all"
                 />
                 <filter-select-stub
                   all=""
+                  class="w-auto"
                   items="[object Object]"
                   title="Architecture"
                   value="all"
                 />
                 <input
-                  class="form-control form-control-sm me-2"
+                  class="form-control form-control-sm w-auto me-2"
                   data-bs-content="select node by ids tab"
                   data-bs-placement="bottom"
                   data-bs-title="Available node ids"

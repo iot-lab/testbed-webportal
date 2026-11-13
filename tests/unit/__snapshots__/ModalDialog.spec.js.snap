@@ -21,16 +21,10 @@ exports[`ModalDialog.vue > should match snapshot 1`] = `
         />
         <button
           aria-label="Close"
-          class="close"
+          class="btn-close"
           data-bs-dismiss="modal"
           type="button"
-        >
-          <span
-            aria-hidden="true"
-          >
-            ×
-          </span>
-        </button>
+        />
       </div>
       <div
         class="modal-body"

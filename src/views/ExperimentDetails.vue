@@ -153,15 +153,10 @@
         <div class="modal-content">
           <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title">Select firmware</h5>
-            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body py-4">
-            <div class="custom-file">
-              <input type="file" id="file" ref="firmwareFile" class="custom-file-input" @change="changeFirmwareFile('firmwareFile')">
-              <label class="custom-file-label">{{firmwareFile && firmwareFile.name}}</label>
-            </div>
+            <input type="file" id="file" ref="firmwareFile" class="form-control" @change="changeFirmwareFile('firmwareFile')">
             <hr>
             <firmware-list :archi="selectedArchis.concat([undefined])" :select="true" @select="fw => flashResourcesFirmware(fw)"></firmware-list>
           </div>
@@ -178,9 +173,7 @@
         <div class="modal-content">
           <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title">Select monitoring</h5>
-            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body py-4">
             <monitoring-list :archi="selectedArchis[0]" :select="true" @select="profile => updateMonitoring(profile)"></monitoring-list>

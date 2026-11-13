@@ -52,7 +52,7 @@
       </div>
       <div class="mb-3">
         <label for="dest-auth">Authentication</label>
-        <select id="dest-auth" v-model="form.auth" class="form-control" style="max-width: 300px">
+        <select id="dest-auth" v-model="form.auth" class="form-select" style="max-width: 300px">
           <option value="none">None</option>
           <option value="token">Token (InfluxDB 2)</option>
           <option value="bearer">Bearer</option>

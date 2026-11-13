@@ -11,54 +11,54 @@
     </div>
     <div class="mb-3">
       <label class="me-3 my-label">Architecture</label>
-      <label class="custom-control custom-radio custom-control-inline">
-        <input name="radio-archi" type="radio" class="custom-control-input" v-model="profile.nodearch" value="m3">
-        <span class="custom-control-label">M3</span>
+      <label class="form-check form-check-inline">
+        <input name="radio-archi" type="radio" class="form-check-input" v-model="profile.nodearch" value="m3">
+        <span class="form-check-label">M3</span>
       </label>
-      <label class="custom-control custom-radio custom-control-inline">
-        <input name="radio-archi" type="radio" class="custom-control-input" v-model="profile.nodearch" value="a8">
-        <span class="custom-control-label">A8</span>
+      <label class="form-check form-check-inline">
+        <input name="radio-archi" type="radio" class="form-check-input" v-model="profile.nodearch" value="a8">
+        <span class="form-check-label">A8</span>
       </label>
-      <label class="custom-control custom-radio custom-control-inline">
-        <input name="radio-archi" type="radio" class="custom-control-input" v-model="profile.nodearch" value="custom">
-        <span class="custom-control-label">Other</span>
+      <label class="form-check form-check-inline">
+        <input name="radio-archi" type="radio" class="form-check-input" v-model="profile.nodearch" value="custom">
+        <span class="form-check-label">Other</span>
       </label>
     </div>
     <div class="mb-3">
       <label class="me-3 my-label">Monitor</label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showConso">
-        <span class="custom-control-label">Consumption <i class="fa fa-bolt text-muted"></i></span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="showConso">
+        <span class="form-check-label">Consumption <i class="fa fa-bolt text-muted"></i></span>
       </label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showRadio">
-        <span class="custom-control-label">Radio <i class="fa fa-wifi text-muted"></i></span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="showRadio">
+        <span class="form-check-label">Radio <i class="fa fa-wifi text-muted"></i></span>
       </label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showEvents">
-        <span class="custom-control-label">Events <i class="fa fa-exchange text-muted"></i></span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-monitor" type="checkbox" class="form-check-input" v-model="showEvents">
+        <span class="form-check-label">Events <i class="fa fa-exchange text-muted"></i></span>
       </label>
     </div>
     <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showConso">
       <div class="mb-3">
         <label class="me-3 my-label"><i class="fa fa-bolt"></i></label>
-        <label class="custom-control custom-checkbox custom-control-inline">
-          <input name="checkbox-conso" type="checkbox" class="custom-control-input" v-model="profile.consumption.current">
-          <span class="custom-control-label">Current</span>
+        <label class="form-check form-check-inline">
+          <input name="checkbox-conso" type="checkbox" class="form-check-input" v-model="profile.consumption.current">
+          <span class="form-check-label">Current</span>
         </label>
-        <label class="custom-control custom-checkbox custom-control-inline">
-          <input name="checkbox-conso" type="checkbox" class="custom-control-input" v-model="profile.consumption.voltage">
-          <span class="custom-control-label">Voltage</span>
+        <label class="form-check form-check-inline">
+          <input name="checkbox-conso" type="checkbox" class="form-check-input" v-model="profile.consumption.voltage">
+          <span class="form-check-label">Voltage</span>
         </label>
-        <label class="custom-control custom-checkbox custom-control-inline">
-          <input name="checkbox-conso" type="checkbox" class="custom-control-input" v-model="profile.consumption.power">
-          <span class="custom-control-label">Power</span>
+        <label class="form-check form-check-inline">
+          <input name="checkbox-conso" type="checkbox" class="form-check-input" v-model="profile.consumption.power">
+          <span class="form-check-label">Power</span>
         </label>
       </div>
       <div class="mb-3">
         <label class="me-3 my-label">Period</label>
         <label class="ustom-control-inline">
-          <select class="custom-select" v-model="profile.consumption.period">
+          <select class="form-select" v-model="profile.consumption.period">
             <option value="140">140 µs</option>
             <option value="204">204 µs</option>
             <option value="332">332 µs</option>
@@ -73,7 +73,7 @@
       <div class="mb-3">
         <label class="me-3 my-label">Average</label>
         <label class="ustom-control-inline">
-          <select class="custom-select" v-model="profile.consumption.average" placeholder="avg">
+          <select class="form-select" v-model="profile.consumption.average" placeholder="avg">
             <option value="1">1</option>
             <option value="4">4</option>
             <option value="16">16</option>
@@ -89,13 +89,13 @@
     <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showRadio">
       <div class="mb-3">
         <label class="me-3 my-label"><i class="fa fa-wifi"></i></label>
-        <label class="custom-control custom-radio custom-control-inline">
-          <input name="radio-mode" type="radio" class="custom-control-input" v-model="profile.radio.mode" value="rssi">
-          <span class="custom-control-label">rssi</span>
+        <label class="form-check form-check-inline">
+          <input name="radio-mode" type="radio" class="form-check-input" v-model="profile.radio.mode" value="rssi">
+          <span class="form-check-label">rssi</span>
         </label>
-        <label class="custom-control custom-radio custom-control-inline">
-          <input name="radio-mode" type="radio" class="custom-control-input" v-model="profile.radio.mode" value="sniffer">
-          <span class="custom-control-label">sniffer</span>
+        <label class="form-check form-check-inline">
+          <input name="radio-mode" type="radio" class="form-check-input" v-model="profile.radio.mode" value="sniffer">
+          <span class="form-check-label">sniffer</span>
         </label>
       </div>
       <div class="mb-3">
@@ -119,9 +119,7 @@
         <label class="me-3 my-label">Period</label>
         <div class="input-group" style="display: inline-flex; max-width: 300px;">
           <input v-model="profile.radio.period" type="number" class="form-control" min="1" max="65535" step="1">
-          <div class="input-group-append">
-            <span class="input-group-text">ms</span>
-          </div>
+          <span class="input-group-text">ms</span>
         </div>
       </div>
       <div class="mb-3" v-if="profile.radio.mode === 'rssi' && profile.radio.channels && profile.radio.channels.length > 1">
@@ -148,17 +146,17 @@
     </fieldset>
     <div class="mb-3">
       <label class="me-3 my-label">Outputs</label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="oml">
-        <span class="custom-control-label">OML <small class="text-muted">(deprecated)</small></span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-outputs" type="checkbox" class="form-check-input" v-model="outputs" value="oml">
+        <span class="form-check-label">OML <small class="text-muted">(deprecated)</small></span>
       </label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="jsonl">
-        <span class="custom-control-label">JSON lines</span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-outputs" type="checkbox" class="form-check-input" v-model="outputs" value="jsonl">
+        <span class="form-check-label">JSON lines</span>
       </label>
-      <label class="custom-control custom-checkbox custom-control-inline">
-        <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="streaming">
-        <span class="custom-control-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
+      <label class="form-check form-check-inline">
+        <input name="checkbox-outputs" type="checkbox" class="form-check-input" v-model="outputs" value="streaming">
+        <span class="form-check-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
       </label>
     </div>
     <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="outputs.includes('streaming')">
@@ -185,13 +183,11 @@
       </div>
       <div class="mb-3">
         <label class="me-3 my-label">Period</label>
-        <div class="input-group" style="display: inline-flex; max-width: 300px;">
+        <div class="input-group has-validation" style="display: inline-flex; max-width: 300px;">
           <input v-model.number="streaming.period" type="number" class="form-control"
             :min="minStreamPeriod" max="3600000" step="1"
             :class="{'is-invalid': !periodValidation}">
-          <div class="input-group-append">
-            <span class="input-group-text">ms</span>
-          </div>
+          <span class="input-group-text">ms</span>
           <div class="invalid-feedback">
             From {{minStreamPeriod}} to 3600000 ms{{ minStreamPeriod > 0 ? ' with iotlab' : ', 0: no downsampling' }}
           </div>
