@@ -316,7 +316,7 @@ ul {
 
 .multiselect__single, .multiselect__input {
   font-size: 1rem !important;
-  line-height: 1.5 !important;
+  line-height: 1.25 !important;
   color: var(--bs-body-color) !important;
 }
 .multiselect__tags {
