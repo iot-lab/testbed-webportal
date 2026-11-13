@@ -1,7 +1,8 @@
 ## 1.5.0 (unreleased)
 
 The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
-3D map with WebGL, and moves to Bootstrap 5 and Font Awesome 7.
+3D map with WebGL, moves to Bootstrap 5 and Font Awesome 7, and follows
+the light or dark mode of the system.
 
 ### New features
 
@@ -9,6 +10,8 @@ The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
   form opens with the nodes in its address, in the list syntax of the CLI
   (`?nodes=grenoble,m3,1-3+7`), a link that can be kept or sent
 * Login: back to the page asked, with its query
+* Dark mode: the portal follows the light or dark mode of the system, as
+  the web site, and changes with it while open; the 3D map is unchanged
 
 ### Enhancements
 
