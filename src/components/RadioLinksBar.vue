@@ -1,37 +1,37 @@
 <template>
-  <form class="radio-links d-flex flex-wrap align-items-center gap-2" data-bs-theme="dark" @submit.prevent>
-    <div class="input-group input-group-sm w-auto" v-if="summaries.length > 1">
+  <form class="radio-links d-flex flex-column gap-2" data-bs-theme="dark" @submit.prevent>
+    <div class="input-group input-group-sm" v-if="summaries.length > 1">
       <label class="input-group-text" for="radio-links-radio">Radio</label>
       <select id="radio-links-radio" name="radio" class="form-select" v-model="radio">
         <option v-for="item in summaries" :key="item.radio" :value="item.radio">{{radioLabel(item.radio)}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm">
       <label class="input-group-text" for="radio-links-channel">Channel</label>
       <select id="radio-links-channel" name="channel" class="form-select" v-model="channel">
         <option v-for="item in summary.channels" :key="item" :value="item">{{item}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm">
       <label class="input-group-text" for="radio-links-power">TX power</label>
       <select id="radio-links-power" name="power" class="form-select" v-model="power">
         <option v-for="item in summary.powers" :key="item" :value="item">{{item}} dBm</option>
       </select>
     </div>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm">
       <label class="input-group-text" for="radio-links-metric">Metric</label>
       <select id="radio-links-metric" name="metric" class="form-select" v-model="metric">
         <option v-for="(item, name) in metrics" :key="name" :value="name">{{item.label}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm">
       <label class="input-group-text" for="radio-links-threshold">At least</label>
       <select id="radio-links-threshold" name="threshold" class="form-select" v-model="threshold">
         <option :value="null">any</option>
         <option v-for="item in thresholds" :key="item" :value="item">{{format(item)}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm w-auto">
+    <div class="input-group input-group-sm">
       <label class="input-group-text" for="radio-links-direction">Direction</label>
       <select id="radio-links-direction" name="direction" class="form-select" v-model="direction">
         <option v-for="(label, name) in directions" :key="name" :value="name">{{label}}</option>
@@ -142,10 +142,9 @@ export default {
 .radio-links > * {
   pointer-events: auto;
 }
-/* each select as wide as its options: an input group stretches it */
-.radio-links .form-select {
-  flex: none;
-  width: auto;
+/* the selectors one under the other, their labels of one width */
+.radio-links .input-group-text {
+  width: 5.5rem;
 }
 .radio-scale {
   display: inline-flex;

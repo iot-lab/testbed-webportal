@@ -193,10 +193,12 @@ test('draws the links on the map of the experiment form, its selectors on the ma
   const box = await canvas.boundingBox()
   await expect(page.locator('#linksInfo')).toHaveText(HINT)
 
-  // the selectors inside the map, on its bottom
+  // the selectors in a box inside the map, on its right
   const bar = await page.locator('#linksBar').boundingBox()
-  expect(bar.y + bar.height).toBeCloseTo(box.y + box.height, 0)
+  expect(bar.x).toBeGreaterThan(box.x + box.width / 2)
+  expect(bar.x + bar.width).toBeLessThan(box.x + box.width)
   expect(bar.y).toBeGreaterThan(box.y)
+  expect(bar.y + bar.height).toBeLessThan(box.y + box.height)
 
   const busy = await hoverNode(page, box, (await mapPixels(page, canvas, 'busy')).points[0])
   expect(busy).not.toBe(null)

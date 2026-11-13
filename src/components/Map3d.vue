@@ -335,15 +335,17 @@ export default {
   right: 0;
   user-select: none;
 }
-/* the selectors of the links on the bottom of the map; the mouse goes through
-   the bar between its selectors (RadioLinksBar), to the nodes under it */
+/* the selectors of the links in a box on the right of the map, under the
+   selector of the view; the mouse goes through the box between its selectors
+   (RadioLinksBar), to the nodes under it */
 #linksBar {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  top: 3rem;
+  right: 0.5rem;
+  width: 17.5rem;
   user-select: none;
   pointer-events: none;
-  background: rgba(33, 37, 41, 0.6);
+  background: rgba(33, 37, 41, 0.75);
+  border-radius: var(--bs-border-radius);
 }
 </style>
