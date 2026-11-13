@@ -24,7 +24,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
         <a
           aria-controls="collapseZero"
           aria-expanded="true"
-          class="text-body"
+          class="text-body text-decoration-none"
           data-bs-toggle="collapse"
           href="#collapseZero"
         >
@@ -186,7 +186,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
         <a
           aria-controls="collapseOne"
           aria-expanded="false"
-          class="collapsed text-body"
+          class="collapsed text-body text-decoration-none"
           data-bs-toggle="collapse"
           href="#collapseOne"
         >

@@ -4,7 +4,7 @@
   <div id="accordion" role="tablist">
     <div class="card">
       <div class="card-header ps-3" role="tab" id="headingZero">
-        <a data-bs-toggle="collapse" href="#collapseZero" aria-expanded="true" aria-controls="collapseZero" class="text-body">
+        <a data-bs-toggle="collapse" href="#collapseZero" aria-expanded="true" aria-controls="collapseZero" class="text-body text-decoration-none">
           <h6 class="mb-0"><i class="fa fa-fw fa-clock-o" aria-hidden="true"></i> Schedule
             <span class="text-muted fw-normal font-size-sm float-end">
               <i class="fa fa-clock-o" aria-hidden="true"></i> {{duration}} {{ durationMultiplier == 1 ? 'min' : 'hours'}}, {{scheduleText}}
@@ -52,7 +52,7 @@
     </div>
     <div class="card">
       <div class="card-header ps-3" role="tab" id="headingOne">
-        <a data-bs-toggle="collapse" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne" class="collapsed text-body" @click="refreshNodes">
+        <a data-bs-toggle="collapse" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne" class="collapsed text-body text-decoration-none" @click="refreshNodes">
           <h6 class="mb-0"><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> Nodes <span class="badge float-end" :class="nodeCount ? 'text-bg-info' : 'text-bg-secondary' ">{{nodeCount}}</span></h6>
         </a>
       </div>
