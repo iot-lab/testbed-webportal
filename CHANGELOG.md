@@ -52,6 +52,8 @@ The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
   form until a date is chosen
 * Add user and 3D map camera: their input groups are styled again (their
   Bootstrap 3 classes had no style)
+* 3D map: the badge "mobile" of a mobile node under the mouse is shown again
+  (its markup was broken)
 
 ## 1.4.0 (2026-11-11)
 

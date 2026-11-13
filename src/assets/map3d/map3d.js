@@ -353,7 +353,7 @@ function displayNodeInfo (e) {
       <span class="badge ${badgeClass(node.state)}">${node.state}</span>
     `
     if (node.mobile) {
-      nodeInfo.innerHTML += '<span class="badge badge-infomobile</span>'
+      nodeInfo.innerHTML += '<span class="badge text-bg-info">mobile</span>'
     }
   } else {
     nodeInfo.innerHTML = ''
