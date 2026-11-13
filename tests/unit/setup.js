@@ -1,4 +1,4 @@
-// Globals of the jQuery plugins (Bootstrap 4, tempusdominus) and a mock of the
+// Globals of the jQuery plugins (Bootstrap, tempusdominus) and a mock of the
 // local storage, for every spec
 import $ from 'jquery'
 import moment from 'moment'

@@ -1,6 +1,9 @@
+import './jquery-global'
 import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
-import 'font-awesome/css/font-awesome.min.css'
+// Font Awesome 7, and its names of the icons of Font Awesome 4
+import '@fortawesome/fontawesome-free/css/all.min.css'
+import '@fortawesome/fontawesome-free/css/v4-shims.min.css'
 // the comboboxes of the forms of several pages, each loaded when visited
 import 'vue-multiselect/dist/vue-multiselect.min.css'
 
