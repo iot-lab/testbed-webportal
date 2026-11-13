@@ -11,6 +11,12 @@ test('shows the experiments of the user', async ({ page }) => {
   expect(api.unmocked).toEqual([])
 })
 
+test('shows the tooltip of a button of the header', async ({ page }) => {
+  await openPortal(page, 'dashboard', {clock: NOW, user: {}, routes: userRoutes()})
+  await page.locator('header a[href="/testbed/dashboard"]').hover()
+  await expect(page.getByRole('tooltip')).toHaveText('My experiments')
+})
+
 test('logs out', async ({ page }) => {
   await openPortal(page, 'dashboard', {clock: NOW, user: {}, routes: userRoutes()})
   await page.getByRole('button', {name: 'Logout'}).click()

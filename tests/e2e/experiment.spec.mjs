@@ -62,6 +62,60 @@ test('submits an experiment on nodes chosen by their ids', async ({ page }) => {
   expect(api.unmocked).toEqual([])
 })
 
+test('shows the ids of the nodes of a site and architecture, a click copies them', async ({ page }) => {
+  await openForm(page)
+  await page.getByRole('tab', {name: 'node id'}).click()
+  const ids = page.locator('#list-byid')
+  await ids.locator('select').nth(0).selectOption('grenoble')
+  await ids.locator('select').nth(1).selectOption('m3:at86rf231')
+  await ids.getByPlaceholder('IDs (e.g. 1-5+7)').focus()
+  const popover = page.getByRole('tooltip')
+  await expect(popover).toContainText('Available node ids')
+  await expect(popover).toContainText('Suspected')
+  await popover.getByText('1+2+3+4+5').click()
+  await expect(ids.getByPlaceholder('IDs (e.g. 1-5+7)')).toHaveValue('1+2+3+4+5')
+})
+
+test('keeps the firmware menu open while its tabs change, closes it on a choice', async ({ page }) => {
+  await openForm(page)
+  const props = page.locator('#list-byprop')
+  await props.locator('select').nth(0).selectOption('m3:at86rf231')
+  await props.locator('select').nth(1).selectOption('grenoble')
+  await props.locator('select').nth(2).selectOption('2')
+  await props.getByRole('button', {name: 'Add to experiment'}).click()
+  const badge = page.locator('.badge-tag:has(i.fa-microchip)').first()
+  await badge.click()
+  const menu = page.locator('.dropdown-menu.show')
+  await expect(menu).toContainText('Assign a firmware')
+  await menu.getByRole('tab', {name: 'Presets'}).click()
+  await expect(menu.getByRole('tab', {name: 'Presets'})).toHaveClass(/active/)
+  await expect(menu).toBeVisible()
+  await menu.getByRole('link', {name: 'iotlab-m3-default'}).click()
+  await expect(page.locator('.dropdown-menu.show')).toHaveCount(0)
+  await expect(badge).toContainText('iotlab-m3-default')
+})
+
+test('submits an experiment scheduled at a date', async ({ page }) => {
+  const {api, submitted} = await openForm(page)
+  await page.getByRole('tab', {name: 'node id'}).click()
+  const ids = page.locator('#list-byid')
+  await ids.locator('select').nth(0).selectOption('grenoble')
+  await ids.locator('select').nth(1).selectOption('m3:at86rf231')
+  await ids.getByPlaceholder('IDs (e.g. 1-5+7)').fill('1-2')
+  await ids.getByRole('button', {name: 'Add to experiment'}).click()
+  // the card of the schedule, closed by the one of the nodes
+  await page.getByRole('link', {name: /Schedule/}).click()
+  await page.getByText('Scheduled', {exact: true}).click()
+  const start = page.locator('#datetimepicker1')
+  await start.fill('2026-11-20 10:00')
+  await start.press('Tab')
+  await page.getByRole('button', {name: 'Submit experiment'}).click()
+  await expect(page).toHaveURL(/\/testbed\/dashboard/)
+  // 10:00 in Paris, the time zone of the browser
+  expect(submitted()).toMatchObject({type: 'physical', reservation: Date.UTC(2026, 10, 20, 9, 0) / 1000})
+  expect(api.unmocked).toEqual([])
+})
+
 test('opens with the nodes of its address, on the tab of the nodes chosen by name', async ({ page }) => {
   let submitted
   const routes = {

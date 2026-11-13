@@ -52,6 +52,18 @@ test('cancels the experiment after a confirmation', async ({ page }) => {
   await expect(page.getByText('Experiment 123 stopping')).toBeVisible()
 })
 
+test('leaves the page from a link of a modal, the next page scrolls', async ({ page }) => {
+  await openDetails(page)
+  await page.getByRole('row', {name: /^m3-1\.saclay/}).locator('button:has(i.fa-microchip)').click()
+  const modal = page.locator('.firmware-modal')
+  await expect(modal).toBeVisible()
+  await modal.getByRole('link', {name: 'New firmware'}).click()
+  await expect(page).toHaveURL(/\/testbed\/resources\/firmware_new/)
+  await expect(page.locator('.modal-backdrop')).toHaveCount(0)
+  await expect(page.locator('body')).not.toHaveClass(/modal-open/)
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden')
+})
+
 test('opens the serial port of a node in a terminal', async ({ page }) => {
   const received = []
   await page.routeWebSocket('**/ws/saclay/123/m3-1/serial', ws => {
