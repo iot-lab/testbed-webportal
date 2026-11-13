@@ -1,7 +1,7 @@
 <template>
   <div>
     <ul class="nav nav-tabs" style="position: relative; top: 1px">
-      <li v-for="(key, i) in keys" class="nav-item"> <a :href="'#tab_SSH'+i" :class="{ 'active': i === activeKey }" data-toggle="tab" @click="activeKey = i"
+      <li v-for="(key, i) in keys" class="nav-item"> <a :href="'#tab_SSH'+i" :class="{ 'active': i === activeKey }" data-bs-toggle="tab" @click="activeKey = i"
         class="nav-link">
         SSH key {{i+1}}
         <a @click.stop.prevent="delKey(i)" v-show="i === activeKey && keys.length > 1"><i class="fa fa-times-circle"></i></a> </a>

@@ -2033,7 +2033,7 @@ describe('Status.vue', () => {
     it('links to a new experiment with the selected nodes', async () => {
       const wrapper = await selectOnMap(ADDRESSES)
       expect(wrapper.text()).toContain('3 nodes selected')
-      expect(wrapper.findAll('.badge-primary').wrappers.map(badge => badge.text().split(' ')[0]))
+      expect(wrapper.findAll('.text-bg-primary').wrappers.map(badge => badge.text().split(' ')[0]))
         .toEqual(expect.arrayContaining(['a8-2.devgrenoble', 'nrf52840dk-1.devsaclay', 'a8-1.devgrenoble']))
       expect(experimentLink(wrapper)).toEqual({
         name: 'experiment',

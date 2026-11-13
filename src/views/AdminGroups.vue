@@ -13,9 +13,9 @@
       </thead>
       <tbody>
         <tr v-for="group in store.groups">
-          <td><span class="badge" :class="group.name === 'admin' ? 'badge-warning' : 'badge-primary'">{{group.name}}</span></td>
-          <!-- <td><span class="badge badge-info mr-1" v-for="user in group.users.sort()">{{user}}</span></td> -->
-          <td><span class="badge badge-pill badge-secondary">{{group.users.length}}</span> {{[...group.users].sort().join(', ')}}</td>
+          <td><span class="badge" :class="group.name === 'admin' ? 'text-bg-warning' : 'text-bg-primary'">{{group.name}}</span></td>
+          <!-- <td><span class="badge text-bg-info me-1" v-for="user in group.users.sort()">{{user}}</span></td> -->
+          <td><span class="badge rounded-pill text-bg-secondary">{{group.users.length}}</span> {{[...group.users].sort().join(', ')}}</td>
           <td>
             <a href="" class="btn btn-sm border-0 btn-outline-danger" v-tooltip:top="'Delete group'" @click.prevent="deleteGroup(group.name)">
               <i class="fa fa-fw fa-trash-o"></i>
@@ -25,7 +25,7 @@
       </tbody>
     </table>
 
-    <a href="" class="btn btn-success" data-toggle="modal" data-target=".add-group-modal" @click.prevent="newGroup = ''; $validator.reset()">New group</a>
+    <a href="" class="btn btn-success" data-bs-toggle="modal" data-bs-target=".add-group-modal" @click.prevent="newGroup = ''; $validator.reset()">New group</a>
 
     <modal-dialog name="add-group-modal" @save="createGroup" @open="setFocus('group-name')">
       <template slot="title">

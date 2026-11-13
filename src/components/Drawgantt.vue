@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="form-group mb-2 center col-5">
+    <div class="mb-2 center col-5">
       <label class="form-control-label" for="timezone">Timezone: </label>
       <multiselect v-model="timezone" placeholder="select timezone"
                 :options="tzNames"
@@ -10,21 +10,21 @@
     </div>
     <div class="text-center time-header">
       <div>
-        <button class="btn mr-2" type="button" v-on:click="shift(-S_PER_WEEK)">&lt;1w</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(-S_PER_DAY)">&lt;1d</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(-6 * S_PER_HOUR)">&lt;6h</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(-S_PER_HOUR)">&lt;1h</button>
-        <button class="btn mr-2" type="button" v-on:click="prev()">&lt;&lt;</button>
-        <button class="btn mr-2" type="button" v-on:click="zoomout()">-</button>
-        <button class="btn mr-2" type="button" v-on:click="refresh()">refresh</button>
-        <button class="btn mr-2" type="button" v-on:click="reset()">reset</button>
-        <button class="btn mr-2" :aria-disabled="cant_zoom" :class="{disabled: cant_zoom}" type="button" v-on:click="zoom()">zoom</button>
-        <button class="btn mr-2" type="button" v-on:click="zoomin()">+</button>
-        <button class="btn mr-2" type="button" v-on:click="next()">&gt;&gt;</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(S_PER_HOUR)">&gt;1h</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(6 * S_PER_HOUR)">&gt;6h</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(S_PER_DAY)">&gt;1d</button>
-        <button class="btn mr-2" type="button" v-on:click="shift(S_PER_WEEK)">&gt;1w</button>
+        <button class="btn me-2" type="button" v-on:click="shift(-S_PER_WEEK)">&lt;1w</button>
+        <button class="btn me-2" type="button" v-on:click="shift(-S_PER_DAY)">&lt;1d</button>
+        <button class="btn me-2" type="button" v-on:click="shift(-6 * S_PER_HOUR)">&lt;6h</button>
+        <button class="btn me-2" type="button" v-on:click="shift(-S_PER_HOUR)">&lt;1h</button>
+        <button class="btn me-2" type="button" v-on:click="prev()">&lt;&lt;</button>
+        <button class="btn me-2" type="button" v-on:click="zoomout()">-</button>
+        <button class="btn me-2" type="button" v-on:click="refresh()">refresh</button>
+        <button class="btn me-2" type="button" v-on:click="reset()">reset</button>
+        <button class="btn me-2" :aria-disabled="cant_zoom" :class="{disabled: cant_zoom}" type="button" v-on:click="zoom()">zoom</button>
+        <button class="btn me-2" type="button" v-on:click="zoomin()">+</button>
+        <button class="btn me-2" type="button" v-on:click="next()">&gt;&gt;</button>
+        <button class="btn me-2" type="button" v-on:click="shift(S_PER_HOUR)">&gt;1h</button>
+        <button class="btn me-2" type="button" v-on:click="shift(6 * S_PER_HOUR)">&gt;6h</button>
+        <button class="btn me-2" type="button" v-on:click="shift(S_PER_DAY)">&gt;1d</button>
+        <button class="btn me-2" type="button" v-on:click="shift(S_PER_WEEK)">&gt;1w</button>
       </div>
     </div>
     <gantt ref='gantt' :timezone="timezone" :nodes="nodes" :gantt_relative_window="relative_window" @set_zoom="set_zoom"/>

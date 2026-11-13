@@ -1,11 +1,11 @@
 <template>
   <div v-if="attached" class="sniffer">
     <div class="d-flex align-items-center p-2">
-      <input v-model.trim="filter" class="form-control form-control-sm mr-2" style="max-width: 300px" placeholder="filter (text of the line)">
-      <button class="btn btn-sm btn-outline-light mr-2" type="button" @click="paused = !paused">
+      <input v-model.trim="filter" class="form-control form-control-sm me-2" style="max-width: 300px" placeholder="filter (text of the line)">
+      <button class="btn btn-sm btn-outline-light me-2" type="button" @click="paused = !paused">
         <i class="fa fa-fw" :class="paused ? 'fa-play' : 'fa-pause'"></i> {{paused ? 'Resume' : 'Pause'}}
       </button>
-      <button class="btn btn-sm btn-outline-light mr-2" type="button" @click="clear">
+      <button class="btn btn-sm btn-outline-light me-2" type="button" @click="clear">
         <i class="fa fa-fw fa-eraser"></i> Clear
       </button>
       <small>{{status}}, {{packets.length}} packet(s), {{received}} received</small>

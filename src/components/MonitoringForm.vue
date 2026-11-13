@@ -1,7 +1,7 @@
 <template>
   <form @submit.prevent="updateProfile" class="mt-3">
-    <div class="form-group">
-      <label class="mr-3 my-label">Name</label>
+    <div class="mb-3">
+      <label class="me-3 my-label">Name</label>
       <input v-model="profile.profilename" type="text" class="form-control" placeholder="Profile name" ref="name"
         style="max-width: 300px; display: inline-block"
         :class="{'is-invalid': !nameValidation}">
@@ -9,8 +9,8 @@
         Invalid name. Only alphanumeric characters allowed [0-9A-Za-z_]
       </div>
     </div>
-    <div class="form-group">
-      <label class="mr-3 my-label">Architecture</label>
+    <div class="mb-3">
+      <label class="me-3 my-label">Architecture</label>
       <label class="custom-control custom-radio custom-control-inline">
         <input name="radio-archi" type="radio" class="custom-control-input" v-model="profile.nodearch" value="m3">
         <span class="custom-control-label">M3</span>
@@ -24,8 +24,8 @@
         <span class="custom-control-label">Other</span>
       </label>
     </div>
-    <div class="form-group">
-      <label class="mr-3 my-label">Monitor</label>
+    <div class="mb-3">
+      <label class="me-3 my-label">Monitor</label>
       <label class="custom-control custom-checkbox custom-control-inline">
         <input name="checkbox-monitor" type="checkbox" class="custom-control-input" v-model="showConso">
         <span class="custom-control-label">Consumption <i class="fa fa-bolt text-muted"></i></span>
@@ -39,9 +39,9 @@
         <span class="custom-control-label">Events <i class="fa fa-exchange text-muted"></i></span>
       </label>
     </div>
-    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showConso">
-      <div class="form-group">
-        <label class="mr-3 my-label"><i class="fa fa-bolt"></i></label>
+    <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showConso">
+      <div class="mb-3">
+        <label class="me-3 my-label"><i class="fa fa-bolt"></i></label>
         <label class="custom-control custom-checkbox custom-control-inline">
           <input name="checkbox-conso" type="checkbox" class="custom-control-input" v-model="profile.consumption.current">
           <span class="custom-control-label">Current</span>
@@ -55,8 +55,8 @@
           <span class="custom-control-label">Power</span>
         </label>
       </div>
-      <div class="form-group">
-        <label class="mr-3 my-label">Period</label>
+      <div class="mb-3">
+        <label class="me-3 my-label">Period</label>
         <label class="ustom-control-inline">
           <select class="custom-select" v-model="profile.consumption.period">
             <option value="140">140 µs</option>
@@ -70,8 +70,8 @@
           </select>
         </label>
       </div>
-      <div class="form-group">
-        <label class="mr-3 my-label">Average</label>
+      <div class="mb-3">
+        <label class="me-3 my-label">Average</label>
         <label class="ustom-control-inline">
           <select class="custom-select" v-model="profile.consumption.average" placeholder="avg">
             <option value="1">1</option>
@@ -86,9 +86,9 @@
         </label>
       </div>
     </fieldset>
-    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showRadio">
-      <div class="form-group">
-        <label class="mr-3 my-label"><i class="fa fa-wifi"></i></label>
+    <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showRadio">
+      <div class="mb-3">
+        <label class="me-3 my-label"><i class="fa fa-wifi"></i></label>
         <label class="custom-control custom-radio custom-control-inline">
           <input name="radio-mode" type="radio" class="custom-control-input" v-model="profile.radio.mode" value="rssi">
           <span class="custom-control-label">rssi</span>
@@ -98,8 +98,8 @@
           <span class="custom-control-label">sniffer</span>
         </label>
       </div>
-      <div class="form-group">
-        <label class="mr-3 my-label">Channels</label>
+      <div class="mb-3">
+        <label class="me-3 my-label">Channels</label>
         <multiselect v-model="profile.radio.channels"
           :placeholder="`select ${profile.radio.mode === 'rssi' ? 'channels' : 'channel'}`"
           :options="[11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]"
@@ -115,8 +115,8 @@
           The user category field is required.
         </div> -->
       </div>
-      <div class="form-group" v-if="profile.radio.mode === 'rssi'">
-        <label class="mr-3 my-label">Period</label>
+      <div class="mb-3" v-if="profile.radio.mode === 'rssi'">
+        <label class="me-3 my-label">Period</label>
         <div class="input-group" style="display: inline-flex; max-width: 300px;">
           <input v-model="profile.radio.period" type="number" class="form-control" min="1" max="65535" step="1">
           <div class="input-group-append">
@@ -124,17 +124,17 @@
           </div>
         </div>
       </div>
-      <div class="form-group" v-if="profile.radio.mode === 'rssi' && profile.radio.channels && profile.radio.channels.length > 1">
-        <label class="mr-3 my-label">Measures</label>
+      <div class="mb-3" v-if="profile.radio.mode === 'rssi' && profile.radio.channels && profile.radio.channels.length > 1">
+        <label class="me-3 my-label">Measures</label>
         <div class="input-group" style="display: inline-flex; max-width: 300px;">
           <input v-model="profile.radio.num_per_channel" type="range" max="255" min="1" step="1">
           <span class="xinput-group-addon">{{profile.radio.num_per_channel}} per channel</span>
         </div>
       </div>
     </fieldset>
-    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="showEvents">
-      <div class="form-group">
-        <label class="mr-3 my-label">GPIO lines</label>
+    <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showEvents">
+      <div class="mb-3">
+        <label class="me-3 my-label">GPIO lines</label>
         <input v-model="gpios" type="text" class="form-control" placeholder="gpio1 gpio2"
           style="max-width: 300px; display: inline-block"
           :class="{'is-invalid': !gpiosValidation}">
@@ -146,8 +146,8 @@
         </small>
       </div>
     </fieldset>
-    <div class="form-group">
-      <label class="mr-3 my-label">Outputs</label>
+    <div class="mb-3">
+      <label class="me-3 my-label">Outputs</label>
       <label class="custom-control custom-checkbox custom-control-inline">
         <input name="checkbox-outputs" type="checkbox" class="custom-control-input" v-model="outputs" value="oml">
         <span class="custom-control-label">OML <small class="text-muted">(deprecated)</small></span>
@@ -161,9 +161,9 @@
         <span class="custom-control-label">Streaming <i class="fa fa-line-chart text-muted"></i></span>
       </label>
     </div>
-    <fieldset class="card bg-light pt-2 px-3 mb-3" v-if="outputs.includes('streaming')">
-      <div class="form-group">
-        <label class="mr-3 my-label">Destinations</label>
+    <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="outputs.includes('streaming')">
+      <div class="mb-3">
+        <label class="me-3 my-label">Destinations</label>
         <multiselect v-model="streaming.destinations"
           placeholder="select destinations"
           :options="destinationOptions"
@@ -183,8 +183,8 @@
           <router-link :to="{name: 'account', hash: '#destinations'}">My Account</router-link>.
         </small>
       </div>
-      <div class="form-group">
-        <label class="mr-3 my-label">Period</label>
+      <div class="mb-3">
+        <label class="me-3 my-label">Period</label>
         <div class="input-group" style="display: inline-flex; max-width: 300px;">
           <input v-model.number="streaming.period" type="number" class="form-control"
             :min="minStreamPeriod" max="3600000" step="1"
@@ -198,12 +198,12 @@
         </div>
       </div>
     </fieldset>
-    <div class="form-group">
+    <div class="mb-3">
       <!-- <button class="btn" type="submit">Back</button> -->
       <button class="btn btn-success" type="submit">Save profile</button>
     </div>
 
-    <!-- <div class="form-group">
+    <!-- <div class="mb-3">
       <label class="form-control-label">Architecture</label>
       <input placeholder="Profile name" v-model="profile.profilename" name="profilename"
         class="form-control" type="text" v-validate="'required'"
@@ -423,7 +423,7 @@ export default {
   .my-label {
     width: 100px;
   }
-  /* help text under the input: label, its mr-3 margin and the space */
+  /* help text under the input: label, its me-3 margin and the space */
   .form-help {
     margin-left: calc(100px + 1rem + 4px);
   }

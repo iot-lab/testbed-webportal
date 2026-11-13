@@ -2,42 +2,42 @@
 <div class="container mt-3">
   <h4><i class="fa fa-fw fa-hourglass-half" aria-hidden="true"></i> Running experiments ({{runningExp.length}})</h4>
   <running-experiments :exp-list="runningExp"></running-experiments>
-  <div class="float-right mt-1 mb-4" v-if="showData === 'properties'">
+  <div class="float-end mt-1 mb-4" v-if="showData === 'properties'">
     <div class="dropdown d-inline-block ">
-      <button class="btn btn-light mr-1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-fw fa-download"></i> Download</button>
-      <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
-        <a class="dropdown-item" href="#" @click.prevent="downloadJson">IoT-LAB nodes properties <span class="badge badge-pill badge-info">JSON</span></a>
-        <a class="dropdown-item" href="#" @click.prevent="downloadCsv">IoT-LAB nodes  properties <span class="badge badge-pill badge-info">CSV</span></a>
+      <button class="btn btn-light me-1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-fw fa-download"></i> Download</button>
+      <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+        <a class="dropdown-item" href="#" @click.prevent="downloadJson">IoT-LAB nodes properties <span class="badge rounded-pill text-bg-info">JSON</span></a>
+        <a class="dropdown-item" href="#" @click.prevent="downloadCsv">IoT-LAB nodes  properties <span class="badge rounded-pill text-bg-info">CSV</span></a>
       </div>
     </div>
     <button v-if="isAdmin" class="btn btn-warning" @click="updateNodesProperties"><i class="fa fa-lock"></i> Update properties</button>
   </div>
   <p class="lead mb-0">Sites</p>
   <p class="mb-2" v-if="sites">
-    <span class="badge badge-pill mr-1 cursor" :class="{'badge-primary': currentSite === 'all', 'badge-secondary': currentSite !== 'all'}" @click="currentSite = 'all'">{{sites.length}} sites</span>
-    <span v-for="site in sites" class="badge badge-pill mr-1 cursor" :class="{'badge-primary': currentSite === site, 'badge-secondary': currentSite !== site}"
+    <span class="badge rounded-pill me-1 cursor" :class="{'text-bg-primary': currentSite === 'all', 'text-bg-secondary': currentSite !== 'all'}" @click="currentSite = 'all'">{{sites.length}} sites</span>
+    <span v-for="site in sites" class="badge rounded-pill me-1 cursor" :class="{'text-bg-primary': currentSite === site, 'text-bg-secondary': currentSite !== site}"
     @click="currentSite = site">{{site.site}}</span>
   </p>
   <p class="lead mb-0">Architectures</p>
   <p class="mb-2" v-if="sites">
-    <span class="badge badge-pill mr-1 cursor" :class="{'badge-primary': currentArchi === 'all', 'badge-secondary': currentArchi !== 'all'}" @click="currentArchi = 'all'">{{archis.length}} archis</span>
-    <span v-for="archi in archis" class="badge badge-pill mr-1 cursor" :class="{'badge-primary': currentArchi === archi, 'badge-secondary': currentArchi !== archi}"
+    <span class="badge rounded-pill me-1 cursor" :class="{'text-bg-primary': currentArchi === 'all', 'text-bg-secondary': currentArchi !== 'all'}" @click="currentArchi = 'all'">{{archis.length}} archis</span>
+    <span v-for="archi in archis" class="badge rounded-pill me-1 cursor" :class="{'text-bg-primary': currentArchi === archi, 'text-bg-secondary': currentArchi !== archi}"
     @click="currentArchi = archi">{{archi | formatArchi}}
-      <span class="font-weight-normal" v-if="$options.filters.formatRadio(archi)">({{archi | formatRadio}})</span>
+      <span class="fw-normal" v-if="$options.filters.formatRadio(archi)">({{archi | formatRadio}})</span>
     </span>
   </p>
   <p class="lead mb-0">Nodes</p>
   <p class="mb-2" v-if="nodes">
-    <span class="badge badge-pill mr-1 cursor" :class="(nodeFilter === null) ? 'badge-primary' : 'badge-secondary'" @click="nodeFilter = null">{{getNodes().length}} nodes</span>
-    <span class="badge badge-pill mr-1 cursor" :class="(nodeFilter === nodeFilters.alive) ? 'badge-primary' : 'badge-success'" @click="nodeFilter = nodeFilters.alive" v-if="getNodes(['Alive']).length">{{getNodes(['Alive']).length}} available</span>
-    <span class="badge badge-pill mr-1 cursor" :class="(nodeFilter === nodeFilters.busy) ? 'badge-primary' : 'badge-warning'" @click="nodeFilter = nodeFilters.busy" v-if="getNodes(['Busy']).length">{{getNodes(['Busy']).length}} busy</span>
-    <span class="badge badge-pill mr-1 cursor" :class="(nodeFilter === nodeFilters.unavailable) ? 'badge-primary' : 'badge-danger'" @click="nodeFilter = nodeFilters.unavailable" v-if="getNodes(['Absent','Suspected']).length">{{getNodes(['Absent','Suspected']).length}} unavailable</span>
-    <span class="badge badge-pill mr-1 cursor" :class="(nodeFilter === nodeFilters.dead) ? 'badge-primary' : 'badge-dark'" @click="nodeFilter = nodeFilters.dead" v-if="getNodes(['Dead']).length">{{getNodes(['Dead']).length}} dead</span>
+    <span class="badge rounded-pill me-1 cursor" :class="(nodeFilter === null) ? 'text-bg-primary' : 'text-bg-secondary'" @click="nodeFilter = null">{{getNodes().length}} nodes</span>
+    <span class="badge rounded-pill me-1 cursor" :class="(nodeFilter === nodeFilters.alive) ? 'text-bg-primary' : 'text-bg-success'" @click="nodeFilter = nodeFilters.alive" v-if="getNodes(['Alive']).length">{{getNodes(['Alive']).length}} available</span>
+    <span class="badge rounded-pill me-1 cursor" :class="(nodeFilter === nodeFilters.busy) ? 'text-bg-primary' : 'text-bg-warning'" @click="nodeFilter = nodeFilters.busy" v-if="getNodes(['Busy']).length">{{getNodes(['Busy']).length}} busy</span>
+    <span class="badge rounded-pill me-1 cursor" :class="(nodeFilter === nodeFilters.unavailable) ? 'text-bg-primary' : 'text-bg-danger'" @click="nodeFilter = nodeFilters.unavailable" v-if="getNodes(['Absent','Suspected']).length">{{getNodes(['Absent','Suspected']).length}} unavailable</span>
+    <span class="badge rounded-pill me-1 cursor" :class="(nodeFilter === nodeFilters.dead) ? 'text-bg-primary' : 'text-bg-dark'" @click="nodeFilter = nodeFilters.dead" v-if="getNodes(['Dead']).length">{{getNodes(['Dead']).length}} dead</span>
   </p>
   <p v-else>
     <i class="fa fa-spinner fa-spin fa-fw"></i>
   </p>
-  <div class="col-md-4 float-right">
+  <div class="col-md-4 float-end">
     <input type="text" class="form-control mb-3" placeholder="Search by hostname or uid" v-model="search">
   </div>
   <ul class="nav nav-tabs">
@@ -50,7 +50,7 @@
   </ul>
   <div class="row">
     <div class="col-md-8">
-      <label class="mt-2 mr-3 text-muted font-italic">Showing {{filteredNodes.length}} nodes</label>
+      <label class="mt-2 me-3 text-muted fst-italic">Showing {{filteredNodes.length}} nodes</label>
       <a href="" @click.prevent="showMap = !showMap">
         <i class="fa fa-map-o fa-fw fa-lg" aria-hidden="true"></i> view on site map <i class="fa fa-caret-down" aria-hidden="true"></i>
       </a>
@@ -59,10 +59,10 @@
   <map-3d :nodes="filteredNodes" v-model="mapNodes" :shows="showMap" v-show="showMap" @selectSite="(site) => currentSite = sites.find(s => s.site === site)"></map-3d>
   <p class="my-2" v-if="mapNodes.length" v-show="showMap">
     {{mapNodes.length | pluralize('node')}} selected:
-    <span class="badge badge-primary mr-1" v-for="node in mapNodes" :key="node.network_address">
+    <span class="badge text-bg-primary me-1" v-for="node in mapNodes" :key="node.network_address">
       {{node.network_address | stripDomain}} <span class="cursor" title="unselect" @click="unselectNode(node)">&times;</span>
     </span>
-    <a href="" class="mr-2" @click.prevent="mapNodes = []">clear all</a>
+    <a href="" class="me-2" @click.prevent="mapNodes = []">clear all</a>
     <router-link class="btn btn-sm btn-success" :to="{name: 'experiment', query: {nodes: mapNodesList}}">
       <i class="fa fa-plus" aria-hidden="true"></i> New experiment with these nodes
     </router-link>
@@ -72,7 +72,7 @@
       <tr>
         <th class="cursor" title="sort by hostname" @click="sortBy(node => node.network_address)">Node hostname</th>
         <th class="cursor text-center" title="sort by state" @click="sortBy(node => node.state)">State</th>
-        <th class="cursor" title="sort by archi" @click="sortBy(node => node.archi)">Archi <span class="text-muted font-weight-normal">(radio)</span></th>
+        <th class="cursor" title="sort by archi" @click="sortBy(node => node.archi)">Archi <span class="text-muted fw-normal">(radio)</span></th>
         <th class="cursor" title="sort by site" @click="sortBy(node => node.site)">Site</th>
         <th class="cursor text-center" title="sort by power control" @click="sortBy(node => node.power_control, reverse = true)">Power control</th>
         <th class="cursor text-center" title="sort by power consumption" @click="sortBy(node => node.power_consumption, reverse = true)">Power consumption</th>
@@ -111,14 +111,14 @@
       </tr>
     </tbody>
   </table>
-  <div class="card card-body bg-light text-center" v-if="showData === 'activity' && currentSite === 'all'">
+  <div class="card card-body bg-body-tertiary text-center" v-if="showData === 'activity' && currentSite === 'all'">
     <p class="lead mt-2">
       <i class="fa fa-fw fa-lg fa-calendar" aria-hidden="true"></i>
       Select a site to view its Gantt chart
     </p>
     <ul class="nav nav-pills justify-content-center">
       <li class="nav-item" v-for="site in sites">
-        <a class="nav-link text-capitalize bg-light" href="#" @click="currentSite = site">{{site.site}}</a>
+        <a class="nav-link text-capitalize bg-body-tertiary" href="#" @click="currentSite = site">{{site.site}}</a>
       </li>
     </ul>
   </div>

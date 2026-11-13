@@ -4,10 +4,10 @@
   <div class="row">
     <div class="col-md-3 mb-4">
       <div class="list-group" id="list-tab" role="tablist">
-        <a class="list-group-item list-group-item-action active" id="list-single-list" data-toggle="list" href="#list-single" role="tab" aria-controls="single">
+        <a class="list-group-item list-group-item-action active" id="list-single-list" data-bs-toggle="list" href="#list-single" role="tab" aria-controls="single">
           <i class="fa fa-fw fa-user" aria-hidden="true"></i> Single account
         </a>
-        <a class="list-group-item list-group-item-action" id="list-multiple-list" data-toggle="list" href="#list-multiple" role="tab" aria-controls="multiple">
+        <a class="list-group-item list-group-item-action" id="list-multiple-list" data-bs-toggle="list" href="#list-multiple" role="tab" aria-controls="multiple">
           <i class="fa fa-fw fa-users" aria-hidden="true"></i> Multiple accounts
         </a>
       </div>
@@ -18,9 +18,9 @@
 
           <form @submit.prevent="createSingle">
             <user-form :user="user" ref="user" :admin="true" :hidden="['password']"></user-form>
-            <div class="form-group">
+            <div class="mb-3">
               <button class="btn btn-success" type="submit">Create account</button>
-              <button class="btn btn-secondary ml-1" type="reset" @click="clearUser">Clear</button>
+              <button class="btn btn-secondary ms-1" type="reset" @click="clearUser">Clear</button>
             </div>
           </form>
 
@@ -31,7 +31,7 @@
           <form @submit.prevent="createMultiple">
               <div class="row">
                 <div class="col-md-6">
-                  <div class="form-group">
+                  <div class="mb-3">
                     <label class="form-control-label">Login</label>
                     <div class="input-group">
                       <input v-model="baseLogin"
@@ -48,7 +48,7 @@
                   </div>
                 </div>
                 <div class="col-6 col-lg-4">
-                  <div class="form-group">
+                  <div class="mb-3">
                     <label class="form-control-label">How many accounts?</label>
                     <div class="input-group">
                       <span class="input-group-btn">
@@ -67,9 +67,9 @@
                 </div>
               </div>
               <user-form :user="users" ref="users" :admin="true" :hidden="['firstName','lastName','email', 'password']"></user-form>
-              <div class="form-group">
+              <div class="mb-3">
                 <button class="btn btn-success" type="submit">Create accounts</button>
-                <button class="btn btn-secondary ml-1" type="reset" @click="clearUsers">Clear</button>
+                <button class="btn btn-secondary ms-1" type="reset" @click="clearUsers">Clear</button>
               </div>
           </form>
 

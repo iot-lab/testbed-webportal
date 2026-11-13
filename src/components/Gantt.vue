@@ -41,7 +41,7 @@
             </div>
 
             <div v-show="!loaded">
-              <i class="fa fa-spinner fa-spin fa-fw mr-1"></i>
+              <i class="fa fa-spinner fa-spin fa-fw me-1"></i>
               <i>loading experiments and nodes states...</i>
             </div>
 

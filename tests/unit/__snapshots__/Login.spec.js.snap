@@ -52,14 +52,14 @@ exports[`Login.vue > should have failed state after bad login 1`] = `
         Invalid username or password
       </div>
       <button
-        class="btn btn-primary btn-block"
+        class="btn btn-primary w-100"
         data-v-08aaad4e=""
         type="submit"
       >
         Log in
       </button>
       <router-link-stub
-        class="btn btn-outline-success btn-block"
+        class="btn btn-outline-success w-100"
         data-v-08aaad4e=""
         event="click"
         tag="a"
@@ -72,7 +72,7 @@ exports[`Login.vue > should have failed state after bad login 1`] = `
         data-v-08aaad4e=""
       >
         <router-link-stub
-          class="btn btn-block"
+          class="btn w-100"
           data-v-08aaad4e=""
           event="click"
           tag="a"
@@ -138,14 +138,14 @@ exports[`Login.vue > should render blank login form 1`] = `
         Invalid username or password
       </div>
       <button
-        class="btn btn-primary btn-block"
+        class="btn btn-primary w-100"
         data-v-08aaad4e=""
         type="submit"
       >
         Log in
       </button>
       <router-link-stub
-        class="btn btn-outline-success btn-block"
+        class="btn btn-outline-success w-100"
         data-v-08aaad4e=""
         event="click"
         tag="a"
@@ -158,7 +158,7 @@ exports[`Login.vue > should render blank login form 1`] = `
         data-v-08aaad4e=""
       >
         <router-link-stub
-          class="btn btn-block"
+          class="btn w-100"
           data-v-08aaad4e=""
           event="click"
           tag="a"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="form-group">
+    <div class="mb-3">
       <label class="form-control-label">Recipients <small class="text-muted">(comma separated)</small></label>
       <input v-model="mail.to" name="recipients" class="form-control" type="text"
         placeholder="Recipients" v-validate="'required'"
@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <div class="form-group">
+    <div class="mb-3">
       <label class="form-control-label">Subject</label>
       <input v-model="mail.subject" name="subject" class="form-control" type="text"
         placeholder="Subject" v-validate="'required'"
@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <div class="form-group">
+    <div class="mb-3">
       <textarea v-model="mail.message"
         name="message"
         class="form-control"

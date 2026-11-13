@@ -23,15 +23,15 @@
         <td class="nowrap" v-else>{{exp.user}}</td>
         <td class="durationProgress nowrap" :style="`text-align: center; --progress: ${experimentProgress(exp)}%`" :title="showRemaining(exp)">
           {{exp.effective_duration | humanizeDuration}}
-          <small class="text-dark">({{experimentProgress(exp)}}%)</small>
+          <small class="text-body">({{experimentProgress(exp)}}%)</small>
         </td>
         <td class="nowrap"><span class="badge badge-state" :class="exp.state | stateBadgeClass">{{exp.state}}</span></td>
         <td class="nowrap" :title="showStarted(exp)">{{exp.start_date | formatDateTime(exp.submitted_duration)}}</td>
         <td style="width: 600px">
           <div class="ellipsis ellipsis-indicator cursor" @click="toggleEllipsis">
-            <span class="text-muted nowrap mr-1" v-if="exp.nodes.length <= 1">({{exp.nodes.length}} node)</span>
-            <span class="text-muted nowrap mr-1" v-else>({{exp.nodes.length}} nodes)</span>
-            <span class="nodes mr-1" :class="{'comma': index + 1 < exp.nodes.length}"
+            <span class="text-muted nowrap me-1" v-if="exp.nodes.length <= 1">({{exp.nodes.length}} node)</span>
+            <span class="text-muted nowrap me-1" v-else>({{exp.nodes.length}} nodes)</span>
+            <span class="nodes me-1" :class="{'comma': index + 1 < exp.nodes.length}"
               v-for="(node, index) in [...exp.nodes].sort((a, b) => nodeSortByHostname(a, b))">{{node | stripDomain}}</span>
             <!-- {{exp.nodes.join(', ')}} -->
           </div>
@@ -39,7 +39,7 @@
       </tr>
     </tbody>
   </table>
-  <p class="text-muted font-italic" v-else>
+  <p class="text-muted fst-italic" v-else>
     No experiment currently running
   </p>
 

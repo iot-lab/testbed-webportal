@@ -13,7 +13,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -45,7 +45,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -82,7 +82,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -115,7 +115,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
     data-v-21e357c8=""
   >
     <div
-      class="col form-group password"
+      class="col mb-3 password"
       data-v-21e357c8=""
     >
       <label
@@ -142,7 +142,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       </div>
     </div>
     <div
-      class="col form-group"
+      class="col mb-3"
       data-v-21e357c8=""
     >
       <label
@@ -179,7 +179,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -233,7 +233,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -270,7 +270,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -302,7 +302,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -356,7 +356,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <label
@@ -383,7 +383,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
     id="motivations-help"
     style="display: none;"
@@ -429,13 +429,13 @@ exports[`UserForm.vue > should match snapshot 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <a
       aria-controls="collapseSSH"
       aria-expanded="false"
-      data-toggle="collapse"
+      data-bs-toggle="collapse"
       data-v-21e357c8=""
       href=".collapse-ssh"
       role="button"
@@ -474,7 +474,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <label
@@ -515,7 +515,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
       value="admin"
     >
       <span
-        class="badge-tag badge badge-primary"
+        class="badge-tag badge text-bg-primary"
         data-v-21e357c8=""
       >
         <span
@@ -524,7 +524,7 @@ exports[`UserForm.vue > should match snapshot 1`] = `
           
         </span>
         <span
-          class="tag-remove cursor ml-1"
+          class="tag-remove cursor ms-1"
           data-v-21e357c8=""
         >
           ×
@@ -586,7 +586,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
     data-v-21e357c8=""
   >
     <div
-      class="col form-group password"
+      class="col mb-3 password"
       data-v-21e357c8=""
     >
       <label
@@ -613,7 +613,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       </div>
     </div>
     <div
-      class="col form-group"
+      class="col mb-3"
       data-v-21e357c8=""
     >
       <label
@@ -650,7 +650,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -704,7 +704,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -741,7 +741,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -773,7 +773,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       data-v-21e357c8=""
     >
       <div
-        class="form-group"
+        class="mb-3"
         data-v-21e357c8=""
       >
         <label
@@ -827,7 +827,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <label
@@ -854,7 +854,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
     id="motivations-help"
     style="display: none;"
@@ -900,13 +900,13 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <a
       aria-controls="collapseSSH"
       aria-expanded="false"
-      data-toggle="collapse"
+      data-bs-toggle="collapse"
       data-v-21e357c8=""
       href=".collapse-ssh"
       role="button"
@@ -940,7 +940,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-21e357c8=""
   >
     <label
@@ -981,7 +981,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
       value="admin"
     >
       <span
-        class="badge-tag badge badge-primary"
+        class="badge-tag badge text-bg-primary"
         data-v-21e357c8=""
       >
         <span
@@ -990,7 +990,7 @@ exports[`UserForm.vue > should match snapshot 2 1`] = `
           
         </span>
         <span
-          class="tag-remove cursor ml-1"
+          class="tag-remove cursor ms-1"
           data-v-21e357c8=""
         >
           ×

@@ -10,19 +10,19 @@
         </div>
       </div>
       <div v-if="success" class="card border-success my-5">
-        <div class="card-header bg-success text-white"><i class="fa fa-check mr-1"></i> An email has been sent to <i>{{user.email}}</i></div>
+        <div class="card-header bg-success text-white"><i class="fa fa-check me-1"></i> An email has been sent to <i>{{user.email}}</i></div>
         <div class="card-body text-success">
           <h5>Check your inbox and follow the link to activate your account.</h5>
         </div>
       </div>
       <form v-else class="mb-5" @submit.prevent="signup">
-        <div class="text-right text-italic text-muted small">
+        <div class="text-end text-italic text-muted small">
           * All fields are mandatory
         </div>
 
         <user-form :user="user" ref="user" :hidden="['groups']"></user-form>
 
-        <div class="form-group">
+        <div class="mb-3">
           <vue-recaptcha ref="recaptcha" @verify="onCaptchaVerify" @expired="onCaptchaExpired"
             :sitekey="reCaptchaSitekey"
             :class="(!captcha.verified && captcha.dirty) ? 'border-danger form-control p-2' : ''">
@@ -42,8 +42,8 @@
             You must check the box and accept the terms of service.
           </div>
         </div>
-        <div class="form-group mt-3">
-          <button class="btn btn-lg btn-primary mr-1" type="submit">Sign up</button>
+        <div class="mb-3 mt-3">
+          <button class="btn btn-lg btn-primary me-1" type="submit">Sign up</button>
           <router-link :to="{name:'login'}" class="btn btn-lg btn-secondary">Login</router-link>
         </div>
       </form>

@@ -1,13 +1,13 @@
 <template>
   <div id="map">
-    <div class="card card-body bg-light text-center" v-if="nbSites > 1">
+    <div class="card card-body bg-body-tertiary text-center" v-if="nbSites > 1">
       <p class="lead mt-2">
         <i class="fa fa-map-o fa-fw fa-lg" aria-hidden="true"></i>
         Select a site to view its map
       </p>
       <ul class="nav nav-pills justify-content-center">
         <li class="nav-item" v-for="site in sites">
-          <a class="nav-link text-capitalize bg-light" href="#" @click.prevent="setSite(site)">{{site}}</a>
+          <a class="nav-link text-capitalize bg-body-tertiary" href="#" @click.prevent="setSite(site)">{{site}}</a>
         </li>
       </ul>
     </div>
@@ -16,7 +16,7 @@
     <form id="cameraInfo" class="m-2 form-inline">
       <div class="input-group input-group-sm" v-if="nbSites === 1 && siteCameras.length > 1">
         <span class="input-group-addon">View</span>
-        <select v-model="camera" class="bg-light form-control custom-select" @change="setCamera" style="padding-right: 1.65rem">
+        <select v-model="camera" class="bg-body-tertiary form-control custom-select" @change="setCamera" style="padding-right: 1.65rem">
           <option v-for="cam in cameras[site]" :value="cam" :selected="camera !== undefined && cam.name === camera.name">{{cam.name}}</option>
         </select>
       </div>

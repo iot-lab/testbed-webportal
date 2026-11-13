@@ -49,28 +49,28 @@ export const stateBadgeClass = function (value) {
     switch (value) {
       case 'Alive':
       case 'Running':
-        return 'badge-success'
+        return 'text-bg-success'
       case 'Error':
       case 'toError':
       case 'Absent':
-        return 'badge-danger'
+        return 'text-bg-danger'
       case 'Waiting':
       case 'Hold':
       case 'Finishing':
       case 'Busy':
-        return 'badge-warning'
+        return 'text-bg-warning'
       case 'Resuming':
       case 'Launching':
       case 'toLaunch':
       case 'toAckReservation':
-        return 'badge-info'
+        return 'text-bg-info'
       case 'Suspected':
       case 'Suspended':
       case 'Stopped':
-        return 'badge-dark'
+        return 'text-bg-dark'
       case 'Terminated':
       default:
-        return 'badge-secondary'
+        return 'text-bg-secondary'
     }
   }
 }

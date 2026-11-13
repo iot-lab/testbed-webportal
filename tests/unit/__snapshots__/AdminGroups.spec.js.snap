@@ -44,8 +44,8 @@ exports[`AdminGroups.vue > should match snapshot 1`] = `
   </table>
   <a
     class="btn btn-success"
-    data-target=".add-group-modal"
-    data-toggle="modal"
+    data-bs-target=".add-group-modal"
+    data-bs-toggle="modal"
     data-v-7785d5dc=""
     href=""
   >

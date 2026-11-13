@@ -2,7 +2,7 @@
 
 exports[`FilterSelect.vue > should match snapshot style 1 1`] = `
 <select
-  class="form-control form-control-sm text-capitalize mr-2 d-inline-block"
+  class="form-control form-control-sm text-capitalize me-2 d-inline-block"
   data-v-99f3e91c=""
 >
   <option
@@ -36,7 +36,7 @@ exports[`FilterSelect.vue > should match snapshot style 1 1`] = `
 
 exports[`FilterSelect.vue > should match snapshot style 2 1`] = `
 <select
-  class="form-control form-control-sm text-capitalize mr-2 d-inline-block"
+  class="form-control form-control-sm text-capitalize me-2 d-inline-block"
   data-v-99f3e91c=""
   selected="selected"
 >

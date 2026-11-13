@@ -14,7 +14,7 @@
           <td>{{dest.name}}</td>
           <td class="text-break"><small>{{dest.url}}</small></td>
           <td>{{dest.auth}}<span v-if="dest.secret_set" class="text-muted"> (secret set)</span></td>
-          <td class="text-nowrap text-right">
+          <td class="text-nowrap text-end">
             <button class="btn btn-sm btn-outline-secondary" type="button" title="Send a test point"
               :disabled="testing === dest.name" @click="testDestination(dest.name)">
               <i class="fa fa-fw" :class="testing === dest.name ? 'fa-spinner fa-spin' : 'fa-paper-plane-o'"></i>
@@ -29,28 +29,28 @@
         </tr>
       </tbody>
     </table>
-    <p v-else class="font-italic">No destination</p>
+    <p v-else class="fst-italic">No destination</p>
 
     <button class="btn btn-primary" type="button" v-if="!form" @click="newDestination">
       <i class="fa fa-plus"></i> Add a destination
     </button>
 
-    <form class="card bg-light p-3" v-if="form" @submit.prevent="saveDestination">
+    <form class="card bg-body-tertiary p-3" v-if="form" @submit.prevent="saveDestination">
       <h6>{{editing ? `Edit ${form.name}` : 'New destination'}}</h6>
-      <div class="form-group">
+      <div class="mb-3">
         <label for="dest-name">Name</label>
         <input id="dest-name" v-model.trim="form.name" class="form-control" :disabled="editing"
           :class="{'is-invalid': form.name && !nameValid}" maxlength="32" required>
         <small class="form-text text-muted">Letters, digits, '_' and '-', at most 32 characters</small>
       </div>
-      <div class="form-group">
+      <div class="mb-3">
         <label for="dest-url">Write URL</label>
         <input id="dest-url" v-model.trim="form.url" class="form-control"
           :class="{'is-invalid': form.url && !urlValid}" maxlength="2048" required
           placeholder="https://influx.example.org/api/v2/write?org=lab&bucket=iotlab">
         <small class="form-text text-muted">https:// only, without credentials: set them in the authentication</small>
       </div>
-      <div class="form-group">
+      <div class="mb-3">
         <label for="dest-auth">Authentication</label>
         <select id="dest-auth" v-model="form.auth" class="form-control" style="max-width: 300px">
           <option value="none">None</option>
@@ -59,7 +59,7 @@
           <option value="basic">Basic</option>
         </select>
       </div>
-      <div class="form-group" v-if="form.auth !== 'none'">
+      <div class="mb-3" v-if="form.auth !== 'none'">
         <label for="dest-secret">{{form.auth === 'basic' ? 'User and password' : 'Token'}}</label>
         <input id="dest-secret" v-model="form.secret" type="password" class="form-control" autocomplete="new-password"
           :class="{'is-invalid': form.secret && !secretValid}"
@@ -73,7 +73,7 @@
         <button class="btn btn-success" type="submit" :disabled="!formValid">
           {{editing ? 'Update' : 'Add'}}
         </button>
-        <button class="btn btn-secondary ml-2" type="button" @click="form = null">Cancel</button>
+        <button class="btn btn-secondary ms-2" type="button" @click="form = null">Cancel</button>
       </div>
     </form>
   </div>

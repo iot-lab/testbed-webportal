@@ -2,7 +2,7 @@
   <div>
     <div class="row">
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('firstName')">
+        <div class="mb-3" v-if="!hidden.includes('firstName')">
           <label class="form-control-label">First name</label>
           <input placeholder="First name" v-model="user.firstName" name="firstname"
             class="form-control" type="text" v-validate="'required'"
@@ -13,7 +13,7 @@
         </div>
       </div>
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('lastName')">
+        <div class="mb-3" v-if="!hidden.includes('lastName')">
           <label class="form-control-label">Last name</label>
           <input placeholder="Last name" v-model="user.lastName" name="lastname"
             class="form-control" type="text" v-validate="'required'"
@@ -26,7 +26,7 @@
     </div>
     <div class="row">
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('email')">
+        <div class="mb-3" v-if="!hidden.includes('email')">
           <label class="form-control-label">Email</label>
           <input v-model="user.email" name="email" class="form-control" type="email"
             placeholder="Academic or professional email" v-validate="'required|email|noWebMail'"
@@ -39,7 +39,7 @@
       </div>
     </div>
     <div class="row mb-5" v-if="!hidden.includes('password')">
-      <div class="col form-group password" ref="passwordGroup">
+      <div class="col mb-3 password" ref="passwordGroup">
         <label class="form-control-label">Password</label>
         <input placeholder="Password" v-model="user.password" name="password"
           class="form-control" type="password" v-validate="'required'" ref="password"
@@ -56,7 +56,7 @@
           {{ errors.first('password') }}
         </div>
       </div>
-      <div class="col form-group">
+      <div class="col mb-3">
         <label class="form-control-label">Confirm password</label>
         <input placeholder="Password" name="password_confirmation"
           data-vv-as="password" class="form-control" type="password" v-validate="'required|confirmed:password'"
@@ -68,7 +68,7 @@
     </div>
     <div class="row">
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('category')">
+        <div class="mb-3" v-if="!hidden.includes('category')">
           <label class="form-control-label">User category</label>
           <multiselect v-model="user.category"
             placeholder="Category"
@@ -86,7 +86,7 @@
         </div>
       </div>
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('organization')">
+        <div class="mb-3" v-if="!hidden.includes('organization')">
           <label class="form-control-label">Organization</label>
           <input placeholder="Organization" v-model="user.organization" name="organization"
             class="form-control" type="text" v-validate="'required'" :class="{'is-invalid': errors.has('organization') }">
@@ -98,7 +98,7 @@
     </div>
     <div class="row">
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('city')">
+        <div class="mb-3" v-if="!hidden.includes('city')">
           <label class="form-control-label">City</label>
           <input placeholder="City" v-model="user.city" name="city"
             class="form-control" type="text" v-validate="'required'" :class="{'is-invalid': errors.has('city') }">
@@ -108,7 +108,7 @@
         </div>
       </div>
       <div class="col-md">
-        <div class="form-group" v-if="!hidden.includes('country')">
+        <div class="mb-3" v-if="!hidden.includes('country')">
           <label class="form-control-label">Country</label>
           <multiselect v-model="user.country"
             placeholder="Country"
@@ -122,7 +122,7 @@
         </div>
       </div>
     </div>
-    <div class="form-group" v-if="!hidden.includes('motivations')">
+    <div class="mb-3" v-if="!hidden.includes('motivations')">
       <label class="form-control-label">Motivations</label>
       <textarea v-model="user.motivations"
         name="motivations"
@@ -138,7 +138,7 @@
         {{ errors.first('motivations') }}
       </div>
     </div>
-    <div class="form-group" id="motivations-help" style="display: none">
+    <div class="mb-3" id="motivations-help" style="display: none">
       <div class="alert alert-info form-control">
         <i class="fa fa-pencil"></i> <b>Tell us about your motivations</b>
         <ul style="margin: 0">
@@ -149,8 +149,8 @@
         </ul>
       </div>
     </div>
-    <div class="form-group" v-if="!hidden.includes('sshkeys')">
-      <a data-toggle="collapse" href=".collapse-ssh" role="button" aria-expanded="false" aria-controls="collapseSSH">
+    <div class="mb-3" v-if="!hidden.includes('sshkeys')">
+      <a data-bs-toggle="collapse" href=".collapse-ssh" role="button" aria-expanded="false" aria-controls="collapseSSH">
         <label class="form-control-label" v-if="mode === 'edit'">
           <i class="fa fa-caret-right"></i> SSH keys
         </label>
@@ -163,7 +163,7 @@
         {{ errors.first('motivations') }}
       </div>
     </div>
-    <div class="form-group" v-if="!hidden.includes('groups')">
+    <div class="mb-3" v-if="!hidden.includes('groups')">
       <label class="form-control-label">User groups</label>
       <multiselect v-model="user.groups"
                     placeholder="Groups"
@@ -176,9 +176,9 @@
                     :show-labels="false"
                     :class="{'mymultiselect': true}">
         <template slot="tag" slot-scope="props">
-          <span class="badge-tag badge" :class="props.option === 'admin' ? 'badge-warning' : 'badge-primary'">
+          <span class="badge-tag badge" :class="props.option === 'admin' ? 'text-bg-warning' : 'text-bg-primary'">
             <span>{{props.option}}</span>
-            <span class="tag-remove cursor ml-1" @click="props.remove(props.option)">&times;</span>
+            <span class="tag-remove cursor ms-1" @click="props.remove(props.option)">&times;</span>
           </span>
         </template>
         <template slot="option" slot-scope="props">
@@ -300,7 +300,7 @@ export default {
 
   computed: {
     passwordPolicy () {
-      return '<h6>Password Policy</h6><ul class="pl-3 mb-0"><li>one upper case letter [A-Z]</li><li>three lower case letters [a-z]</li><li>one digit [0-9]</li><li>one special character [!@#$%^&*_=+-/]</li><li>minimum length of eight characters</li></ul>'
+      return '<h6>Password Policy</h6><ul class="ps-3 mb-0"><li>one upper case letter [A-Z]</li><li>three lower case letters [a-z]</li><li>one digit [0-9]</li><li>one special character [!@#$%^&*_=+-/]</li><li>minimum length of eight characters</li></ul>'
     },
   },
 }

@@ -11,21 +11,21 @@ exports[`AdminExperiments.vue > should match snapshot 1`] = `
   </h4>
   <p>
     <span
-      class="badge badge-pill badge-success"
+      class="badge rounded-pill text-bg-success"
     >
       ?
     </span>
      Running
     
     <span
-      class="badge badge-pill badge-warning"
+      class="badge rounded-pill text-bg-warning"
     >
       ?
     </span>
      Scheduled
     
     <span
-      class="badge badge-pill badge-dark"
+      class="badge rounded-pill text-bg-dark"
     >
       ?
     </span>
@@ -42,7 +42,7 @@ exports[`AdminExperiments.vue > should match snapshot 1`] = `
   />
   <!---->
   <i
-    class="fa fa-spinner fa-spin fa-fw mr-1"
+    class="fa fa-spinner fa-spin fa-fw me-1"
   />
   <i>
     loading experiments

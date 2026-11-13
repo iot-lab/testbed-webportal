@@ -95,7 +95,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
     >
       State 
       <span
-        class="badge badge-secondary"
+        class="badge text-bg-secondary"
         data-v-cc09e04f=""
       >
         Terminated
@@ -295,7 +295,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
         data-v-cc09e04f=""
       >
         <div
-          class="modal-header bg-light"
+          class="modal-header bg-body-tertiary"
           data-v-cc09e04f=""
         >
           <h5
@@ -307,7 +307,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
           <button
             aria-label="Close"
             class="close"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-cc09e04f=""
             type="button"
           >
@@ -355,7 +355,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
         >
           <button
             class="btn btn-secondary"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-cc09e04f=""
             type="button"
           >
@@ -389,7 +389,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
         data-v-cc09e04f=""
       >
         <div
-          class="modal-header bg-light"
+          class="modal-header bg-body-tertiary"
           data-v-cc09e04f=""
         >
           <h5
@@ -401,7 +401,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
           <button
             aria-label="Close"
             class="close"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-cc09e04f=""
             type="button"
           >
@@ -429,7 +429,7 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
         >
           <button
             class="btn btn-secondary"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-cc09e04f=""
             type="button"
           >

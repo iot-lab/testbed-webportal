@@ -28,7 +28,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="profile"
           class="list-group-item list-group-item-action active"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-profile"
           id="list-profile-list"
           role="tab"
@@ -42,7 +42,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="password"
           class="list-group-item list-group-item-action"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-password"
           id="list-password-list"
           role="tab"
@@ -56,7 +56,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="sshkeys"
           class="list-group-item list-group-item-action"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-sshkeys"
           id="list-sshkeys-list"
           role="tab"
@@ -70,7 +70,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="destinations"
           class="list-group-item list-group-item-action"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-destinations"
           id="list-destinations-list"
           role="tab"
@@ -84,7 +84,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="delete"
           class="list-group-item list-group-item-action"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-delete"
           id="list-delete-list"
           role="tab"
@@ -98,7 +98,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
         <a
           aria-controls="mailing"
           class="list-group-item list-group-item-action"
-          data-toggle="list"
+          data-bs-toggle="list"
           href="#list-mailing"
           id="list-mailing-list"
           role="tab"
@@ -133,10 +133,10 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
           </h5>
           <form>
             <div
-              class="form-group"
+              class="mb-3"
             >
               <span
-                class="lead text-muted mr-1"
+                class="lead text-muted me-1"
               >
                 
               </span>
@@ -147,10 +147,10 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
               user="[object Object]"
             />
             <div
-              class="form-group"
+              class="mb-3"
             >
               <button
-                class="btn btn-success mr-1"
+                class="btn btn-success me-1"
                 type="submit"
               >
                 Update profile
@@ -184,7 +184,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
               class="col-md-5"
             >
               <div
-                class="form-group"
+                class="mb-3"
               >
                 <label
                   class="form-control-label"
@@ -208,7 +208,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
                 </div>
               </div>
               <div
-                class="form-group"
+                class="mb-3"
               >
                 <label
                   class="form-control-label"
@@ -232,7 +232,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
                 </div>
               </div>
               <div
-                class="form-group"
+                class="mb-3"
               >
                 <label
                   class="form-control-label"
@@ -276,7 +276,7 @@ exports[`UserAccount.vue > should match snapshot 1`] = `
                     Password Policy
                   </h6>
                   <ul
-                    class="pl-3 mb-0"
+                    class="ps-3 mb-0"
                   >
                     <li>
                       one upper case letter [A-Z]

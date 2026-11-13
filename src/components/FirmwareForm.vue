@@ -1,6 +1,6 @@
 <template>
   <form @submit.prevent="saveFirmware" class="mt-3">
-    <div class="form-group">
+    <div class="mb-3">
       <label>File</label>
       <div v-if="firmware.filename" class="mb-2">
         <a href="#" @click.prevent="download"><i class="fa fa-download"></i> {{firmware.filename}}</a>
@@ -10,22 +10,22 @@
         <label class="custom-file-label" for="inputGroupFile01">Choose file</label>
       </div>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <label>Identifier</label>
       <input v-model="firmwareForm.name" v-validate="'required|alpha_dash'" class="form-control" type="text" name="name" placeholder="Unique identifier name" :class="{'is-invalid': errors.has('name') }" :disabled="readOnly">
       <div class="invalid-feedback" v-show="errors.has('name')">
         {{ errors.first('name') }}
       </div>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <label>Description <span class="text-muted">(optional)</span></label>
       <textarea v-model="firmwareForm.description" class="form-control" rows="3" name="description" placeholder="Description" :disabled="readOnly"></textarea>
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <label>Operating system <span class="text-muted">(optional)</span></label>
       <input v-model="firmwareForm.os" class="form-control" type="text" name="os" placeholder="OS" :disabled="readOnly">
     </div>
-    <div class="form-group">
+    <div class="mb-3">
       <label>Architecture <span class="text-muted">(optional)</span></label>
       <multiselect v-model="firmwareForm.archi"
         :disabled="readOnly"
@@ -34,7 +34,7 @@
         :class="{'mymultiselect': true}">
       </multiselect>
     </div>
-    <div class="form-group" v-if="!readOnly">
+    <div class="mb-3" v-if="!readOnly">
       <button class="btn btn-success" type="submit">Save</button>
     </div>
   </form>

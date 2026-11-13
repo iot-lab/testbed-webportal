@@ -12,13 +12,13 @@
       <li v-if="experiment.stop_date !== '1970-01-01T00:00:00Z'">Stopped <b>{{experiment.stop_date | formatDateTimeSec}}</b></li>
       <li v-if="experiment.state !== 'Running'">
         Duration <b>{{experiment.submitted_duration | humanizeDuration}}</b>
-        <span class="ml-1" v-if="experiment.effective_duration && experiment.effective_duration < experiment.submitted_duration">(stopped after {{experiment.effective_duration | humanizeDuration}})</span>
+        <span class="ms-1" v-if="experiment.effective_duration && experiment.effective_duration < experiment.submitted_duration">(stopped after {{experiment.effective_duration | humanizeDuration}})</span>
       </li>
       <li v-if="experiment.state === 'Running'">
         Duration
         <div class="d-inline-block px-3 durationProgress" :style="`text-align: center; --progress: ${experimentProgress}%`" :title="showRemaining">
           {{expDuration | humanizeDuration}}
-          <small class="text-dark">({{experimentProgress}}%)</small>
+          <small class="text-body">({{experimentProgress}}%)</small>
         </div>
         of <b>{{experiment.submitted_duration | humanizeDuration}}</b>
       </li>
@@ -26,7 +26,7 @@
       <li>State <span class="badge" :class="experiment.state | stateBadgeClass">{{experiment.state}}</span></li>
     </ul>
     <template v-if="experiment.user === currentUser">
-      <a href="" class="btn btn-sm btn-outline-danger mb-3 mr-1" @click.prevent="stopExperiment(id)"
+      <a href="" class="btn btn-sm btn-outline-danger mb-3 me-1" @click.prevent="stopExperiment(id)"
         v-if="states.stoppable.includes(experiment.state)">
         <template v-if="experiment.state === 'Running'">
           <i class="fa fa-stop-circle"></i> Stop
@@ -35,7 +35,7 @@
           <i class="fa fa-ban"></i> Cancel
         </template>
       </a>
-      <a href="" class="btn btn-sm btn-outline-secondary mb-3 mr-1" @click.prevent="reloadExperiment(id)"
+      <a href="" class="btn btn-sm btn-outline-secondary mb-3 me-1" @click.prevent="reloadExperiment(id)"
         v-if="states.completed.includes(experiment.state)">
         <i class="fa fa-refresh"></i> Restart
       </a>
@@ -45,13 +45,13 @@
       <a href="" class="btn btn-sm btn-outline-secondary mb-3" @click.prevent="downloadExperiment(id)">
         <i class="fa fa-download"></i> Download
       </a>
-      <div v-if="showNodesCommands" class="float-right">
-        <button class="btn btn-light btn-sm dropdown-toggle cursor disabled" type="button" data-toggle="popover" v-show="selectedNodes.length === 0" data-placement="right"
-          data-content="<i class='fa fa-fw fa-lg fa-exclamation-circle text-warning'></i> Select nodes first">
+      <div v-if="showNodesCommands" class="float-end">
+        <button class="btn btn-light btn-sm dropdown-toggle cursor disabled" type="button" data-bs-toggle="popover" v-show="selectedNodes.length === 0" data-bs-placement="right"
+          data-bs-content="<i class='fa fa-fw fa-lg fa-exclamation-circle text-warning'></i> Select nodes first">
           <i class="fa fa-wrench text-dark"></i> Actions on selected nodes
         </button>
         <div class="dropdown" v-show="selectedNodes.length">
-          <button class="btn btn-light btn-sm dropdown-toggle cursor" type="button" id="actionMenuBtn" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <button class="btn btn-light btn-sm dropdown-toggle cursor" type="button" id="actionMenuBtn" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fa fa-wrench text-dark"></i> Actions on {{selectedNodes.length | pluralize('node')}}
           </button>
           <div class="dropdown-menu" aria-labelledby="actionMenuBtn">
@@ -60,12 +60,12 @@
             <a class="dropdown-item" href="#" @click.prevent="sendCmd('reset')"><i class="fa fa-fw fa-refresh"></i> Reset</a>
             <li class="dropdown-divider"></li>
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('flash-idle')"><i class="fa fa-fw fa-eraser"></i> Flash idle firmware</a> -->
-            <a v-if="hasFlashableNodes" class="dropdown-item" href="#" data-toggle="modal" data-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
+            <a v-if="hasFlashableNodes" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target=".firmware-modal"><i class="fa fa-fw fa-microchip"></i> Flash firmware</a>
             <!-- <li class="dropdown-divider"></li> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-start')"><i class="fa fa-fw fa-step-forward"></i> Start debug</a> -->
             <!-- <a class="dropdown-item" href="#" @click.prevent="sendCmd('debug-stop')"><i class="fa fa-fw fa-stop"></i> Stop debug</a> -->
             <li class="dropdown-divider"></li>
-            <a class="dropdown-item" href="#" data-toggle="modal" data-target=".monitoring-modal"><i class="fa fa-fw fa-thermometer"></i> Update monitoring</a>
+            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target=".monitoring-modal"><i class="fa fa-fw fa-thermometer"></i> Update monitoring</a>
           </div>
         </div>
       </div>
@@ -108,13 +108,13 @@
                 <button v-if="canReset(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Reset'" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node; sendCmd('reset')">
                   <i class="fa fa-fw fa-refresh"></i>
                 </button>
-                <button v-if="canFlash(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Flash firmware'" data-toggle="modal" data-target=".firmware-modal" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node">
+                <button v-if="canFlash(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Flash firmware'" data-bs-toggle="modal" data-bs-target=".firmware-modal" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node">
                   <i class="fa fa-fw fa-microchip"></i>
                 </button>
-                <button v-if="hasProfile(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Update monitoring'" data-toggle="modal" data-target=".monitoring-modal" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node">
+                <button v-if="hasProfile(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Update monitoring'" data-bs-toggle="modal" data-bs-target=".monitoring-modal" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node">
                   <i class="fa fa-fw fa-thermometer"></i>
                 </button>
-                <!-- <button class="btn btn-sm border-0 btn-outline-dark" data-toggle="button" aria-pressed="false" v-tooltip:top="'Open Terminal'" @click="toggleTerminal(node)"> -->
+                <!-- <button class="btn btn-sm border-0 btn-outline-dark" data-bs-toggle="button" aria-pressed="false" v-tooltip:top="'Open Terminal'" @click="toggleTerminal(node)"> -->
                 <button v-if="hasSerial(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Open Terminal'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleTerminal(node)">
                   <i class="fa fa-fw fa-terminal"></i>
                 </button>
@@ -124,7 +124,7 @@
                 <button v-if="hasSniffer(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Radio sniffer'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleSniffer(node)">
                   <i class="fa fa-fw fa-rss"></i>
                 </button>
-                <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-toggle="button" aria-pressed="false" v-tooltip:top="'Video'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
+                <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-bs-toggle="button" aria-pressed="false" v-tooltip:top="'Video'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
                   <i class="fa fa-fw fa-video-camera"></i>
                 </button>
               </div>
@@ -151,9 +151,9 @@
     <div class="modal fade firmware-modal" tabindex="-1" role="dialog" aria-labelledby="firmwareModal" aria-hidden="true">
       <div class="modal-dialog modal-lg">
         <div class="modal-content">
-          <div class="modal-header bg-light">
+          <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title">Select firmware</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -166,7 +166,7 @@
             <firmware-list :archi="selectedArchis.concat([undefined])" :select="true" @select="fw => flashResourcesFirmware(fw)"></firmware-list>
           </div>
           <div class="modal-footer dborder-0 dbg-light">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             <button type="button" class="btn btn-primary" @click.prevent="flashFirmware('firmwareFile')">Flash</button>
           </div>
         </div>
@@ -176,9 +176,9 @@
     <div class="modal fade monitoring-modal" tabindex="-1" role="dialog" aria-labelledby="monitoringModal" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
-          <div class="modal-header bg-light">
+          <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title">Select monitoring</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -186,7 +186,7 @@
             <monitoring-list :archi="selectedArchis[0]" :select="true" @select="profile => updateMonitoring(profile)"></monitoring-list>
           </div>
           <div class="modal-footer dborder-0 dbg-light">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
           </div>
         </div>
       </div>
@@ -306,7 +306,7 @@ export default {
     await this.getExperiment(this.id)
     this.profiles = (await iotlab.getMonitoringProfiles().catch(() => [])) || []
     this.$nextTick(function () {
-      $('[data-toggle="popover"]').popover({
+      $('[data-bs-toggle="popover"]').popover({
         trigger: 'focus',
         html: true,
       })
@@ -393,7 +393,7 @@ export default {
     nodeOrAlias (node) {
       if (typeof node === 'string') return node
       // else it's an alias
-      return `<span class="badge badge-info">${this.$options.filters.formatArchiRadio(node.properties.archi)} ${node.properties.mobile ? '(mobile)' : ''} @ ${node.properties.site}</span> x ${node.nbnodes} `
+      return `<span class="badge text-bg-info">${this.$options.filters.formatArchiRadio(node.properties.archi)} ${node.properties.mobile ? '(mobile)' : ''} @ ${node.properties.site}</span> x ${node.nbnodes} `
     },
     getUid (node) {
       let n = this.nodes.find((n) => n.network_address === node)

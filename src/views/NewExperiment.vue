@@ -3,20 +3,20 @@
   <h2 class="mb-4 d-none d-sm-block d-md-none">New experiment</h2>
   <div id="accordion" role="tablist">
     <div class="card">
-      <div class="card-header pl-3" role="tab" id="headingZero">
-        <a data-toggle="collapse" href="#collapseZero" aria-expanded="true" aria-controls="collapseZero" class="text-dark">
+      <div class="card-header ps-3" role="tab" id="headingZero">
+        <a data-bs-toggle="collapse" href="#collapseZero" aria-expanded="true" aria-controls="collapseZero" class="text-body">
           <h6 class="mb-0"><i class="fa fa-fw fa-clock-o" aria-hidden="true"></i> Schedule
-            <span class="text-muted font-weight-normal font-size-sm float-right">
+            <span class="text-muted fw-normal font-size-sm float-end">
               <i class="fa fa-clock-o" aria-hidden="true"></i> {{duration}} {{ durationMultiplier == 1 ? 'min' : 'hours'}}, {{scheduleText}}
             </span>
           </h6>
         </a>
       </div>
 
-      <div id="collapseZero" class="collapse show" role="tabpanel" aria-labelledby="headingZero" data-parent="#accordion">
+      <div id="collapseZero" class="collapse show" role="tabpanel" aria-labelledby="headingZero" data-bs-parent="#accordion">
         <div class="card-body">
-          <div class="form-group">
-            <label class="lead mr-3 my-label">Name</label>
+          <div class="mb-3">
+            <label class="lead me-3 my-label">Name</label>
             <input v-model="name" type="text" class="form-control" placeholder="New experiment" autofocus
               style="max-width: 300px; display: inline-block"
               :class="{'is-invalid': !nameValidation}">
@@ -24,8 +24,8 @@
               Invalid name. Only alphanumeric characters allowed [0-9A-Za-z_]
             </div>
           </div>
-          <div class="form-group">
-            <label class="lead mr-3 my-label">Duration</label>
+          <div class="mb-3">
+            <label class="lead me-3 my-label">Duration</label>
             <div class="input-group" style="display: inline-flex; max-width: 300px;">
               <input type="number" class="form-control" min="1" v-model="duration">
               <div class="input-group-append">
@@ -34,45 +34,45 @@
               </div>
             </div>
           </div>
-          <div class="form-group">
-            <label class="lead mr-3 my-label">Start</label>
+          <div class="mb-3">
+            <label class="lead me-3 my-label">Start</label>
             <label class="custom-control custom-control-inline custom-radio">
               <input id="radioStacked1" name="radio-stacked" type="radio" class="custom-control-input" v-model="start" value="asap">
               <span class="custom-control-label">As soon as possible</span>
             </label>
-            <label class="custom-control custom-control-inline custom-radio mr-0">
+            <label class="custom-control custom-control-inline custom-radio me-0">
               <input id="radioStacked2" name="radio-stacked" type="radio" class="custom-control-input" v-model="start" value="scheduled" @click="startScheduled">
               <span class="custom-control-label">Scheduled</span>
             </label>
           </div>
-          <div class="form-group" v-show="start == 'scheduled'">
-            <label class="lead mr-3 my-label"></label>
+          <div class="mb-3" v-show="start == 'scheduled'">
+            <label class="lead me-3 my-label"></label>
             <input type="text" class="form-control datetimepicker-input" id="datetimepicker1" data-toggle="datetimepicker" data-target="#datetimepicker1" style="max-width: 300px; display: inline-block" placeholder="">
           </div>
         </div>
       </div>
     </div>
     <div class="card">
-      <div class="card-header pl-3" role="tab" id="headingOne">
-        <a data-toggle="collapse" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne" class="collapsed text-dark" @click="refreshNodes">
-          <h6 class="mb-0"><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> Nodes <span class="badge float-right" :class="nodeCount ? 'badge-info' : 'badge-secondary' ">{{nodeCount}}</span></h6>
+      <div class="card-header ps-3" role="tab" id="headingOne">
+        <a data-bs-toggle="collapse" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne" class="collapsed text-body" @click="refreshNodes">
+          <h6 class="mb-0"><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> Nodes <span class="badge float-end" :class="nodeCount ? 'text-bg-info' : 'text-bg-secondary' ">{{nodeCount}}</span></h6>
         </a>
       </div>
 
-      <div id="collapseOne" class="collapse" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
-          <ul class="nav nav-tabs pt-2 font-size-sm bg-light">
+      <div id="collapseOne" class="collapse" role="tabpanel" aria-labelledby="headingOne" data-bs-parent="#accordion">
+          <ul class="nav nav-tabs pt-2 font-size-sm bg-body-tertiary">
             <li class="nav-item">
               <!-- <a class="nav-link disabled px-1"></a> -->
-              <span class="nav-link disabled text-dark fdont-weight-bold">Select by</span>
+              <span class="nav-link disabled text-body fdont-weight-bold">Select by</span>
             </li>
             <li class="nav-item" v-tooltip:top="'Select sets of nodes with the same properties'">
-              <a class="nav-link active" id="list-byprop-list" data-toggle="list" href="#list-byprop" role="tab" aria-controls="byprop" @click="setMode('byprop')"> node properties </a>
+              <a class="nav-link active" id="list-byprop-list" data-bs-toggle="list" href="#list-byprop" role="tab" aria-controls="byprop" @click="setMode('byprop')"> node properties </a>
             </li>
             <li class="nav-item" v-tooltip:top="'Select nodes from list or map'">
-              <a class="nav-link" id="list-byname-list" ref="byNameTab" data-toggle="list" href="#list-byname" role="tab" aria-controls="byname" @click="setMode('byname'); refreshNodes()"> host name / map </a>
+              <a class="nav-link" id="list-byname-list" ref="byNameTab" data-bs-toggle="list" href="#list-byname" role="tab" aria-controls="byname" @click="setMode('byname'); refreshNodes()"> host name / map </a>
             </li>
             <li class="nav-item" v-tooltip:top="'Select nodes with given ids'">
-              <a class="nav-link" id="list-byid-list" data-toggle="list" href="#list-byid" role="tab" aria-controls="byid" @click="setMode('byid'); refreshNodes()"> node id </a>
+              <a class="nav-link" id="list-byid-list" data-bs-toggle="list" href="#list-byid" role="tab" aria-controls="byid" @click="setMode('byid'); refreshNodes()"> node id </a>
             </li>
           </ul>
         <div class="py-3 card-body">
@@ -102,9 +102,9 @@
                 </filter-select>
               </div>
               <div class="d-md-flex flex-row mt-3" style="align-items: center;">
-                <multiselect v-model="currentNodes" :options="filteredNodes" :multiple="true" :close-on-select="false" :clear-on-select="false" :hide-selected="true" :preserve-search="true" :placeholder="searchNodesPlaceholder" label="network_address" track-by="network_address" class="multiselect-nodes mr-1">
+                <multiselect v-model="currentNodes" :options="filteredNodes" :multiple="true" :close-on-select="false" :clear-on-select="false" :hide-selected="true" :preserve-search="true" :placeholder="searchNodesPlaceholder" label="network_address" track-by="network_address" class="multiselect-nodes me-1">
                   <template slot="tag" slot-scope="props">
-                    <span class="badge-tag badge badge-primary">
+                    <span class="badge-tag badge text-bg-primary">
                       <span>{{props.option.network_address | stripDomain}}</span>
                       <span class="tag-remove cursor" @click="props.remove(props.option)">&times;</span>
                     </span>
@@ -112,8 +112,8 @@
                   <template slot="option" slot-scope="props">
                     <div class="option__desc">
                       <span class="option__title">{{props.option.network_address}}</span>
-                      <span class="float-right badge badge-tag badge-secondary" :class="props.option.archi">{{props.option.archi}}</span>
-                      <span class="float-right badge badge-tag" :class="props.option.state | stateBadgeClass">{{props.option.state}}</span>
+                      <span class="float-end badge badge-tag text-bg-secondary" :class="props.option.archi">{{props.option.archi}}</span>
+                      <span class="float-end badge badge-tag" :class="props.option.state | stateBadgeClass">{{props.option.state}}</span>
                     </div>
                   </template>
                 </multiselect>
@@ -137,11 +137,11 @@
                 <filter-select title="Architecture" v-model="filterArchi"
                   :items="sortedArchis4Site">
                 </filter-select>
-                <input id="nodeIds" v-model="nodeIds" class="form-control form-control-sm mr-2" type="text" placeholder="IDs (e.g. 1-5+7)"
-                  data-toggle="popover"
-                  data-placement="bottom"
-                  data-title="Available node ids"
-                  :data-content="nodeIdsInfo"
+                <input id="nodeIds" v-model="nodeIds" class="form-control form-control-sm me-2" type="text" placeholder="IDs (e.g. 1-5+7)"
+                  data-bs-toggle="popover"
+                  data-bs-placement="bottom"
+                  data-bs-title="Available node ids"
+                  :data-bs-content="nodeIdsInfo"
                 >
                 <button class="btn btn-sm btn-success" @click="expandNodeIds"><i class="fa fa-plus" aria-hidden="true"></i> Add to experiment</button>
               </div>
@@ -153,13 +153,13 @@
       <div v-if="selectedNodes.length" v-show="mode !== 'byprop'" class="card-body font-size-sm" style="background: #22222222">
         <p class="mb-0 font-size-1">{{selectedNodes.length}} nodes selected: <a href="" @click.prevent="clearAllNodes">clear all</a></p>
         <div style="margin-top: 0.35rem" v-for="(group, index) in selectedNodeGroups">
-          <span class="badge badge-info badge-tag" v-for="node in group.nodes" :class="{'badge-even': index % 2}">
+          <span class="badge text-bg-info badge-tag" v-for="node in group.nodes" :class="{'badge-even': index % 2}">
             <span>{{node.network_address | stripDomain}}</span> <span class="tag-remove cursor" @click="removeNode(node)">&times;</span>
           </span>
-          <span class="badge badge-light badge-tag cursor" v-if="group.hasFirmware" data-toggle="dropdown" v-tooltip:top="'Add firmware'">
+          <span class="badge text-bg-light badge-tag cursor" v-if="group.hasFirmware" data-bs-toggle="dropdown" v-tooltip:top="'Add firmware'">
             <i class="fa fa-microchip text-dark"></i> <span class="mx-1" v-if="group.firmware.name" v-html="$options.filters.md5Tag(group.firmware.name)"></span> <span v-if="group.firmware.name" class="tag-remove cursor" @click.stop="group.firmware = {name:undefined}">&times;</span>
           </span>
-          <div class="dropdown-menu dropdown-menu-right">
+          <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
               <p class="lead">Assign a firmware <span class="text-muted">(upload or select from list)</span></p>
               <div class="custom-file mb-2">
@@ -171,10 +171,10 @@
             </div>
           </div>
           <span v-if="group.hasImage">
-            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
               <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
             </span>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
                 <p class="lead">Boot an open Linux image</p>
                 <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
@@ -188,17 +188,17 @@
             </div>
           </span>
           <span>
-            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
               <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
             </span>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
                 <p class="lead">Assign a monitoring profile</p>
                 <monitoring-list :archi="group.archi" :select="true" @select="profile => { group.monitoring = profile }"></monitoring-list>
               </div>
             </div>
           </span>
-          <span class="badge badge-light badge-tag tag-remove cursor"
+          <span class="badge text-bg-light badge-tag tag-remove cursor"
             @click="hideTooltip(); group.nodes.map(node => removeNode(node))"
             v-tooltip:top="`Clear ${group.nodes.length} nodes`"><i class="fa fa-trash-o"></i></span>
         </div>
@@ -207,12 +207,12 @@
       <div v-if="selectedProps.length" v-show="mode === 'byprop'" class="card-body font-size-sm" style="background: #22222222">
         <p class="mb-0 font-size-1">{{nodeCount}} nodes selected: <a href="" @click.prevent="clearAllNodes">clear all</a></p>
         <div style="margin-top: 0.35rem" v-for="(p, index) in selectedProps">
-          <span class="badge badge-info badge-tag"> {{p.prop.properties.archi | formatArchiRadio}} @ {{p.prop.properties.site}}</span>
+          <span class="badge text-bg-info badge-tag"> {{p.prop.properties.archi | formatArchiRadio}} @ {{p.prop.properties.site}}</span>
           x {{p.prop.nbnodes}}
-          <span class="badge badge-light badge-tag cursor" v-if="p.hasFirmware" data-toggle="dropdown" v-tooltip:top="'Add firmware'">
+          <span class="badge text-bg-light badge-tag cursor" v-if="p.hasFirmware" data-bs-toggle="dropdown" v-tooltip:top="'Add firmware'">
             <i class="fa fa-microchip text-dark"></i> <span class="mx-1" v-if="p.firmware.name" v-html="$options.filters.md5Tag(p.firmware.name)"></span> <span v-if="p.firmware.name" class="tag-remove cursor" @click.stop="p.firmware = {name:undefined}">&times;</span>
           </span>
-          <div class="dropdown-menu dropdown-menu-right">
+          <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
               <p class="lead">Assign a firmware <span class="text-muted">(upload or select from list)</span></p>
               <div class="custom-file mb-2">
@@ -224,10 +224,10 @@
             </div>
           </div>
           <span v-if="p.hasImage">
-            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
               <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
             </span>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
                 <p class="lead">Boot an open Linux image</p>
                 <p class="text-muted small">Public Docker Hub image, FROM the IoT-LAB image.<br>Too large or unusable: default image.</p>
@@ -241,29 +241,29 @@
             </div>
           </span>
           <span>
-            <span class="badge badge-light badge-tag cursor" data-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
               <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
             </span>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
                 <p class="lead">Assign a monitoring profile</p>
                 <monitoring-list :archi="p.archi" :select="true" @select="profile => { p.monitoring = profile }"></monitoring-list>
               </div>
             </div>
           </span>
-          <span class="badge badge-light badge-tag tag-remove cursor"
+          <span class="badge text-bg-light badge-tag tag-remove cursor"
             @click="hideTooltip(); removeProp(index)"
             v-tooltip:top="`Clear ${p.prop.nbnodes} nodes`"><i class="fa fa-trash-o"></i></span>
         </div>
       </div>
     </div>
     <!-- <div class="card">
-      <div class="card-header pl-3" role="tab" id="headingFour">
-        <a class="collapsed text-dark" data-toggle="collapse" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+      <div class="card-header ps-3" role="tab" id="headingFour">
+        <a class="collapsed text-body" data-bs-toggle="collapse" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
           <h6 class="mb-0"><i class="fa fa-fw fa-terminal" aria-hidden="true"></i> Scripts <small class="text-muted">(optional)</small></h6>
         </a>
       </div>
-      <div id="collapseFour" class="collapse" role="tabpanel" aria-labelledby="headingFour" data-parent="#accordion">
+      <div id="collapseFour" class="collapse" role="tabpanel" aria-labelledby="headingFour" data-bs-parent="#accordion">
         <div class="card-body">
           <p class="lead">Run a script on IoT-LAB frontend <span class="text-muted">(one per IoT-LAB site)</span>.</p>
           <label class="custom-file">
@@ -395,7 +395,7 @@ export default {
       this.startDate = e.date
     })
     this.$nextTick(function () {
-      $('[data-toggle="popover"]').popover({
+      $('[data-bs-toggle="popover"]').popover({
         trigger: 'focus',
         html: true,
       })
@@ -409,7 +409,7 @@ export default {
     $(document).on('click', 'span.data-ids', e => {
       this.nodeIds = e.target.textContent
     })
-    $(document).on('click', '.dropdown-menu a[data-toggle="list"]', e => {
+    $(document).on('click', '.dropdown-menu a[data-bs-toggle="list"]', e => {
       // prevent dropdown menu to close while switching tabs
       e.stopPropagation()
     })
@@ -865,7 +865,7 @@ export default {
 .tag-remove:hover {
   color: black;
 }
-.badge-light.tag-remove:hover, .badge-light .tag-remove:hover {
+.text-bg-light.tag-remove:hover, .text-bg-light .tag-remove:hover {
   color: var(--danger);
 }
 

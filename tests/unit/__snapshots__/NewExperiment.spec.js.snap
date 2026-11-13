@@ -17,15 +17,15 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
       class="card"
     >
       <div
-        class="card-header pl-3"
+        class="card-header ps-3"
         id="headingZero"
         role="tab"
       >
         <a
           aria-controls="collapseZero"
           aria-expanded="true"
-          class="text-dark"
-          data-toggle="collapse"
+          class="text-body"
+          data-bs-toggle="collapse"
           href="#collapseZero"
         >
           <h6
@@ -38,7 +38,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
              Schedule
             
             <span
-              class="text-muted font-weight-normal font-size-sm float-right"
+              class="text-muted fw-normal font-size-sm float-end"
             >
               <i
                 aria-hidden="true"
@@ -53,7 +53,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
       <div
         aria-labelledby="headingZero"
         class="collapse show"
-        data-parent="#accordion"
+        data-bs-parent="#accordion"
         id="collapseZero"
         role="tabpanel"
       >
@@ -61,10 +61,10 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
           class="card-body"
         >
           <div
-            class="form-group"
+            class="mb-3"
           >
             <label
-              class="lead mr-3 my-label"
+              class="lead me-3 my-label"
             >
               Name
             </label>
@@ -84,10 +84,10 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             </div>
           </div>
           <div
-            class="form-group"
+            class="mb-3"
           >
             <label
-              class="lead mr-3 my-label"
+              class="lead me-3 my-label"
             >
               Duration
             </label>
@@ -119,10 +119,10 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             </div>
           </div>
           <div
-            class="form-group"
+            class="mb-3"
           >
             <label
-              class="lead mr-3 my-label"
+              class="lead me-3 my-label"
             >
               Start
             </label>
@@ -143,7 +143,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
               </span>
             </label>
             <label
-              class="custom-control custom-control-inline custom-radio mr-0"
+              class="custom-control custom-control-inline custom-radio me-0"
             >
               <input
                 class="custom-control-input"
@@ -160,11 +160,11 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             </label>
           </div>
           <div
-            class="form-group"
+            class="mb-3"
             style="display: none;"
           >
             <label
-              class="lead mr-3 my-label"
+              class="lead me-3 my-label"
             />
             <input
               class="form-control datetimepicker-input"
@@ -183,15 +183,15 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
       class="card"
     >
       <div
-        class="card-header pl-3"
+        class="card-header ps-3"
         id="headingOne"
         role="tab"
       >
         <a
           aria-controls="collapseOne"
           aria-expanded="false"
-          class="collapsed text-dark"
-          data-toggle="collapse"
+          class="collapsed text-body"
+          data-bs-toggle="collapse"
           href="#collapseOne"
         >
           <h6
@@ -203,7 +203,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             />
              Nodes 
             <span
-              class="badge float-right badge-secondary"
+              class="badge float-end text-bg-secondary"
             >
               0
             </span>
@@ -213,18 +213,18 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
       <div
         aria-labelledby="headingOne"
         class="collapse"
-        data-parent="#accordion"
+        data-bs-parent="#accordion"
         id="collapseOne"
         role="tabpanel"
       >
         <ul
-          class="nav nav-tabs pt-2 font-size-sm bg-light"
+          class="nav nav-tabs pt-2 font-size-sm bg-body-tertiary"
         >
           <li
             class="nav-item"
           >
             <span
-              class="nav-link disabled text-dark fdont-weight-bold"
+              class="nav-link disabled text-body fdont-weight-bold"
             >
               Select by
             </span>
@@ -235,7 +235,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             <a
               aria-controls="byprop"
               class="nav-link active"
-              data-toggle="list"
+              data-bs-toggle="list"
               href="#list-byprop"
               id="list-byprop-list"
               role="tab"
@@ -249,7 +249,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             <a
               aria-controls="byname"
               class="nav-link"
-              data-toggle="list"
+              data-bs-toggle="list"
               href="#list-byname"
               id="list-byname-list"
               role="tab"
@@ -263,7 +263,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
             <a
               aria-controls="byid"
               class="nav-link"
-              data-toggle="list"
+              data-bs-toggle="list"
               href="#list-byid"
               id="list-byid-list"
               role="tab"
@@ -361,7 +361,7 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
                 <multiselect-stub
                   allowempty="true"
                   blockkeys=""
-                  class="multiselect-nodes mr-1"
+                  class="multiselect-nodes me-1"
                   customlabel="[Function]"
                   deselectgrouplabel="Press enter to deselect group"
                   deselectlabel="Press enter to remove"
@@ -453,11 +453,11 @@ exports[`NewExperiment.vue > should match snapshot 1`] = `
                   value="all"
                 />
                 <input
-                  class="form-control form-control-sm mr-2"
-                  data-content="select node by ids tab"
-                  data-placement="bottom"
-                  data-title="Available node ids"
-                  data-toggle="popover"
+                  class="form-control form-control-sm me-2"
+                  data-bs-content="select node by ids tab"
+                  data-bs-placement="bottom"
+                  data-bs-title="Available node ids"
+                  data-bs-toggle="popover"
                   id="nodeIds"
                   placeholder="IDs (e.g. 1-5+7)"
                   type="text"

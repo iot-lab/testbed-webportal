@@ -6,7 +6,7 @@
              <h2>Reset your password</h2>
             <form @submit.prevent="reset">
                 <input v-model="email" type="email" placeholder="Email" class="form-control" autofocus required>
-                <button class="btn btn-primary btn-block">Reset password</button>
+                <button class="btn btn-primary w-100">Reset password</button>
             </form>
             <p class="text-center">
                 <router-link :to="{name:'signup'}">Register for an account</router-link> &#x2013;

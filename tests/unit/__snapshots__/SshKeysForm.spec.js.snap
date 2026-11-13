@@ -11,7 +11,7 @@ exports[`SshKeysForm.vue > should match snapshot 1`] = `
     >
       <a
         class="nav-link active"
-        data-toggle="tab"
+        data-bs-toggle="tab"
         href="#tab_SSH0"
       >
         
@@ -29,7 +29,7 @@ exports[`SshKeysForm.vue > should match snapshot 1`] = `
     >
       <a
         class="nav-link"
-        data-toggle="tab"
+        data-bs-toggle="tab"
         href="#tab_SSH1"
       >
         

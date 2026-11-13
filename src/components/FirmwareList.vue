@@ -1,12 +1,12 @@
 <template>
   <div>
-    <router-link :to="{name: 'newFirmware'}" class="btn btn-sm btn-outline-success float-right"><i class="fa fa-plus"></i> New firmware</router-link>
+    <router-link :to="{name: 'newFirmware'}" class="btn btn-sm btn-outline-success float-end"><i class="fa fa-plus"></i> New firmware</router-link>
     <ul class="nav nav-tabs" style="position: relative; top: 1px">
       <li class="nav-item" v-tooltip:top="'User firmwares'">
-        <a class="nav-link active" data-toggle="list" href="#userdefined" role="tab" aria-controls="userdefined" @click="filterType = 'userdefined'"> My firmwares </a>
+        <a class="nav-link active" data-bs-toggle="list" href="#userdefined" role="tab" aria-controls="userdefined" @click="filterType = 'userdefined'"> My firmwares </a>
       </li>
       <li class="nav-item" v-tooltip:top="'Predefined firmwares'">
-        <a class="nav-link" data-toggle="list" href="#predefined" role="tab" aria-controls="predefined" @click="filterType = 'predefined'"> Presets </a>
+        <a class="nav-link" data-bs-toggle="list" href="#predefined" role="tab" aria-controls="predefined" @click="filterType = 'predefined'"> Presets </a>
       </li>
     </ul>
     <table class="table table-striped table-sm">
@@ -33,7 +33,7 @@
           <td><a href="#" @click.prevent="download(firmware)" v-tooltip:bottom.html="`<i class='fa fa-download'></i> <b>${firmware.filename}</b>`"><i class="fa fa-file-o"></i></a></td>
         </tr>
         <tr v-if="store.firmwares.length === 0">
-          <td colspan="4" class="font-italic bg-light">
+          <td colspan="4" class="fst-italic bg-body-tertiary">
             <router-link :to="{name: 'newFirmware'}">upload a firmware</router-link>
           </td>
         </tr>

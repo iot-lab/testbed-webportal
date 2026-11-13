@@ -2,7 +2,7 @@
 <div class="container">
   <div class="row">
     <div class="col-md-6">
-      <button v-if="name" v-show="!readOnly" class="btn btn-sm btn-outline-danger float-right" type="button" @click="deleteFirmware">Delete</button>
+      <button v-if="name" v-show="!readOnly" class="btn btn-sm btn-outline-danger float-end" type="button" @click="deleteFirmware">Delete</button>
       <h5 v-if="name && !readOnly"><i class="fa fa-pencil"></i> Edit firmware</h5>
       <h5 v-else-if="name && readOnly"><i class="fa fa-microchip"></i> View firmware</h5>
       <h5 v-else><i class="fa fa-pencil"></i> New firmware</h5>

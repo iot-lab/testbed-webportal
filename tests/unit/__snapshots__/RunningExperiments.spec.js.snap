@@ -75,7 +75,7 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
           
           
           <small
-            class="text-dark"
+            class="text-body"
             data-v-1fc18f55=""
           >
             (0%)
@@ -86,7 +86,7 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
           data-v-1fc18f55=""
         >
           <span
-            class="badge badge-state badge-success"
+            class="badge badge-state text-bg-success"
             data-v-1fc18f55=""
           >
             Running
@@ -108,25 +108,25 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
             data-v-1fc18f55=""
           >
             <span
-              class="text-muted nowrap mr-1"
+              class="text-muted nowrap me-1"
               data-v-1fc18f55=""
             >
               (3 nodes)
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               m3-10.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               m3-12.devgrenoble
             </span>
             <span
-              class="nodes mr-1"
+              class="nodes me-1"
               data-v-1fc18f55=""
             >
               m3-13.devgrenoble
@@ -159,7 +159,7 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
           
           
           <small
-            class="text-dark"
+            class="text-body"
             data-v-1fc18f55=""
           >
             (0%)
@@ -170,7 +170,7 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
           data-v-1fc18f55=""
         >
           <span
-            class="badge badge-state badge-success"
+            class="badge badge-state text-bg-success"
             data-v-1fc18f55=""
           >
             Running
@@ -192,67 +192,67 @@ exports[`RunningExperiments.vue > should match snapshot 1`] = `
             data-v-1fc18f55=""
           >
             <span
-              class="text-muted nowrap mr-1"
+              class="text-muted nowrap me-1"
               data-v-1fc18f55=""
             >
               (10 nodes)
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-1.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-17.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-2.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-3.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-4.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-5.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-6.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-7.devgrenoble
             </span>
             <span
-              class="nodes mr-1 comma"
+              class="nodes me-1 comma"
               data-v-1fc18f55=""
             >
               a8-8.devgrenoble
             </span>
             <span
-              class="nodes mr-1"
+              class="nodes me-1"
               data-v-1fc18f55=""
             >
               a8-9.devgrenoble

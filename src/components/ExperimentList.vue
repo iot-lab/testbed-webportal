@@ -22,14 +22,14 @@
           <td :title="showEnding(exp)">{{expDate(exp) | formatDateTime}}</td>
           <td :class="{'durationProgress': showProgress(exp)}" :style="`text-align: center; --progress: ${experimentProgress(exp)}%`" :title="showRemaining(exp)">
             {{expDuration(exp) | humanizeDuration}}
-            <small class="text-dark" v-if="showProgress(exp)">({{experimentProgress(exp)}}%)</small>
+            <small class="text-body" v-if="showProgress(exp)">({{experimentProgress(exp)}}%)</small>
           </td>
           <td style="text-align: right">{{exp.nb_nodes}}</td>
           <td style="text-align: right"><span class="badge badge-state" :class="exp.state | stateBadgeClass">{{exp.state}}</span></td>
           <td>
             <div class="dropdown">
-              <button class="btn py-0 px-1 text-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
-              <div class="dropdown-menu dropdown-menu-right">
+              <button class="btn py-0 px-1 text-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+              <div class="dropdown-menu dropdown-menu-end">
                 <router-link class="dropdown-item" :to="{name: 'experimentDetails', params: { id: exp.id }}">
                   <i class="fa fa-fw fa-eye"></i> View details
                 </router-link>
@@ -61,17 +61,17 @@
           </td>
         </tr>
         <tr v-show="!spinner && experiments.length === 0">
-          <td colspan="7" class="font-italic">No items to display</td>
+          <td colspan="7" class="fst-italic">No items to display</td>
         </tr>
       </tbody>
       <tfoot v-if="total > experiments.length && !spinner">
         <tr>
-          <td colspan="7" class="font-italic cursor btn-link" @click="loadMore(step)">Load more...</td>
+          <td colspan="7" class="fst-italic cursor btn-link" @click="loadMore(step)">Load more...</td>
         </tr>
       </tfoot>
     </table>
     <div v-show="spinner">
-      <i class="fa fa-spinner fa-spin fa-fw mr-1"></i>
+      <i class="fa fa-spinner fa-spin fa-fw me-1"></i>
       <i>loading experiments</i>
     </div>
   </div>

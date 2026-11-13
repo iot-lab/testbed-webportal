@@ -1,6 +1,6 @@
 <template>
   <header>
-    <nav class="navbar navbar-expand navbar-light bg-white border-bottom d-flex flex-column flex-md-row justify-content-center">
+    <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center">
       <div>
         <a class="navbar-brand" href="/">
           <img src="../assets/logo-iotlab.png" alt="FIT IoT-LAB">
@@ -23,8 +23,8 @@
           Blog
         </a>
       </div>
-      <div class="ml-md-auto" role="toolbar" v-if="auth.loggedIn">
-        <div class="btn-group mr-1" role="group" v-if="auth.isAdmin">
+      <div class="ms-md-auto" role="toolbar" v-if="auth.loggedIn">
+        <div class="btn-group me-1" role="group" v-if="auth.isAdmin">
           <router-link :to="{name:'allExperiments'}" active-class="active" role="button" class="btn btn-warning" v-tooltip:bottom="'All Experiments'">
             <i class="fa fa-flask" aria-label="All experiments"></i>
           </router-link>
@@ -51,7 +51,7 @@
           <a role="button" class="btn btn-primary" href="" @click="logout" v-tooltip:bottom="'Log out'"><i class="fa fa-sign-out" aria-label="Logout"></i></a>
         </div>
       </div>
-      <div class="navbar-nav ml-md-auto" v-else>
+      <div class="navbar-nav ms-md-auto" v-else>
         <router-link :to="{name: 'dashboard'}" role="button" class="btn btn-outline-primary">
           Access the testbed
         </router-link>

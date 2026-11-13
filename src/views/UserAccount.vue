@@ -6,12 +6,12 @@
     <div class="row">
       <div class="col-md-3 mb-4">
         <div class="list-group" id="list-tab" role="tablist">
-          <a class="list-group-item list-group-item-action active" id="list-profile-list" data-toggle="list" href="#list-profile" role="tab" aria-controls="profile"><i class="fa fa-fw fa-address-card" aria-hidden="true"></i> Profile</a>
-          <a class="list-group-item list-group-item-action" id="list-password-list" data-toggle="list" href="#list-password" role="tab" aria-controls="password"><i class="fa fa-fw fa-unlock-alt" aria-hidden="true"></i> Password</a>
-          <a class="list-group-item list-group-item-action" id="list-sshkeys-list" data-toggle="list" href="#list-sshkeys" role="tab" aria-controls="sshkeys"><i class="fa fa-fw fa-key" aria-hidden="true"></i> SSH Keys</a>
-          <a class="list-group-item list-group-item-action" id="list-destinations-list" data-toggle="list" href="#list-destinations" role="tab" aria-controls="destinations"><i class="fa fa-fw fa-line-chart" aria-hidden="true"></i> Streaming destinations</a>
-          <a class="list-group-item list-group-item-action" id="list-delete-list" data-toggle="list" href="#list-delete" role="tab" aria-controls="delete"><i class="fa fa-fw fa-trash-o" aria-hidden="true"></i> Delete account</a>
-          <a class="list-group-item list-group-item-action" id="list-mailing-list" data-toggle="list" href="#list-mailing" role="tab" aria-controls="mailing"><i class="fa fa-fw fa-envelope-o" aria-hidden="true"></i> Mailing list</a>
+          <a class="list-group-item list-group-item-action active" id="list-profile-list" data-bs-toggle="list" href="#list-profile" role="tab" aria-controls="profile"><i class="fa fa-fw fa-address-card" aria-hidden="true"></i> Profile</a>
+          <a class="list-group-item list-group-item-action" id="list-password-list" data-bs-toggle="list" href="#list-password" role="tab" aria-controls="password"><i class="fa fa-fw fa-unlock-alt" aria-hidden="true"></i> Password</a>
+          <a class="list-group-item list-group-item-action" id="list-sshkeys-list" data-bs-toggle="list" href="#list-sshkeys" role="tab" aria-controls="sshkeys"><i class="fa fa-fw fa-key" aria-hidden="true"></i> SSH Keys</a>
+          <a class="list-group-item list-group-item-action" id="list-destinations-list" data-bs-toggle="list" href="#list-destinations" role="tab" aria-controls="destinations"><i class="fa fa-fw fa-line-chart" aria-hidden="true"></i> Streaming destinations</a>
+          <a class="list-group-item list-group-item-action" id="list-delete-list" data-bs-toggle="list" href="#list-delete" role="tab" aria-controls="delete"><i class="fa fa-fw fa-trash-o" aria-hidden="true"></i> Delete account</a>
+          <a class="list-group-item list-group-item-action" id="list-mailing-list" data-bs-toggle="list" href="#list-mailing" role="tab" aria-controls="mailing"><i class="fa fa-fw fa-envelope-o" aria-hidden="true"></i> Mailing list</a>
         </div>
       </div>
       <div class="col-md-9">
@@ -20,16 +20,16 @@
 
             <h5><i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Edit your profile</h5>
             <form @submit.prevent="updateProfile">
-              <div class="form-group">
-                <span class="lead text-muted mr-1">{{auth.username}}</span>
-                <span class="badge ml-1" v-for="group in [...(user.groups || [])].sort()"
-                        :class="group === 'admin' ? 'badge-warning' : 'badge-primary'">
+              <div class="mb-3">
+                <span class="lead text-muted me-1">{{auth.username}}</span>
+                <span class="badge ms-1" v-for="group in [...(user.groups || [])].sort()"
+                        :class="group === 'admin' ? 'text-bg-warning' : 'text-bg-primary'">
                         {{group}}
                 </span>
               </div>
               <user-form :user="user" ref="user" :hidden="['sshkeys', 'groups', 'password']"></user-form>
-              <div class="form-group">
-                <button class="btn btn-success mr-1" type="submit">Update profile</button>
+              <div class="mb-3">
+                <button class="btn btn-success me-1" type="submit">Update profile</button>
                 <button class="btn btn-secondary" type="button" @click="reset">Reset</button>
               </div>
             </form>
@@ -40,7 +40,7 @@
             <h5><i class="fa fa-fw fa-unlock-alt" aria-hidden="true"></i> Change your password</h5>
             <div class="row">
               <form @submit.prevent="changePassword" class="col-md-5">
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="form-control-label">Current password</label>
                   <input v-model="pwd.old" type="password" placeholder="Type your current password" class="form-control"
                          name="current_password" data-vv-as="current password" v-validate="'required'"
@@ -49,7 +49,7 @@
                   {{ errors.first('current_password') }}
                 </div>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="form-control-label">New password</label>
                   <input v-model="pwd.new" type="password" placeholder="Choose a new password" class="form-control"
                          name="new_password" data-vv-as="new password" v-validate="'required'" ref="new_password"
@@ -58,7 +58,7 @@
                     {{ errors.first('new_password') }}
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="form-control-label">Confirm new password</label>
                   <input v-model="pwd.confirm" type="password" placeholder="Type again your new password" class="form-control"
                          name="confirm_new_password" data-vv-as="new password" v-validate="'required|confirmed:new_password'"
@@ -72,7 +72,7 @@
               <div class="col-md-6">
                 <div id="policy" class="card mt-2 border-info text-info">
                   <div class="card-body"><h6>Password Policy</h6>
-                    <ul class="pl-3 mb-0">
+                    <ul class="ps-3 mb-0">
                       <li>one upper case letter [A-Z]</li>
                       <li>three lower case letters [a-z]</li>
                       <li>one digit [0-9]</li>

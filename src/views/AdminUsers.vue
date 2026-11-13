@@ -2,24 +2,24 @@
   <div class="container mt-3">
     <h4 class="d-none d-sm-block d-md-none">Users</h4>
     <form class="form-inline my-4" @submit.prevent="search">
-      <div class="input-group mr-2">
+      <div class="input-group me-2">
         <input type="text" class="form-control" placeholder="Search for users" v-model="searchPattern">
         <div class="input-group-btn">
           <button type="submit" class="btn btn-secondary" aria-label="Search"> <i class="fa fa-search"></i> </button>
         </div>
       </div>
-      <select class="form-control custom-select mr-2" v-model="showGroup" @change="showUsers">
+      <select class="form-control custom-select me-2" v-model="showGroup" @change="showUsers">
         <option value="" disabled>Show users in group</option>
         <option v-for="group in store.groups" :value="group.name">{{group.name}}</option>
       </select>
-      <i class="fa fa-lg fa-spinner fa-spin ml-1 mr-auto" :class="spinner ? 'text-dark' : 'text-white'"></i>
-      <router-link :to="{name:'addUsers'}" class="btn btn-success mr-2"><i class="fa fa-user-plus"></i> Add Users</router-link>
-      <router-link :to="{name:'groups'}" class="btn btn-secondary mr-2"><i class="fa fa-cog"></i> Groups</router-link>
+      <i class="fa fa-lg fa-spinner fa-spin ms-1 me-auto" :class="spinner ? 'text-dark' : 'text-white'"></i>
+      <router-link :to="{name:'addUsers'}" class="btn btn-success me-2"><i class="fa fa-user-plus"></i> Add Users</router-link>
+      <router-link :to="{name:'groups'}" class="btn btn-secondary me-2"><i class="fa fa-cog"></i> Groups</router-link>
       <div class="dropdown d-inline-block">
-        <button class="btn dropdown-toggle cursor" type="button" id="actionMenuBtn" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <button class="btn dropdown-toggle cursor" type="button" id="actionMenuBtn" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           <i class="fa fa-wrench text-dark"></i> Actions on {{selectedUsers.length || ''}} users
         </button>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="actionMenuBtn">
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="actionMenuBtn">
           <a class="dropdown-item" href="#" @click.prevent="showGroupsModal('add')"><i class="fa fa-fw fa-user-plus"></i> Add groups</a>
           <a class="dropdown-item" href="#" @click.prevent="showGroupsModal('remove')"><i class="fa fa-fw fa-user-times"></i> Remove groups</a>
           <a class="dropdown-item text-danger" href="#" @click.prevent="deleteSelectedUsers"><i class="fa fa-fw fa-trash"></i> Delete users</a>
@@ -49,22 +49,22 @@
           <td :title="user.created | formatDateTime" style="white-space: nowrap">{{user.created | formatDate}}</td>
           <td>
             <a href="" class="badge"
-              :class="(user.status === 'inactive') ? 'badge-dark' : 'badge-info'"
+              :class="(user.status === 'inactive') ? 'text-bg-dark' : 'text-bg-info'"
               v-tooltip:top="(user.status === 'inactive') ? 'Activate' : 'Deactivate'"
               @click.prevent="toggleActive(user)">
               {{user.status}}
             </a>
           </td>
           <td>
-            <span class="badge mr-1" v-for="group in [...(user.groups || [])].sort()"
-              :class="group === 'admin' ? 'badge-warning' : 'badge-primary'">
+            <span class="badge me-1" v-for="group in [...(user.groups || [])].sort()"
+              :class="group === 'admin' ? 'text-bg-warning' : 'text-bg-primary'">
               {{group}}
             </span>
           </td>
           <td>
             <div class="btn-group" role="group" aria-label="User actions">
               <a href="" class="btn btn-sm border-0 btn-outline-secondary" v-tooltip:top="'Groups'"
-                data-toggle="modal" data-target=".edit-groups-modal" @click="currentUser = user; currentGroups = getCurrentGroups(user)">
+                data-bs-toggle="modal" data-bs-target=".edit-groups-modal" @click="currentUser = user; currentGroups = getCurrentGroups(user)">
                 <i class="fa fa-fw fa-user-circle"></i>
               </a>
               <router-link :to="{name: 'userExperiments', params: {username: user.login}}"
@@ -72,12 +72,12 @@
                 <i class="fa fa-fw fa-flask" @click="hideTooltip"></i>
               </router-link>
               <a href="" class="btn btn-sm border-0 btn-outline-secondary" v-tooltip:top="'Edit'"
-                data-toggle="modal" data-target=".edit-user-modal"
+                data-bs-toggle="modal" data-bs-target=".edit-user-modal"
                 @click="currentUser = JSON.parse(JSON.stringify(user)); $refs.user.clean()">
                 <i class="fa fa-fw fa-pencil"></i>
               </a>
               <a href="" class="btn btn-sm border-0 btn-outline-secondary" v-tooltip:top="'Email'"
-                data-toggle="modal" data-target=".email-user-modal" @click="currentUser = user; $refs.mail.$validator.reset()">
+                data-bs-toggle="modal" data-bs-target=".email-user-modal" @click="currentUser = user; $refs.mail.$validator.reset()">
                 <i class="fa fa-fw fa-envelope"></i>
               </a>
               <a href="" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Reset password'" @click.prevent="resetPassword(user)">
@@ -134,9 +134,9 @@
     <div class="modal fade edit-user-modal" tabindex="-1" role="dialog" aria-labelledby="editUserModal" aria-hidden="true">
       <div class="modal-dialog modal-lg">
         <div class="modal-content">
-          <div class="modal-header bg-light">
+          <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title"><i class="fa fa-fw fa-pencil"></i> Edit <span class="text-primary">{{currentUser.login}}</span>'s profile</h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -144,7 +144,7 @@
             <user-form ref="user" :user="currentUser" :admin="true" mode="edit" :hidden="['password']"></user-form>
           </div>
           <div class="modal-footer border-0 dbg-light">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             <button type="button" class="btn btn-success" @click.prevent="updateProfile">Save profile</button>
           </div>
         </div>
@@ -154,12 +154,12 @@
     <div class="modal fade email-user-modal" tabindex="-1" role="dialog" aria-labelledby="emailUserModal" aria-hidden="true">
       <div class="modal-dialog modal-lg">
         <div class="modal-content">
-          <div class="modal-header bg-light">
+          <div class="modal-header bg-body-tertiary">
             <h5 class="modal-title">
               <i class="fa fa-fw fa-envelope"></i>
               Send email to {{currentUser.firstName}} {{currentUser.lastName}} <span class="text-muted">({{ currentUser.login }})</span>
             </h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -167,7 +167,7 @@
             <email-form ref="mail" :to="currentUser.email + ', admin@iot-lab.info'"></email-form>
           </div>
           <div class="modal-footer border-0">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             <button type="button" class="btn btn-success" @click.prevent="$refs.mail.send">Send</button>
           </div>
         </div>
@@ -211,7 +211,7 @@ export default {
     this.searchPattern = this.$route.query.search
     this.search()
     this.$nextTick(function () {
-      $('[data-toggle="popover"]').popover({
+      $('[data-bs-toggle="popover"]').popover({
         trigger: 'focus',
         html: true,
       })

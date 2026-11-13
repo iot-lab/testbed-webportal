@@ -6,11 +6,11 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
   data-v-999c87da=""
 >
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Name
@@ -32,11 +32,11 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Architecture
@@ -97,11 +97,11 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
     </label>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Monitor
@@ -174,11 +174,11 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
   <!---->
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Outputs
@@ -250,7 +250,7 @@ exports[`MonitoringForm.vue > should match snapshot 1`] = `
   </div>
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <button
@@ -270,11 +270,11 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
   data-v-999c87da=""
 >
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Name
@@ -296,11 +296,11 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Architecture
@@ -361,11 +361,11 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
     </label>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Monitor
@@ -438,11 +438,11 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
   <!---->
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Outputs
@@ -514,7 +514,7 @@ exports[`MonitoringForm.vue > should match snapshot 2 1`] = `
   </div>
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <button
@@ -534,11 +534,11 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
   data-v-999c87da=""
 >
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Name
@@ -560,11 +560,11 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
     </div>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Architecture
@@ -625,11 +625,11 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
     </label>
   </div>
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Monitor
@@ -702,11 +702,11 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
   <!---->
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <label
-      class="mr-3 my-label"
+      class="me-3 my-label"
       data-v-999c87da=""
     >
       Outputs
@@ -778,7 +778,7 @@ exports[`MonitoringForm.vue > should match snapshot 3 1`] = `
   </div>
   <!---->
   <div
-    class="form-group"
+    class="mb-3"
     data-v-999c87da=""
   >
     <button

@@ -3,7 +3,7 @@
 exports[`EmailForm.vue > should match snapshot 1`] = `
 <div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <label
       class="form-control-label"
@@ -27,7 +27,7 @@ exports[`EmailForm.vue > should match snapshot 1`] = `
     />
   </div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <label
       class="form-control-label"
@@ -46,7 +46,7 @@ exports[`EmailForm.vue > should match snapshot 1`] = `
     />
   </div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <textarea
       class="form-control"
@@ -69,7 +69,7 @@ exports[`EmailForm.vue > should match snapshot 1`] = `
 exports[`EmailForm.vue > should match snapshot with props 1`] = `
 <div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <label
       class="form-control-label"
@@ -93,7 +93,7 @@ exports[`EmailForm.vue > should match snapshot with props 1`] = `
     />
   </div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <label
       class="form-control-label"
@@ -112,7 +112,7 @@ exports[`EmailForm.vue > should match snapshot with props 1`] = `
     />
   </div>
   <div
-    class="form-group"
+    class="mb-3"
   >
     <textarea
       class="form-control"

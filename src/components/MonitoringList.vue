@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="text-right">
+    <div class="text-end">
       <router-link :to="{name: 'newMonitoring'}" class="btn btn-sm btn-outline-success"><i class="fa fa-plus"></i> New profile</router-link>
     </div>
     <table class="table table-striped table-sm mt-2">
@@ -39,7 +39,7 @@
           </td>
         </tr>
         <tr v-if="store.profiles.length === 0">
-          <td colspan="3" class="font-italic bg-light">
+          <td colspan="3" class="fst-italic bg-body-tertiary">
             <router-link :to="{name: 'newMonitoring'}" class="fsont-italic">create a monitoring profile</router-link>
           </td>
         </tr>

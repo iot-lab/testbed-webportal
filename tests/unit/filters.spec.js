@@ -44,12 +44,12 @@ describe('Filter "stripDomain".', () => {
 
 describe('Filter "stateBadgeClass".', () => {
   it('stateBadgeClass convert an iotlab state into boostrap class', () => {
-    expect(Filters.stateBadgeClass('Alive')).toEqual('badge-success')
-    expect(Filters.stateBadgeClass('Running')).toEqual('badge-success')
-    expect(Filters.stateBadgeClass('Busy')).toEqual('badge-warning')
-    expect(Filters.stateBadgeClass('Waiting')).toEqual('badge-warning')
-    expect(Filters.stateBadgeClass('Stopped')).toEqual('badge-dark')
-    expect(Filters.stateBadgeClass('toto')).toEqual('badge-secondary')
+    expect(Filters.stateBadgeClass('Alive')).toEqual('text-bg-success')
+    expect(Filters.stateBadgeClass('Running')).toEqual('text-bg-success')
+    expect(Filters.stateBadgeClass('Busy')).toEqual('text-bg-warning')
+    expect(Filters.stateBadgeClass('Waiting')).toEqual('text-bg-warning')
+    expect(Filters.stateBadgeClass('Stopped')).toEqual('text-bg-dark')
+    expect(Filters.stateBadgeClass('toto')).toEqual('text-bg-secondary')
   })
 })
 

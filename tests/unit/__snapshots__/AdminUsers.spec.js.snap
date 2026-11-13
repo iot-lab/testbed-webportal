@@ -16,7 +16,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
     data-v-7ad5e525=""
   >
     <div
-      class="input-group mr-2"
+      class="input-group me-2"
       data-v-7ad5e525=""
     >
       <input
@@ -43,7 +43,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
       </div>
     </div>
     <select
-      class="form-control custom-select mr-2"
+      class="form-control custom-select me-2"
       data-v-7ad5e525=""
     >
       <option
@@ -55,11 +55,11 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
       </option>
     </select>
     <i
-      class="fa fa-lg fa-spinner fa-spin ml-1 mr-auto text-white"
+      class="fa fa-lg fa-spinner fa-spin ms-1 me-auto text-white"
       data-v-7ad5e525=""
     />
     <router-link-stub
-      class="btn btn-success mr-2"
+      class="btn btn-success me-2"
       data-v-7ad5e525=""
       event="click"
       tag="a"
@@ -72,7 +72,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
        Add Users
     </router-link-stub>
     <router-link-stub
-      class="btn btn-secondary mr-2"
+      class="btn btn-secondary me-2"
       data-v-7ad5e525=""
       event="click"
       tag="a"
@@ -92,7 +92,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         aria-expanded="false"
         aria-haspopup="true"
         class="btn dropdown-toggle cursor"
-        data-toggle="dropdown"
+        data-bs-toggle="dropdown"
         data-v-7ad5e525=""
         id="actionMenuBtn"
         type="button"
@@ -106,7 +106,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
       </button>
       <div
         aria-labelledby="actionMenuBtn"
-        class="dropdown-menu dropdown-menu-right"
+        class="dropdown-menu dropdown-menu-end"
         data-v-7ad5e525=""
       >
         <a
@@ -313,7 +313,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         data-v-7ad5e525=""
       >
         <div
-          class="modal-header bg-light"
+          class="modal-header bg-body-tertiary"
           data-v-7ad5e525=""
         >
           <h5
@@ -336,7 +336,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
           <button
             aria-label="Close"
             class="close"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
           >
@@ -366,7 +366,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         >
           <button
             class="btn btn-secondary"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
           >
@@ -400,7 +400,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         data-v-7ad5e525=""
       >
         <div
-          class="modal-header bg-light"
+          class="modal-header bg-body-tertiary"
           data-v-7ad5e525=""
         >
           <h5
@@ -423,7 +423,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
           <button
             aria-label="Close"
             class="close"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
           >
@@ -458,7 +458,7 @@ https://www.iot-lab.info"
         >
           <button
             class="btn btn-secondary"
-            data-dismiss="modal"
+            data-bs-dismiss="modal"
             data-v-7ad5e525=""
             type="button"
           >

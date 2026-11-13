@@ -5,7 +5,7 @@ exports[`MonitoringList.vue > should match snapshot 1`] = `
   data-v-74aab38b=""
 >
   <div
-    class="text-right"
+    class="text-end"
     data-v-74aab38b=""
   >
     <router-link-stub

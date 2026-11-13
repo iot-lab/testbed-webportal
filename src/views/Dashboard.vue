@@ -2,14 +2,14 @@
 <div class="container mt-3">
   <h4 class="d-none d-sm-block d-md-none">My experiments</h4>
   <p v-if="total.running != undefined">
-    <span class="badge badge-pill badge-success">{{total.running}}</span> Running
-    <span class="badge badge-pill badge-warning">{{total.upcoming}}</span> Scheduled
-    <span class="badge badge-pill badge-dark">{{total.terminated}}</span> Completed
+    <span class="badge rounded-pill text-bg-success">{{total.running}}</span> Running
+    <span class="badge rounded-pill text-bg-warning">{{total.upcoming}}</span> Scheduled
+    <span class="badge rounded-pill text-bg-dark">{{total.terminated}}</span> Completed
   </p>
   <p v-else>
-    <span class="badge badge-pill badge-success">?</span> Running
-    <span class="badge badge-pill badge-warning">?</span> Scheduled
-    <span class="badge badge-pill badge-dark">?</span> Completed
+    <span class="badge rounded-pill text-bg-success">?</span> Running
+    <span class="badge rounded-pill text-bg-warning">?</span> Scheduled
+    <span class="badge rounded-pill text-bg-dark">?</span> Completed
   </p>
   <experiment-list ref="runningExpList" title="Scheduled" user="@self" state="all_scheduled" @completed="updateTotal"></experiment-list>
   <p>
@@ -19,7 +19,7 @@
     <experiment-list title="Recent" user="@self" state="all_terminated" :show="5" :total="total.terminated" @started="refreshRunning" @loaded="spinner = false"></experiment-list>
   </template>
   <template v-if="spinner">
-    <i class="fa fa-spinner fa-spin fa-fw mr-1"></i>
+    <i class="fa fa-spinner fa-spin fa-fw me-1"></i>
     <i>loading experiments</i>
   </template>
 </div> <!-- container -->

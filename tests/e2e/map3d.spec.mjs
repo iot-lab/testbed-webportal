@@ -109,7 +109,7 @@ test('opens a new experiment with the nodes selected on the map of the status pa
   await page.getByRole('link', {name: 'New experiment with these nodes'}).click()
   await expect(page).toHaveURL(/\/testbed\/experiment\?nodes=saclay,(m3|st-lrwan1),[12]$/)
   await expect(page.getByText('1 nodes selected')).toBeVisible()
-  await expect(page.locator('.badge-info.badge-tag')).toHaveText(/(m3|st-lrwan1)-[12]\.saclay/)
+  await expect(page.locator('.text-bg-info.badge-tag')).toHaveText(/(m3|st-lrwan1)-[12]\.saclay/)
   // the node is Busy: it is added, it can be reserved for later
   await expect(page.getByText('Nodes added that are not available now')).toContainText(/Busy: saclay,(m3|st-lrwan1),[12]/)
 })

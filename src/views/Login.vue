@@ -4,7 +4,7 @@
   <div id="logo" class="mb-2 mx-auto">
     <img src="../assets/disc-iotlab.svg">
   </div>
-  <div class="card border-danger my-2 mx-auto d-inline-block text-left" v-if="hostname === 'devwww.iot-lab.info'">
+  <div class="card border-danger my-2 mx-auto d-inline-block text-start" v-if="hostname === 'devwww.iot-lab.info'">
     <div class="card-body text-danger">
       Development site for <b>internal purpose only</b>.<br>
       Go to <a class="text-danger alert-link" href="https://www.iot-lab.info/testbed">www.iot-lab.info</a> for FIT IoT-LAB public site.
@@ -16,10 +16,10 @@
       <input v-model="username" type="text" class="form-control" :class="{ 'is-invalid': failed }" placeholder="Username" autofocus required>
       <input v-model="password" type="password" class="form-control" :class="{ 'is-invalid': failed }" placeholder="Password" required>
       <div class="invalid-feedback mb-2">Invalid username or password</div>
-      <button type="submit" class="btn btn-primary btn-block">Log in</button>
-      <router-link :to="{name:'signup'}" class="btn btn-outline-success btn-block">Register for an account</router-link>
+      <button type="submit" class="btn btn-primary w-100">Log in</button>
+      <router-link :to="{name:'signup'}" class="btn btn-outline-success w-100">Register for an account</router-link>
       <p class="text-center">
-        <router-link :to="{name:'reset'}" class="btn btn-block">Forgot your password?</router-link>
+        <router-link :to="{name:'reset'}" class="btn w-100">Forgot your password?</router-link>
       </p>
     </form>
   </div>

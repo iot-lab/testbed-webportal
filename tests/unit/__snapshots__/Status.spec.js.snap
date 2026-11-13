@@ -20,7 +20,7 @@ exports[`Status.vue > should match snapshot 1`] = `
     explist=""
   />
   <div
-    class="float-right mt-1 mb-4"
+    class="float-end mt-1 mb-4"
     data-v-051028a3=""
   >
     <div
@@ -30,8 +30,8 @@ exports[`Status.vue > should match snapshot 1`] = `
       <button
         aria-expanded="false"
         aria-haspopup="true"
-        class="btn btn-light mr-1"
-        data-toggle="dropdown"
+        class="btn btn-light me-1"
+        data-bs-toggle="dropdown"
         data-v-051028a3=""
       >
         <i
@@ -42,7 +42,7 @@ exports[`Status.vue > should match snapshot 1`] = `
       </button>
       <div
         aria-labelledby="dropdownMenuButton"
-        class="dropdown-menu dropdown-menu-right"
+        class="dropdown-menu dropdown-menu-end"
         data-v-051028a3=""
       >
         <a
@@ -52,7 +52,7 @@ exports[`Status.vue > should match snapshot 1`] = `
         >
           IoT-LAB nodes properties 
           <span
-            class="badge badge-pill badge-info"
+            class="badge rounded-pill text-bg-info"
             data-v-051028a3=""
           >
             JSON
@@ -65,7 +65,7 @@ exports[`Status.vue > should match snapshot 1`] = `
         >
           IoT-LAB nodes  properties 
           <span
-            class="badge badge-pill badge-info"
+            class="badge rounded-pill text-bg-info"
             data-v-051028a3=""
           >
             CSV
@@ -86,7 +86,7 @@ exports[`Status.vue > should match snapshot 1`] = `
     data-v-051028a3=""
   >
     <span
-      class="badge badge-pill mr-1 cursor badge-primary"
+      class="badge rounded-pill me-1 cursor text-bg-primary"
       data-v-051028a3=""
     >
       0 sites
@@ -103,7 +103,7 @@ exports[`Status.vue > should match snapshot 1`] = `
     data-v-051028a3=""
   >
     <span
-      class="badge badge-pill mr-1 cursor badge-primary"
+      class="badge rounded-pill me-1 cursor text-bg-primary"
       data-v-051028a3=""
     >
       0 archis
@@ -120,7 +120,7 @@ exports[`Status.vue > should match snapshot 1`] = `
     data-v-051028a3=""
   >
     <span
-      class="badge badge-pill mr-1 cursor badge-primary"
+      class="badge rounded-pill me-1 cursor text-bg-primary"
       data-v-051028a3=""
     >
       0 nodes
@@ -131,7 +131,7 @@ exports[`Status.vue > should match snapshot 1`] = `
     <!---->
   </p>
   <div
-    class="col-md-4 float-right"
+    class="col-md-4 float-end"
     data-v-051028a3=""
   >
     <input
@@ -193,7 +193,7 @@ exports[`Status.vue > should match snapshot 1`] = `
       data-v-051028a3=""
     >
       <label
-        class="mt-2 mr-3 text-muted font-italic"
+        class="mt-2 me-3 text-muted fst-italic"
         data-v-051028a3=""
       >
         Showing 0 nodes
