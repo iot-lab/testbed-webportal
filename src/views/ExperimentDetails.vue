@@ -124,8 +124,8 @@
                 <button v-if="hasSniffer(node)" class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Radio sniffer'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleSniffer(node)">
                   <i class="fa fa-fw fa-rss"></i>
                 </button>
-                <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-bs-toggle="button" aria-pressed="false" v-tooltip:top="'Video'" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
-                  <i class="fa fa-fw fa-video-camera"></i>
+                <button v-if="hasCamera(node)" class="btn btn-sm border-0 btn-outline-dark" data-bs-toggle="button" aria-pressed="false" :disabled="getDeploymentStatus(node) === 'Error'" @click="toggleCamera(node)">
+                  <i class="fa fa-fw fa-video-camera" v-tooltip:top="'Video'"></i>
                 </button>
               </div>
             </td>
@@ -316,10 +316,10 @@ export default {
   },
 
   beforeRouteLeave (to, from, next) {
-    // close modal backdrop before leaving
-    // workaround for new firmware/monitoring buttons inside modal dialogs
-    $('body').removeClass('modal-open')
-    $('.modal-backdrop').remove()
+    // the modals left by a link (new firmware, new profile) closed by
+    // Bootstrap: it removes their backdrop and gives the page back its
+    // scroll, which Bootstrap 5 locks with styles of the body
+    $('.modal.show').modal('hide')
     next()
   },
 
@@ -715,7 +715,7 @@ export default {
   left: 0;
   bottom: 0;
   right: 0;
-  border-bottom: 1.5px solid var(--danger);
+  border-bottom: 1.5px solid var(--bs-danger);
   transform: translateY(-6px) translateX(-5px) rotate(-35deg);
 }
 .table-striped tbody tr:nth-of-type(4n+1),

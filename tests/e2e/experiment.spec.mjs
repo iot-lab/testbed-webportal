@@ -69,7 +69,8 @@ test('shows the ids of the nodes of a site and architecture, a click copies them
   await ids.locator('select').nth(0).selectOption('grenoble')
   await ids.locator('select').nth(1).selectOption('m3:at86rf231')
   await ids.getByPlaceholder('IDs (e.g. 1-5+7)').focus()
-  const popover = page.getByRole('tooltip')
+  // the tooltip of the tab can show too
+  const popover = page.locator('.popover')
   await expect(popover).toContainText('Available node ids')
   await expect(popover).toContainText('Suspected')
   await popover.getByText('1+2+3+4+5').click()

@@ -312,28 +312,32 @@ ul {
 }
 </style>
 <style>
-/* Let multiselect style match bootstrap 4 */
+/* the comboboxes (vue-multiselect) as the inputs of Bootstrap 5 */
 
 .multiselect__single, .multiselect__input {
   font-size: 1rem !important;
-  line-height: 1.25 !important;
-  color: #495057 !important;
+  line-height: 1.5 !important;
+  color: var(--bs-body-color) !important;
 }
 .multiselect__tags {
-  border: 1px solid rgba(0,0,0,.15) !important;
-  border-radius: .25rem !important;
+  border: var(--bs-border-width) solid var(--bs-border-color) !important;
+  border-radius: var(--bs-border-radius) !important;
+}
+.multiselect--active .multiselect__tags {
+  border-color: #86b7fe !important;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 }
 .mymultiselect .multiselect__tags {
   min-height: 38px !important;
 }
 .invalid .multiselect__tags {
-  border-color: var(--danger) !important;
+  border-color: var(--bs-form-invalid-border-color) !important;
 }
 .multiselect__option--highlight {
-  background: var(--primary) !important;
+  background: var(--bs-primary) !important;
 }
 .multiselect__option--highlight:after {
-  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, var(--primary) 10%, var(--primary) 100%) !important;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, var(--bs-primary) 10%, var(--bs-primary) 100%) !important;
 }
 
 .password>.tooltip>.tooltip-inner {

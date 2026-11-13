@@ -154,11 +154,11 @@ td.nowrap {
   /*top: 50%;*/
   top: 0;
   padding: 0 5px;
-  font-family: fontawesome;
+  font: var(--fa-font-solid);
   content: "\f141";
   content: "\f0d7";
   content: "\f065";
-  color: var(--dark);
+  color: var(--bs-dark);
   font-size: 1em;
   background: #ccc;
   border-radius: 5px;

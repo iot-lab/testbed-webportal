@@ -154,8 +154,8 @@
           <span class="badge text-bg-info badge-tag" v-for="node in group.nodes" :class="{'badge-even': index % 2}">
             <span>{{node.network_address | stripDomain}}</span> <span class="tag-remove cursor" @click="removeNode(node)">&times;</span>
           </span>
-          <span class="badge text-bg-light badge-tag cursor" v-if="group.hasFirmware" data-bs-toggle="dropdown" v-tooltip:top="'Add firmware'">
-            <i class="fa fa-microchip text-dark"></i> <span class="mx-1" v-if="group.firmware.name" v-html="$options.filters.md5Tag(group.firmware.name)"></span> <span v-if="group.firmware.name" class="tag-remove cursor" @click.stop="group.firmware = {name:undefined}">&times;</span>
+          <span class="badge text-bg-light badge-tag cursor" v-if="group.hasFirmware" data-bs-toggle="dropdown">
+            <i class="fa fa-microchip text-dark" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="group.firmware.name" v-html="$options.filters.md5Tag(group.firmware.name)"></span> <span v-if="group.firmware.name" class="tag-remove cursor" @click.stop="group.firmware = {name:undefined}">&times;</span>
           </span>
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
@@ -167,8 +167,8 @@
             </div>
           </div>
           <span v-if="group.hasImage">
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
-              <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-cube text-dark" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
@@ -182,8 +182,8 @@
             </div>
           </span>
           <span>
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
-              <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-thermometer text-dark" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
@@ -203,8 +203,8 @@
         <div style="margin-top: 0.35rem" v-for="(p, index) in selectedProps">
           <span class="badge text-bg-info badge-tag"> {{p.prop.properties.archi | formatArchiRadio}} @ {{p.prop.properties.site}}</span>
           x {{p.prop.nbnodes}}
-          <span class="badge text-bg-light badge-tag cursor" v-if="p.hasFirmware" data-bs-toggle="dropdown" v-tooltip:top="'Add firmware'">
-            <i class="fa fa-microchip text-dark"></i> <span class="mx-1" v-if="p.firmware.name" v-html="$options.filters.md5Tag(p.firmware.name)"></span> <span v-if="p.firmware.name" class="tag-remove cursor" @click.stop="p.firmware = {name:undefined}">&times;</span>
+          <span class="badge text-bg-light badge-tag cursor" v-if="p.hasFirmware" data-bs-toggle="dropdown">
+            <i class="fa fa-microchip text-dark" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="p.firmware.name" v-html="$options.filters.md5Tag(p.firmware.name)"></span> <span v-if="p.firmware.name" class="tag-remove cursor" @click.stop="p.firmware = {name:undefined}">&times;</span>
           </span>
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
@@ -216,8 +216,8 @@
             </div>
           </div>
           <span v-if="p.hasImage">
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Boot an open Linux image'">
-              <i class="fa fa-cube text-dark"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-cube text-dark" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
@@ -231,8 +231,8 @@
             </div>
           </span>
           <span>
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown" v-tooltip:top="'Add monitoring profile'">
-              <i class="fa fa-thermometer text-dark" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
+            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-thermometer text-dark" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
@@ -388,6 +388,7 @@ export default {
       $('[data-bs-toggle="popover"]').popover({
         trigger: 'focus',
         html: true,
+        content: el => el.getAttribute('data-bs-content'),
       })
     })
     $('#collapseMap').on('shown.bs.collapse', () => {
@@ -399,9 +400,11 @@ export default {
     $(document).on('click', 'span.data-ids', e => {
       this.nodeIds = e.target.textContent
     })
-    $(document).on('click', '.dropdown-menu a[data-bs-toggle="list"]', e => {
-      // prevent dropdown menu to close while switching tabs
-      e.stopPropagation()
+    $(document).on('hide.bs.dropdown', e => {
+      // a dropdown stays open while the tabs of its list change (firmwares)
+      if (e.clickEvent && e.clickEvent.target.closest('.dropdown-menu [data-bs-toggle="list"]')) {
+        e.preventDefault()
+      }
     })
   },
 
@@ -856,7 +859,7 @@ export default {
   color: black;
 }
 .text-bg-light.tag-remove:hover, .text-bg-light .tag-remove:hover {
-  color: var(--danger);
+  color: var(--bs-danger);
 }
 
 .firmware-file {

@@ -353,10 +353,10 @@ export default {
   left: 0;
   height: calc(100% - 10px);
   width: var(--progress);
-  background-color: #17a2b890;
-  border-left: 0.5px solid #17a2b850;
-  border-top: 0.5px solid #17a2b850;
-  border-bottom: 0.5px solid #17a2b850;
+  background-color: rgba(var(--bs-info-rgb), .56);
+  border-left: 0.5px solid rgba(var(--bs-info-rgb), .31);
+  border-top: 0.5px solid rgba(var(--bs-info-rgb), .31);
+  border-bottom: 0.5px solid rgba(var(--bs-info-rgb), .31);
   border-radius: 3px 0 0 3px;
   z-index: -1;
 }
@@ -367,7 +367,7 @@ export default {
   left: 0;
   height: calc(100% - 10px);
   width: 100%;
-  background-color: var(--light);
+  background-color: var(--bs-light);
   border: 0.5px solid lightgrey;
   border-radius: 3px;
   z-index: -1;
