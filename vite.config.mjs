@@ -68,7 +68,6 @@ export default defineConfig(({ mode }) => {
           'src/router.js',
           'src/directives.js',
           'src/assets/**',
-          'src/wp-menu/**',
         ],
         reporter: ['text-summary', 'text', 'json', 'lcov', 'html'],
         // ratchet: raised when the coverage grows, never lowered
