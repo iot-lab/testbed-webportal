@@ -1,48 +1,48 @@
 <template>
-  <form class="form-inline radio-links" @submit.prevent>
-    <div class="input-group input-group-sm mr-2 mb-2" v-if="summaries.length > 1">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-radio">Radio</label></div>
-      <select id="radio-links-radio" name="radio" class="custom-select" v-model="radio">
+  <form class="radio-links d-flex flex-wrap align-items-center gap-2" data-bs-theme="dark" @submit.prevent>
+    <div class="input-group input-group-sm w-auto" v-if="summaries.length > 1">
+      <label class="input-group-text" for="radio-links-radio">Radio</label>
+      <select id="radio-links-radio" name="radio" class="form-select" v-model="radio">
         <option v-for="item in summaries" :key="item.radio" :value="item.radio">{{radioLabel(item.radio)}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm mr-2 mb-2">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-channel">Channel</label></div>
-      <select id="radio-links-channel" name="channel" class="custom-select" v-model="channel">
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="radio-links-channel">Channel</label>
+      <select id="radio-links-channel" name="channel" class="form-select" v-model="channel">
         <option v-for="item in summary.channels" :key="item" :value="item">{{item}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm mr-2 mb-2">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-power">TX power</label></div>
-      <select id="radio-links-power" name="power" class="custom-select" v-model="power">
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="radio-links-power">TX power</label>
+      <select id="radio-links-power" name="power" class="form-select" v-model="power">
         <option v-for="item in summary.powers" :key="item" :value="item">{{item}} dBm</option>
       </select>
     </div>
-    <div class="input-group input-group-sm mr-2 mb-2">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-metric">Metric</label></div>
-      <select id="radio-links-metric" name="metric" class="custom-select" v-model="metric">
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="radio-links-metric">Metric</label>
+      <select id="radio-links-metric" name="metric" class="form-select" v-model="metric">
         <option v-for="(item, name) in metrics" :key="name" :value="name">{{item.label}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm mr-2 mb-2">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-threshold">At least</label></div>
-      <select id="radio-links-threshold" name="threshold" class="custom-select" v-model="threshold">
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="radio-links-threshold">At least</label>
+      <select id="radio-links-threshold" name="threshold" class="form-select" v-model="threshold">
         <option :value="null">any</option>
         <option v-for="item in thresholds" :key="item" :value="item">{{format(item)}}</option>
       </select>
     </div>
-    <div class="input-group input-group-sm mr-2 mb-2">
-      <div class="input-group-prepend"><label class="input-group-text" for="radio-links-direction">Direction</label></div>
-      <select id="radio-links-direction" name="direction" class="custom-select" v-model="direction">
+    <div class="input-group input-group-sm w-auto">
+      <label class="input-group-text" for="radio-links-direction">Direction</label>
+      <select id="radio-links-direction" name="direction" class="form-select" v-model="direction">
         <option v-for="(label, name) in directions" :key="name" :value="name">{{label}}</option>
       </select>
     </div>
-    <span class="radio-scale mr-3 mb-2" :title="`Color of the ${metrics[value.metric].label} of a link`">
+    <span class="radio-scale text-body" :title="`Color of the ${metrics[value.metric].label} of a link`">
       <span class="radio-scale-end">{{ends[0]}}</span>
       <span class="radio-scale-colors" :style="{backgroundImage: gradient}"></span>
       <span class="radio-scale-end">{{ends[1]}}</span>
     </span>
-    <small class="text-muted mb-2">{{dates}}</small>
+    <small class="text-body-secondary">{{dates}}</small>
   </form>
 </template>
 
@@ -138,18 +138,27 @@ export default {
 </script>
 
 <style scoped>
+/* the selectors take the mouse even on a bar that lets it through */
+.radio-links > * {
+  pointer-events: auto;
+}
+/* each select as wide as its options: an input group stretches it */
+.radio-links .form-select {
+  flex: none;
+  width: auto;
+}
 .radio-scale {
   display: inline-flex;
   align-items: center;
   font-size: 80%;
 }
-/* the colors on the background of the map: its strongest end is light */
+/* the colors as on the map: its strongest end is light */
 .radio-scale-colors {
   display: inline-block;
   width: 8rem;
   height: 0.8rem;
   margin: 0 0.4rem;
-  border: 2px solid #343a40;
+  border: 1px solid var(--bs-border-color);
   border-radius: 3px;
 }
 </style>

@@ -110,8 +110,8 @@ function neighbors (few) {
   }
 }
 
-async function openRadioMap (page, {few = false} = {}) {
-  const routes = {
+function radioRoutes (few) {
+  return {
     ...userRoutes(),
     'GET /sites': {items: [...SITES, {site: SITE}]},
     'GET /sites/details': {items: SITE_IDS},
@@ -121,7 +121,10 @@ async function openRadioMap (page, {few = false} = {}) {
     [`GET /sites/${SITE}/radio/ieee802154/links`]: links,
     [`GET /sites/${SITE}/radio/ieee802154/neighbors`]: neighbors(few),
   }
-  const api = await openPortal(page, 'status', {clock: NOW, user: {}, routes})
+}
+
+async function openRadioMap (page, {few = false} = {}) {
+  const api = await openPortal(page, 'status', {clock: NOW, user: {}, routes: radioRoutes(few)})
   await page.getByText('view on site map').click()
   await page.locator('#map').getByRole('link', {name: SITE}).click()
   const canvas = page.locator('#map3d canvas')
@@ -175,6 +178,35 @@ test('draws all the links of a site when they are few, above the threshold chose
     {channel: '26', power: '3'},
     {channel: '26', power: '3', min_prr: '0.9'},
   ])
+  expect(api.unmocked).toEqual([])
+})
+
+test('draws the links on the map of the experiment form, its selectors on the map', async ({ page }) => {
+  const api = await openPortal(page, 'experiment', {clock: NOW, user: {}, routes: radioRoutes(false)})
+  await page.getByRole('link', {name: /Nodes/}).click()
+  await page.getByRole('tab', {name: 'host name / map'}).click()
+  await page.locator('#list-byname select').first().selectOption(SITE)
+  await page.getByText('View/select nodes on map').click()
+  const canvas = page.locator('#map3d canvas')
+  await expect(canvas).toBeVisible()
+  await page.locator('#map').scrollIntoViewIfNeeded()
+  const box = await canvas.boundingBox()
+  await expect(page.locator('#linksInfo')).toHaveText(HINT)
+
+  // the selectors inside the map, on its bottom
+  const bar = await page.locator('#linksBar').boundingBox()
+  expect(bar.y + bar.height).toBeCloseTo(box.y + box.height, 0)
+  expect(bar.y).toBeGreaterThan(box.y)
+
+  const busy = await hoverNode(page, box, (await mapPixels(page, canvas, 'busy')).points[0])
+  expect(busy).not.toBe(null)
+  await expect(page.locator('#linksInfo')).toHaveText('2 links')
+  expect(await mapPixels(page, canvas, 'violet')).not.toBe(null)
+  await expect(page.locator('#map')).toHaveScreenshot('radio-links-form.png')
+
+  // a click on the node adds it to the nodes of the form, as without links
+  await page.mouse.click(box.x + busy[0], box.y + busy[1])
+  await expect(page.locator('#list-byname .multiselect__tags .badge-tag')).toHaveText(/m3-1\.strasbourg/)
   expect(api.unmocked).toEqual([])
 })
 

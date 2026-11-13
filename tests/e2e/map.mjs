@@ -4,9 +4,10 @@
 // The pixels of a screenshot of the map of a color, decoded in the page: the
 // nodes of a state (busy: orange, alive: green, suspected: red) or the lines
 // of the links (violet). Their positions, the center and the width of their
-// bounding box; null when there is none
+// bounding box; null when there is none. The texts and selectors laid over the
+// map are hidden: the color scale of the links is violet too
 export async function mapPixels (page, canvas, color) {
-  const png = await canvas.screenshot()
+  const png = await canvas.screenshot({style: '#nodeInfo, #linksInfo, #cameraInfo, #linksBar { visibility: hidden; }'})
   return page.evaluate(async ({url, color}) => {
     const colors = {
       busy: (r, g, b) => r > 180 && g > 70 && g < 170 && b < 90,

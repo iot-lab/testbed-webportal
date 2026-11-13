@@ -22,7 +22,7 @@
         </select>
       </div>
     </form>
-    <radio-links-bar class="mt-2" v-if="nbSites === 1 && config" :summaries="summaries" v-model="config"></radio-links-bar>
+    <radio-links-bar id="linksBar" class="p-2" v-if="nbSites === 1 && config" :summaries="summaries" v-model="config"></radio-links-bar>
   </div>
 </template>
 
@@ -334,5 +334,16 @@ export default {
   top: 0;
   right: 0;
   user-select: none;
+}
+/* the selectors of the links on the bottom of the map; the mouse goes through
+   the bar between its selectors (RadioLinksBar), to the nodes under it */
+#linksBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  user-select: none;
+  pointer-events: none;
+  background: rgba(33, 37, 41, 0.6);
 }
 </style>
