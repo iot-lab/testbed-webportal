@@ -96,4 +96,10 @@ export default {
 header nav .navbar-brand img {
      height: 27px;
 }
+
+/* the icons of the toolbar 15% smaller than its text: the solid icons of
+   Font Awesome 7 look heavy at full size */
+header [role="toolbar"] .btn i {
+  font-size: .85em;
+}
 </style>
