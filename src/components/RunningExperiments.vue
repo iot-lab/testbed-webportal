@@ -158,9 +158,9 @@ td.nowrap {
   content: "\f141";
   content: "\f0d7";
   content: "\f065";
-  color: var(--bs-dark);
+  color: var(--bs-emphasis-color);
   font-size: 1em;
-  background: #ccc;
+  background: var(--bs-secondary-bg);
   border-radius: 5px;
 }
 </style>

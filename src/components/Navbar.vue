@@ -1,9 +1,13 @@
 <template>
   <header>
-    <nav class="navbar navbar-expand navbar-light bg-body border-bottom d-flex flex-column flex-md-row justify-content-center px-3">
+    <nav class="navbar navbar-expand bg-body border-bottom d-flex flex-column flex-md-row justify-content-center px-3">
       <div>
         <a class="navbar-brand" href="/">
-          <img src="../assets/logo-iotlab.png" alt="FIT IoT-LAB">
+          <!-- white letters in dark mode, as the theme (index.html) -->
+          <picture>
+            <source srcset="../assets/logo-iotlab-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="../assets/logo-iotlab.png" alt="FIT IoT-LAB">
+          </picture>
         </a>
       </div>
       <div class="navbar-nav">

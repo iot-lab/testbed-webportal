@@ -417,7 +417,7 @@ export default {
 th.col-sticky {
   position: sticky;
   top: 40px;  /* 0px if you don't have a navbar, but something is required */
-  background: white;
+  background: var(--bs-body-bg);
   z-index: 2;
 }
 .hostname-column {
@@ -458,6 +458,11 @@ td, th {
 }
 .secondary {
   border-left: dotted blue 1px;
+}
+/* the blue of the lines is too dark on the dark page */
+[data-bs-theme="dark"] .primary,
+[data-bs-theme="dark"] .secondary {
+  border-left-color: var(--bs-primary-text-emphasis);
 }
 .nodeState {
   background-size: 5px 5px;

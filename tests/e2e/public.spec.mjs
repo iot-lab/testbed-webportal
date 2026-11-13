@@ -40,3 +40,18 @@ for (const name of ['login', 'signup', 'reset']) {
     await expect(page).toHaveScreenshot(`${name}.png`, {fullPage: true})
   })
 }
+
+test('follows the light or dark mode of the system, also when it changes', async ({ page }) => {
+  await page.emulateMedia({colorScheme: 'light'})
+  await openPortal(page, 'login')
+  const html = page.locator('html')
+  const logo = page.locator('.navbar-brand img')
+  await expect(html).toHaveAttribute('data-bs-theme', 'light')
+  await expect.poll(() => logo.evaluate(img => img.currentSrc)).toMatch(/logo-iotlab-[^/]*\.png$/)
+  expect(await logo.evaluate(img => img.currentSrc)).not.toMatch(/logo-iotlab-dark/)
+
+  await page.emulateMedia({colorScheme: 'dark'})
+  await expect(html).toHaveAttribute('data-bs-theme', 'dark')
+  await expect.poll(() => logo.evaluate(img => img.currentSrc)).toMatch(/logo-iotlab-dark/)
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(33, 37, 41)')
+})

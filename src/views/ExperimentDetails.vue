@@ -48,11 +48,11 @@
       <div v-if="showNodesCommands" class="float-end">
         <button class="btn btn-light btn-sm dropdown-toggle cursor disabled" type="button" data-bs-toggle="popover" v-show="selectedNodes.length === 0" data-bs-placement="right"
           data-bs-content="<i class='fa fa-fw fa-lg fa-exclamation-circle text-warning'></i> Select nodes first">
-          <i class="fa fa-wrench text-dark"></i> Actions on selected nodes
+          <i class="fa fa-wrench text-body"></i> Actions on selected nodes
         </button>
         <div class="dropdown" v-show="selectedNodes.length">
           <button class="btn btn-light btn-sm dropdown-toggle cursor" type="button" id="actionMenuBtn" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fa fa-wrench text-dark"></i> Actions on {{selectedNodes.length | pluralize('node')}}
+            <i class="fa fa-wrench text-body"></i> Actions on {{selectedNodes.length | pluralize('node')}}
           </button>
           <div class="dropdown-menu" aria-labelledby="actionMenuBtn">
             <a class="dropdown-item" href="#" @click.prevent="sendCmd('start')"><i class="fa fa-fw fa-play"></i> Start</a>
@@ -720,7 +720,7 @@ export default {
 }
 .table-striped tbody tr:nth-of-type(4n+1),
 .table-striped tbody tr:nth-of-type(4n+2) {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(var(--bs-emphasis-color-rgb), 0.05);
 }
 .table-striped tbody tr:nth-of-type(4n+3),
 .table-striped tbody tr:nth-of-type(4n) {

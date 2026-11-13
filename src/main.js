@@ -6,6 +6,8 @@ import '@fortawesome/fontawesome-free/css/all.min.css'
 import '@fortawesome/fontawesome-free/css/v4-shims.min.css'
 // the comboboxes of the forms of several pages, each loaded when visited
 import 'vue-multiselect/dist/vue-multiselect.min.css'
+// dark mode of what Bootstrap does not adapt, after the styles it overrides
+import '@/assets/color-modes.css'
 
 import Vue from 'vue'
 import VeeValidate from 'vee-validate'

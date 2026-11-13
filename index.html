@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="/font/OpenSans-Bold/stylesheet.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 
+  <script>
+    // the color mode of the system, light or dark, as on the web site: set
+    // before the page is drawn, and again when the system changes it
+    (function () {
+      var dark = window.matchMedia('(prefers-color-scheme: dark)')
+      function apply () {
+        document.documentElement.setAttribute('data-bs-theme', dark.matches ? 'dark' : 'light')
+      }
+      apply()
+      dark.addEventListener('change', apply)
+    })()
+  </script>
+
   <script async defer src="https://www.google.com/recaptcha/api.js?onload=vueRecaptchaApiLoaded&render=explicit"></script>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->

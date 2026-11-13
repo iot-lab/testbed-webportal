@@ -148,14 +148,14 @@
         </div>
       </div>
       <!-- Selected nodes by host or ID -->
-      <div v-if="selectedNodes.length" v-show="mode !== 'byprop'" class="card-body font-size-sm" style="background: #22222222">
+      <div v-if="selectedNodes.length" v-show="mode !== 'byprop'" class="card-body font-size-sm bg-body-secondary">
         <p class="mb-0 font-size-1">{{selectedNodes.length}} nodes selected: <a href="" @click.prevent="clearAllNodes">clear all</a></p>
         <div style="margin-top: 0.35rem" v-for="(group, index) in selectedNodeGroups">
           <span class="badge text-bg-info badge-tag" v-for="node in group.nodes" :class="{'badge-even': index % 2}">
             <span>{{node.network_address | stripDomain}}</span> <span class="tag-remove cursor" @click="removeNode(node)">&times;</span>
           </span>
-          <span class="badge text-bg-light badge-tag cursor" v-if="group.hasFirmware" data-bs-toggle="dropdown">
-            <i class="fa fa-microchip text-dark" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="group.firmware.name" v-html="$options.filters.md5Tag(group.firmware.name)"></span> <span v-if="group.firmware.name" class="tag-remove cursor" @click.stop="group.firmware = {name:undefined}">&times;</span>
+          <span class="badge bg-body-tertiary text-body badge-tag cursor" v-if="group.hasFirmware" data-bs-toggle="dropdown">
+            <i class="fa fa-microchip text-body" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="group.firmware.name" v-html="$options.filters.md5Tag(group.firmware.name)"></span> <span v-if="group.firmware.name" class="tag-remove cursor" @click.stop="group.firmware = {name:undefined}">&times;</span>
           </span>
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
@@ -167,8 +167,8 @@
             </div>
           </div>
           <span v-if="group.hasImage">
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
-              <i class="fa fa-cube text-dark" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
+            <span class="badge bg-body-tertiary text-body badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-cube text-body" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="group.image">{{group.image}}</span> <span v-if="group.image" class="tag-remove cursor" @click.stop="group.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
@@ -182,8 +182,8 @@
             </div>
           </span>
           <span>
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
-              <i class="fa fa-thermometer text-dark" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
+            <span class="badge bg-body-tertiary text-body badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-thermometer text-body" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{group.monitoring}} <span v-if="group.monitoring" class="tag-remove cursor" @click.stop="group.monitoring = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
@@ -192,19 +192,19 @@
               </div>
             </div>
           </span>
-          <span class="badge text-bg-light badge-tag tag-remove cursor"
+          <span class="badge bg-body-tertiary text-body badge-tag tag-remove cursor"
             @click="hideTooltip(); group.nodes.map(node => removeNode(node))"
             v-tooltip:top="`Clear ${group.nodes.length} nodes`"><i class="fa fa-trash-o"></i></span>
         </div>
       </div>
       <!-- Selected nodes by Props -->
-      <div v-if="selectedProps.length" v-show="mode === 'byprop'" class="card-body font-size-sm" style="background: #22222222">
+      <div v-if="selectedProps.length" v-show="mode === 'byprop'" class="card-body font-size-sm bg-body-secondary">
         <p class="mb-0 font-size-1">{{nodeCount}} nodes selected: <a href="" @click.prevent="clearAllNodes">clear all</a></p>
         <div style="margin-top: 0.35rem" v-for="(p, index) in selectedProps">
           <span class="badge text-bg-info badge-tag"> {{p.prop.properties.archi | formatArchiRadio}} @ {{p.prop.properties.site}}</span>
           x {{p.prop.nbnodes}}
-          <span class="badge text-bg-light badge-tag cursor" v-if="p.hasFirmware" data-bs-toggle="dropdown">
-            <i class="fa fa-microchip text-dark" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="p.firmware.name" v-html="$options.filters.md5Tag(p.firmware.name)"></span> <span v-if="p.firmware.name" class="tag-remove cursor" @click.stop="p.firmware = {name:undefined}">&times;</span>
+          <span class="badge bg-body-tertiary text-body badge-tag cursor" v-if="p.hasFirmware" data-bs-toggle="dropdown">
+            <i class="fa fa-microchip text-body" v-tooltip:top="'Add firmware'"></i> <span class="mx-1" v-if="p.firmware.name" v-html="$options.filters.md5Tag(p.firmware.name)"></span> <span v-if="p.firmware.name" class="tag-remove cursor" @click.stop="p.firmware = {name:undefined}">&times;</span>
           </span>
           <div class="dropdown-menu dropdown-menu-end">
             <div class="card-body">
@@ -216,8 +216,8 @@
             </div>
           </div>
           <span v-if="p.hasImage">
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
-              <i class="fa fa-cube text-dark" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
+            <span class="badge bg-body-tertiary text-body badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-cube text-body" v-tooltip:top="'Boot an open Linux image'"></i> <span class="mx-1" v-if="p.image">{{p.image}}</span> <span v-if="p.image" class="tag-remove cursor" @click.stop="p.image = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body" style="width: 20rem">
@@ -231,8 +231,8 @@
             </div>
           </span>
           <span>
-            <span class="badge text-bg-light badge-tag cursor" data-bs-toggle="dropdown">
-              <i class="fa fa-thermometer text-dark" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
+            <span class="badge bg-body-tertiary text-body badge-tag cursor" data-bs-toggle="dropdown">
+              <i class="fa fa-thermometer text-body" v-tooltip:top="'Add monitoring profile'" style="width: 12px;"></i> {{p.monitoring}} <span v-if="p.monitoring" class="tag-remove cursor" @click.stop="p.monitoring = undefined">&times;</span>
             </span>
             <div class="dropdown-menu dropdown-menu-end">
               <div class="card-body">
@@ -241,7 +241,7 @@
               </div>
             </div>
           </span>
-          <span class="badge text-bg-light badge-tag tag-remove cursor"
+          <span class="badge bg-body-tertiary text-body badge-tag tag-remove cursor"
             @click="hideTooltip(); removeProp(index)"
             v-tooltip:top="`Clear ${p.prop.nbnodes} nodes`"><i class="fa fa-trash-o"></i></span>
         </div>
@@ -859,9 +859,9 @@ export default {
   /*filter: invert();*/
 }
 .tag-remove:hover {
-  color: black;
+  color: var(--bs-emphasis-color);
 }
-.text-bg-light.tag-remove:hover, .text-bg-light .tag-remove:hover {
+.bg-body-tertiary.tag-remove:hover, .bg-body-tertiary .tag-remove:hover {
   color: var(--bs-danger);
 }
 

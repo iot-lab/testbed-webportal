@@ -50,7 +50,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
       </option>
     </select>
     <i
-      class="fa fa-lg fa-spinner fa-spin ms-1 me-auto text-white"
+      class="fa fa-lg fa-spinner fa-spin text-body ms-1 me-auto invisible"
       data-v-7ad5e525=""
     />
     <router-link-stub
@@ -93,7 +93,7 @@ exports[`AdminUsers.vue > should match snapshot 1`] = `
         type="button"
       >
         <i
-          class="fa fa-wrench text-dark"
+          class="fa fa-wrench text-body"
           data-v-7ad5e525=""
         />
          Actions on  users

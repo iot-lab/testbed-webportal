@@ -165,7 +165,7 @@ export default {
 .time-header {
   position: sticky;
   top: 0px;
-  background: white;
+  background: var(--bs-body-bg);
   z-index: 2;
   margin-bottom: 0;
   height: 40px;

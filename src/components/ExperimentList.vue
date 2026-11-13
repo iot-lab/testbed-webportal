@@ -367,8 +367,8 @@ export default {
   left: 0;
   height: calc(100% - 10px);
   width: 100%;
-  background-color: var(--bs-light);
-  border: 0.5px solid lightgrey;
+  background-color: var(--bs-tertiary-bg);
+  border: 0.5px solid var(--bs-border-color);
   border-radius: 3px;
   z-index: -1;
 }

@@ -24,8 +24,11 @@ export default defineConfig({
     locale: 'en-GB',
     trace: 'retain-on-failure',
   },
+  // the light project draws in light mode whatever the system of the machine
   projects: [
     {name: 'chromium', use: {...devices['Desktop Chrome'], viewport: {width: 1280, height: 900}}},
+    // the same tests with the system in dark mode: the portal follows it
+    {name: 'chromium-dark', use: {...devices['Desktop Chrome'], viewport: {width: 1280, height: 900}, colorScheme: 'dark'}},
   ],
   webServer: {
     // the API of the portal is https://iotlab.test/api/, answered by the tests

@@ -10,12 +10,12 @@
         <option value="" disabled>Show users in group</option>
         <option v-for="group in store.groups" :value="group.name">{{group.name}}</option>
       </select>
-      <i class="fa fa-lg fa-spinner fa-spin ms-1 me-auto" :class="spinner ? 'text-dark' : 'text-white'"></i>
+      <i class="fa fa-lg fa-spinner fa-spin text-body ms-1 me-auto" :class="{invisible: !spinner}"></i>
       <router-link :to="{name:'addUsers'}" class="btn btn-success me-2"><i class="fa fa-user-plus"></i> Add Users</router-link>
       <router-link :to="{name:'groups'}" class="btn btn-secondary me-2"><i class="fa fa-cog"></i> Groups</router-link>
       <div class="dropdown d-inline-block">
         <button class="btn dropdown-toggle cursor" type="button" id="actionMenuBtn" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <i class="fa fa-wrench text-dark"></i> Actions on {{selectedUsers.length || ''}} users
+          <i class="fa fa-wrench text-body"></i> Actions on {{selectedUsers.length || ''}} users
         </button>
         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="actionMenuBtn">
           <a class="dropdown-item" href="#" @click.prevent="showGroupsModal('add')"><i class="fa fa-fw fa-user-plus"></i> Add groups</a>
