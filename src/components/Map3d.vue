@@ -388,4 +388,12 @@ export default {
   background: rgba(33, 37, 41, 0.75);
   border-radius: var(--bs-border-radius);
 }
+/* a phone: the box takes the width of the map, at its bottom, clear of the
+   texts of the node and of the links at its top */
+@media (max-width: 575.98px) {
+  #linksBar {
+    top: auto;
+    bottom: 0.5rem;
+  }
+}
 </style>
