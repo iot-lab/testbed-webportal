@@ -22,7 +22,8 @@
         </select>
       </div>
     </form>
-    <radio-links-bar id="linksBar" class="p-2" v-if="nbSites === 1 && config" :summaries="summaries" v-model="config"></radio-links-bar>
+    <radio-links-bar id="linksBar" class="p-2" v-if="nbSites === 1 && config" :summaries="summaries" v-model="config"
+                     :shown="linksShown" :folded="settingsFolded" @shown="showLinks" @folded="settingsFolded = $event"></radio-links-bar>
   </div>
 </template>
 
@@ -42,6 +43,31 @@ const HOVER_DELAY = 150
 const SELECTION_MAX = 300
 
 const HINT = 'Links of the node under the mouse, or between the selected nodes'
+
+// the choice of the viewer to show the links, kept by their browser: off
+// until they turn it on
+const SHOWN_KEY = 'radioLinksShown'
+
+function storedShown () {
+  try {
+    return localStorage.getItem(SHOWN_KEY) === 'true'
+  } catch (error) {
+    return false
+  }
+}
+
+function storeShown (shown) {
+  try {
+    localStorage.setItem(SHOWN_KEY, String(shown))
+  } catch (error) {
+    // private window or storage blocked: the choice lasts for the page
+  }
+}
+
+// a phone: the settings start folded under the header of the box
+function narrowScreen () {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 575.98px)').matches
+}
 
 function nodeName (address) {
   return address.split('.')[0]
@@ -96,6 +122,9 @@ export default {
       // network address of the node under the mouse
       hovered: null,
       linksInfo: '',
+      // the links drawn, and the settings folded under the header of the box
+      linksShown: storedShown(),
+      settingsFolded: narrowScreen(),
     }
   },
 
@@ -229,6 +258,11 @@ export default {
       this.radioSite = site
       this.config = defaultConfig(summaries)
     },
+    showLinks (shown) {
+      this.linksShown = shown
+      storeShown(shown)
+      this.drawLines()
+    },
     hoverChanged (node) {
       clearTimeout(this.hoverTimer)
       this.hovered = node ? node.network_address : null
@@ -245,6 +279,11 @@ export default {
         return
       }
       const drawing = ++this.drawings
+      if (!this.linksShown) {
+        map3d.setLines([], null)
+        this.linksInfo = ''
+        return
+      }
       const config = this.config
       let shown
       try {
@@ -343,6 +382,7 @@ export default {
   top: 3rem;
   right: 0.5rem;
   width: 17.5rem;
+  max-width: calc(100% - 1rem);
   user-select: none;
   pointer-events: none;
   background: rgba(33, 37, 41, 0.75);

@@ -123,7 +123,12 @@ function radioRoutes (few) {
   }
 }
 
-async function openRadioMap (page, {few = false} = {}) {
+// the links are off until the viewer turns them on with the switch of the box
+async function turnLinksOn (page) {
+  await page.getByLabel('Radio link settings').check()
+}
+
+async function openRadioMap (page, {few = false, on = true} = {}) {
   const api = await openPortal(page, 'status', {clock: NOW, user: {}, routes: radioRoutes(few)})
   await page.getByText('view on site map').click()
   await page.locator('#map').getByRole('link', {name: SITE}).click()
@@ -131,10 +136,55 @@ async function openRadioMap (page, {few = false} = {}) {
   await expect(canvas).toBeVisible()
   // the map goes below the window: its screenshots would scroll the page
   await page.locator('#map').scrollIntoViewIfNeeded()
+  if (on) {
+    await turnLinksOn(page)
+  }
   return {api, canvas, box: await canvas.boundingBox()}
 }
 
 const HINT = 'Links of the node under the mouse, or between the selected nodes'
+
+test('shows the links only once the viewer turns them on, and keeps the choice', async ({ page }) => {
+  const {api, canvas, box} = await openRadioMap(page, {on: false})
+  await expect(page.getByLabel('Radio link settings')).not.toBeChecked()
+  await expect(page.getByLabel('Channel')).toHaveCount(0)
+  await expect(page.locator('#linksInfo')).toHaveCount(0)
+  expect(await hoverNode(page, box, (await mapPixels(page, canvas, 'busy')).points[0])).not.toBe(null)
+  expect(await mapPixels(page, canvas, 'violet')).toBe(null)
+  expect(api.requests.filter(call => /\/(links|neighbors)$/.test(call.path))).toEqual([])
+
+  // the mouse left the node for the switch
+  await turnLinksOn(page)
+  await expect(page.locator('#linksInfo')).toHaveText(HINT)
+  await expect(page.getByLabel('Channel')).toHaveValue('26')
+  expect(await hoverNode(page, box, (await mapPixels(page, canvas, 'busy')).points[0])).not.toBe(null)
+  await expect(page.locator('#linksInfo')).toHaveText('2 links')
+
+  // the choice of the viewer, kept by the browser
+  await page.reload()
+  await page.getByText('view on site map').click()
+  await page.locator('#map').getByRole('link', {name: SITE}).click()
+  await expect(page.getByLabel('Radio link settings')).toBeChecked()
+  await page.getByLabel('Radio link settings').uncheck()
+  await expect(page.getByLabel('Channel')).toHaveCount(0)
+  await expect(page.locator('#linksInfo')).toHaveCount(0)
+})
+
+test('folds the settings on a phone, under a button of the box', async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 844})
+  const {canvas, box} = await openRadioMap(page)
+  await expect(page.getByLabel('Channel')).toHaveCount(0)
+  const bar = await page.locator('#linksBar').boundingBox()
+  expect(bar.x).toBeGreaterThanOrEqual(box.x)
+  expect(bar.x + bar.width).toBeLessThanOrEqual(box.x + box.width)
+  expect(bar.height).toBeLessThan(box.height / 4)
+  expect(await mapPixels(page, canvas, 'violet')).toBe(null)
+
+  await page.getByRole('button', {name: 'Show the settings'}).click()
+  await expect(page.getByLabel('Channel')).toHaveValue('26')
+  await page.getByRole('button', {name: 'Hide the settings'}).click()
+  await expect(page.getByLabel('Channel')).toHaveCount(0)
+})
 
 test('draws the links of the node under the mouse, with the selectors of the measures', async ({ page }) => {
   const {api, canvas, box} = await openRadioMap(page)
@@ -191,6 +241,7 @@ test('draws the links on the map of the experiment form, its selectors on the ma
   await expect(canvas).toBeVisible()
   await page.locator('#map').scrollIntoViewIfNeeded()
   const box = await canvas.boundingBox()
+  await turnLinksOn(page)
   await expect(page.locator('#linksInfo')).toHaveText(HINT)
 
   // the selectors in a box inside the map, on its right

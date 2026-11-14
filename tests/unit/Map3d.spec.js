@@ -61,10 +61,17 @@ describe('Map3d.vue radio links', () => {
   const PRR_70 = '#c6bcf5'
   // the hint when the mouse is on no node and there are too many links to draw
   const HINT = 'Links of the node under the mouse, or between the selected nodes'
-  let hover, setLines
+  let hover, setLines, stored
 
   beforeEach(() => {
     vi.useFakeTimers()
+    // the browser storage (a mock in tests/unit/setup.js): the viewer turned
+    // the links on before (off by default, see below)
+    stored = {radioLinksShown: 'true'}
+    localStorage.getItem.mockImplementation(key => stored[key] ?? null)
+    localStorage.setItem.mockImplementation((key, value) => {
+      stored[key] = value
+    })
     vi.spyOn(map3d, 'setHoverCallback').mockImplementation(func => {
       hover = func
     })
@@ -84,6 +91,8 @@ describe('Map3d.vue radio links', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
+    localStorage.getItem.mockReset()
+    localStorage.setItem.mockReset()
   })
 
   // the map of the saclay nodes, its radio measures read
@@ -107,7 +116,46 @@ describe('Map3d.vue radio links', () => {
   it('shows the selectors of the links of a site with radio measures', async () => {
     const wrapper = await siteMap()
     expect(iotlab.getRadio).toHaveBeenCalledWith('saclay')
-    expect(wrapper.findComponent(RadioLinksBar).props()).toEqual({summaries: [IEEE802154], value: CONFIG})
+    expect(wrapper.findComponent(RadioLinksBar).props()).toEqual({summaries: [IEEE802154], value: CONFIG, shown: true, folded: false})
+  })
+
+  it('draws no link and reads none until the viewer turns the links on, and keeps the choice', async () => {
+    stored = {}
+    const wrapper = await siteMap()
+    const bar = wrapper.findComponent(RadioLinksBar)
+    expect(bar.props()).toMatchObject({shown: false})
+    await rest(NODES[0])
+    expect(iotlab.getRadioLinks).not.toHaveBeenCalled()
+    expect(iotlab.getRadioNeighbors).not.toHaveBeenCalled()
+    expect(setLines).toHaveBeenLastCalledWith([], null)
+    expect(wrapper.find('#linksInfo').exists()).toBe(false)
+
+    bar.vm.$emit('shown', true)
+    await vi.runAllTimersAsync()
+    expect(stored.radioLinksShown).toBe('true')
+    expect(setLines).toHaveBeenLastCalledWith([{from: M3_1, to: M3_2, color: PRR_60}], M3_1)
+
+    bar.vm.$emit('shown', false)
+    await vi.runAllTimersAsync()
+    expect(stored.radioLinksShown).toBe('false')
+    expect(setLines).toHaveBeenLastCalledWith([], null)
+    expect(wrapper.find('#linksInfo').exists()).toBe(false)
+  })
+
+  it('folds the settings on a phone, the links still drawn', async () => {
+    // jsdom has no matchMedia: a phone width
+    window.matchMedia = query => ({matches: query.includes('max-width'), media: query})
+    let wrapper
+    try {
+      wrapper = await siteMap()
+    } finally {
+      delete window.matchMedia
+    }
+    const bar = wrapper.findComponent(RadioLinksBar)
+    expect(bar.props()).toMatchObject({shown: true, folded: true})
+    bar.vm.$emit('folded', false)
+    await wrapper.vm.$nextTick()
+    expect(bar.props()).toMatchObject({shown: true, folded: false})
   })
 
   it('shows no selectors for a site without radio measures, or an API without the radio routes', async () => {

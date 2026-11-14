@@ -8,11 +8,36 @@ function options (wrapper, name) {
   return wrapper.findAll(`select[name=${name}] option`).wrappers.map(option => option.text())
 }
 
-function bar (summaries, value = CONFIG) {
-  return mount(RadioLinksBar, {propsData: {summaries, value}})
+function bar (summaries, value = CONFIG, props = {shown: true}) {
+  return mount(RadioLinksBar, {propsData: {summaries, value, ...props}})
 }
 
 describe('RadioLinksBar.vue', () => {
+
+  it('shows only its title and the switch of the links while they are off', async () => {
+    const wrapper = bar([IEEE802154], CONFIG, {shown: false})
+    expect(wrapper.find('label[for=radio-links-shown]').text()).toBe('Radio link settings')
+    expect(wrapper.find('#radio-links-shown').element.checked).toBe(false)
+    expect(wrapper.find('select').exists()).toBe(false)
+    expect(wrapper.find('button').exists()).toBe(false)
+    await wrapper.find('#radio-links-shown').setChecked(true)
+    expect(wrapper.emitted().shown).toEqual([[true]])
+  })
+
+  it('folds and unfolds its settings with the button of its header', async () => {
+    const wrapper = bar([IEEE802154], CONFIG, {shown: true, folded: true})
+    const button = wrapper.find('button')
+    expect(wrapper.find('select').exists()).toBe(false)
+    expect(button.attributes('aria-expanded')).toBe('false')
+    expect(button.text()).toBe('Show the settings')
+    await button.trigger('click')
+    expect(wrapper.emitted().folded).toEqual([[false]])
+    await wrapper.setProps({folded: false})
+    expect(wrapper.find('select[name=channel]').exists()).toBe(true)
+    expect(button.attributes('aria-expanded')).toBe('true')
+    await wrapper.find('#radio-links-shown').setChecked(false)
+    expect(wrapper.emitted().shown).toEqual([[false]])
+  })
 
   it('offers the channels and the powers measured with the radio', () => {
     const wrapper = bar([IEEE802154])
