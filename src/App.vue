@@ -103,4 +103,13 @@ export default {
 a:focus {
   outline: none;
 }
+/* links of Bootstrap 4: underlined on hover only, and never on the
+   components it exempted (buttons, navigation, badges, list groups, pages);
+   Bootstrap 5 underlines every link */
+a {
+  text-decoration: none;
+}
+a:not(.btn, .nav-link, .navbar-brand, .dropdown-item, .list-group-item, .badge, .page-link, .card-link):hover {
+  text-decoration: underline;
+}
 </style>
