@@ -1,21 +1,9 @@
-## Next (unreleased)
-
-### New features
-
-* Statistics page for the admins (button "Statistics" of the admin group):
-  users per year (RIOT lab exercises apart), experiments per month, usage
-  rate and peak per board type, nodes per experiment, usage per hour of the
-  day, users per continent and country; a window of months for the charts
-  over time, kept in the address; each chart downloads as PNG (for slides)
-  and CSV. Reads the weekly usage summary of the testbed manager
-  (`GET /statistics/summary`, testbed manager 2.0.0 or later); charts drawn
-  with Chart.js 4
-
 ## 1.5.0 (unreleased)
 
 The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
 3D map with WebGL, moves to Bootstrap 5 and Font Awesome 7, and follows
-the light or dark mode of the system.
+the light or dark mode of the system, and has a statistics page for the
+admins.
 
 ### New features
 
@@ -25,6 +13,14 @@ the light or dark mode of the system.
 * Login: back to the page asked, with its query
 * Dark mode: the portal follows the light or dark mode of the system, as
   the web site, and changes with it while open; the 3D map is unchanged
+* Statistics page for the admins (button "Statistics" of the admin group):
+  users per year (RIOT lab exercises apart), experiments per month, usage
+  rate and peak per board type, nodes per experiment, usage per hour of the
+  day, users per continent and country; a window of months for the charts
+  over time, kept in the address; each chart downloads as PNG (for slides)
+  and CSV. Reads the weekly usage summary of the testbed manager
+  (`GET /statistics/summary`, testbed manager 2.0.0); charts drawn
+  with Chart.js 4
 
 ### Enhancements
 
