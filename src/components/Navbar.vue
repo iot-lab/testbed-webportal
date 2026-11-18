@@ -35,6 +35,9 @@
           <router-link :to="{name:'users'}" active-class="active" role="button" class="btn btn-warning" v-tooltip:bottom="'Manage Users'">
               <i class="fa fa-users" aria-label="Users"></i>
           </router-link>
+          <router-link :to="{name:'statistics'}" active-class="active" role="button" class="btn btn-warning" v-tooltip:bottom="'Statistics'">
+            <i class="fa fa-chart-line" aria-label="Statistics"></i>
+          </router-link>
         </div>
         <div class="btn-group" role="group" >
           <router-link :to="{name:'dashboard'}" active-class="active" role="button" class="btn btn-primary" v-tooltip:bottom="'My experiments'">

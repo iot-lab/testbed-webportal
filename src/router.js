@@ -13,6 +13,7 @@ const AdminGroups = () => import('@/views/AdminGroups')
 const AdminUsers = () => import('@/views/AdminUsers')
 const AdminAddUser = () => import('@/views/AdminAddUser')
 const AdminExperiments = () => import('@/views/AdminExperiments')
+const AdminStatistics = () => import('@/views/AdminStatistics')
 const Resources = () => import('@/views/Resources')
 const Monitoring = () => import('@/views/Monitoring')
 const MonitoringList = () => import('@/components/MonitoringList')
@@ -59,6 +60,7 @@ const router = new Router({
     { path: '/users/add', name: 'addUsers', component: AdminAddUser, meta: { requiresAdmin: true } },
     { path: '/users/:username/experiments', name: 'userExperiments', component: AdminExperiments, props: true, meta: { requiresAdmin: true } },
     { path: '/experiments', name: 'allExperiments', component: AdminExperiments, props: {username: ''}, meta: { requiresAdmin: true } },
+    { path: '/statistics', name: 'statistics', component: AdminStatistics, meta: { requiresAdmin: true } },
     { path: '/experiments/:id', name: 'experimentDetails', component: ExperimentDetails, props: true, meta: { requiresAuth: true } },
     { path: '*', component: Page404 },
   ],

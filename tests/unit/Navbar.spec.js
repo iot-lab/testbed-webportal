@@ -46,7 +46,7 @@ describe('Navbar.vue', () => {
   it('adds the administration pages for an admin', () => {
     Object.assign(auth, {loggedIn: true, isAdmin: true, username: 'root'})
     const wrapper = mountNavbar()
-    expect(linkNames(wrapper)).toEqual(['allExperiments', 'users', 'dashboard', 'experiment', 'resources', 'status', 'account'])
+    expect(linkNames(wrapper)).toEqual(['allExperiments', 'users', 'statistics', 'dashboard', 'experiment', 'resources', 'status', 'account'])
   })
 
   it('logs out', async () => {

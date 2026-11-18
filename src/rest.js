@@ -253,6 +253,18 @@ export const iotlab = {
     return iotlab.api.delete(`/groups/${group}`)
   },
 
+  // STATISTICS API (admin)
+
+  // usage summary of the statistics page, built once a week
+  async getStatisticsSummary () {
+    return iotlab.api.get('/statistics/summary').then(resp => resp.data)
+  },
+
+  // builds the usage summary now (about a minute)
+  async updateStatisticsSummary () {
+    await iotlab.api.put('/statistics/summary', null, {timeout: 600000})
+  },
+
   // DRAWGANTT API
 
   async getDrawganttNodes (start, stop) {

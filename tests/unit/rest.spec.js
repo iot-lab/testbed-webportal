@@ -261,6 +261,16 @@ describe('rest.js experiments', () => {
   })
 })
 
+describe('rest.js statistics', () => {
+  it('gets and rebuilds the usage summary', async () => {
+    api = useApi({version: 1})
+    expect(await iotlab.getStatisticsSummary()).toEqual({version: 1})
+    await iotlab.updateStatisticsSummary()
+    expect(api.get).toHaveBeenCalledWith('/statistics/summary')
+    expect(api.put).toHaveBeenCalledWith('/statistics/summary', null, {timeout: 600000})
+  })
+})
+
 describe('rest.js testbed', () => {
   it('reads the sites and the nodes', async () => {
     api = useApi({items: ['grenoble']})
