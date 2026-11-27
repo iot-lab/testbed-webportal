@@ -133,7 +133,7 @@
     <fieldset class="card bg-body-tertiary pt-2 px-3 mb-3" v-if="showEvents">
       <div class="mb-3">
         <label class="me-3 my-label">GPIO lines</label>
-        <input v-model="gpios" type="text" class="form-control" placeholder="gpio1 gpio2"
+        <input v-model="gpios" type="text" class="form-control" placeholder="gpio0 gpio1"
           style="max-width: 300px; display: inline-block"
           :class="{'is-invalid': !gpiosValidation}">
         <div class="invalid-feedback">
