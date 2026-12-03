@@ -1,4 +1,4 @@
-## 1.5.0 (unreleased)
+## 1.5.0 (2026-12-03)
 
 The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
 3D map with WebGL, moves to Bootstrap 5 and Font Awesome 7, and follows
