@@ -8,10 +8,12 @@ vi.mock('@/auth', () => ({auth: {loggedIn: false, isAdmin: false}}))
 // is given up, the one to the login page ends once this page is loaded
 async function go (location, name, query) {
   router.push(location, () => {}, () => {})
+  // the page is loaded when visited (dynamic import): more than the 1 s of
+  // waitFor when the whole suite runs in parallel
   await vi.waitFor(() => {
     expect(router.currentRoute.name).toEqual(name)
     expect(router.currentRoute.query).toEqual(query)
-  })
+  }, {timeout: 5000})
 }
 
 describe('router', () => {
