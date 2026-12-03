@@ -23,6 +23,9 @@ the light or dark mode of the system.
 * Bootstrap 5.3 and Font Awesome 7: the look of Bootstrap 5, as on the web
   site (links underlined, icons redrawn); the icons of the toolbar of the
   header 15% smaller than its text
+* Experiment details: the deployment of each node as an icon, a green
+  check, a red cross or a question mark, the state in its tooltip; the
+  nodes in error were no longer red with Bootstrap 5
 
 ### Internal
 

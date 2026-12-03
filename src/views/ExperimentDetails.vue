@@ -87,7 +87,7 @@
       </thead>
       <tbody>
         <template v-for="node in experiment.nodes">
-          <tr :class="{'text-danger': getDeploymentStatus(node) === 'Error'}">
+          <tr>
             <td v-html="nodeOrAlias(node)" @click="toggleNodeSelected(node)" :class="{'cursor': showNodesCommands}"></td>
             <td>{{getUid(node)}}</td>
             <td v-if="isLinuxNode(node)">
@@ -96,7 +96,10 @@
             </td>
             <td v-else v-html="$options.filters.md5Tag(getFirmware(node))"></td>
             <td>{{getMonitoring(node)}}</td>
-            <td class="text-center">{{getDeploymentStatus(node)}}</td>
+            <td class="text-center">
+              <i v-if="getDeploymentStatus(node)" class="fa fa-fw" :class="deploymentIcons[getDeploymentStatus(node)]"
+                 role="img" :aria-label="getDeploymentStatus(node)" v-tooltip:top="getDeploymentStatus(node)"></i>
+            </td>
             <td v-if="showNodesCommands">
               <div class="btn-group" role="group" aria-label="Node actions" >
                 <button class="btn btn-sm border-0 btn-outline-dark" v-tooltip:top="'Start'" :disabled="getDeploymentStatus(node) === 'Error'" @click="currentNode = node; sendCmd('start')">
@@ -201,6 +204,13 @@ import $ from 'jquery'
 
 var polling = true
 
+// Deployment status of a node: icon and color, the status in the tooltip
+const deploymentIcons = {
+  Success: 'fa-check text-success',
+  Error: 'fa-xmark text-danger',
+  Unknown: 'fa-question text-body-secondary',
+}
+
 export default {
   name: 'ExperimentDetails',
 
@@ -219,6 +229,7 @@ export default {
 
   data () {
     return {
+      deploymentIcons,
       experiment: {name: undefined},
       deploymentStatus: undefined,
       states: experimentStates,

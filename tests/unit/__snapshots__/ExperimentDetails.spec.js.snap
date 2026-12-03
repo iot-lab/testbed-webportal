@@ -147,7 +147,6 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
       data-v-cc09e04f=""
     >
       <tr
-        class=""
         data-v-cc09e04f=""
       >
         <td
@@ -175,7 +174,12 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
           class="text-center"
           data-v-cc09e04f=""
         >
-          
+          <i
+            aria-label="Success"
+            class="fa fa-fw fa-check text-success"
+            data-v-cc09e04f=""
+            role="img"
+          />
         </td>
         <!---->
         <!---->
@@ -212,7 +216,6 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
         </td>
       </tr>
       <tr
-        class=""
         data-v-cc09e04f=""
       >
         <td
@@ -240,7 +243,12 @@ exports[`ExperimentDetails.vue > should match snapshot 1`] = `
           class="text-center"
           data-v-cc09e04f=""
         >
-          
+          <i
+            aria-label="Success"
+            class="fa fa-fw fa-check text-success"
+            data-v-cc09e04f=""
+            role="img"
+          />
         </td>
         <!---->
         <!---->
