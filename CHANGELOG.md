@@ -10,6 +10,13 @@ admins.
 * Status view: new experiment with the nodes selected on the 3D map; the
   form opens with the nodes in its address, in the list syntax of the CLI
   (`?nodes=grenoble,m3,1-3+7`), a link that can be kept or sent
+* 3D map: radio links between the nodes, measured by the radio campaigns
+  of the sites (`/sites/<site>/radio` of the testbed manager 2.0.0): lines
+  colored by their PRR, RSSI or LQI, the links of the node under the mouse,
+  of the selected nodes or of the whole site; radio, channel, TX power,
+  metric, threshold and direction chosen in a box turned on from its
+  header (off by default). A site without measures, or a testbed manager
+  without the radio routes, shows the map as before
 * Login: back to the page asked, with its query
 * Dark mode: the portal follows the light or dark mode of the system, as
   the web site, and changes with it while open; the 3D map is unchanged
