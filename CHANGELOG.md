@@ -1,3 +1,11 @@
+## 1.5.1 (2026-12-03)
+
+### Bug fixes
+
+* Monitoring profile form: GPIO lines named from gpio0 in the placeholder
+  of the events field, as the lines of the nodes
+* Links underlined on hover only, as with Bootstrap 4
+
 ## 1.5.0 (2026-12-03)
 
 The portal builds with Vite on Vue 2.7 instead of Vue CLI 3, draws the
